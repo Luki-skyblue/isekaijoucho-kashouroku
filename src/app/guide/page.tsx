@@ -1,6 +1,7 @@
 import {sitePageMetadata} from '@/lib/page-metadata';
 import {PAGE_LABELS,INFO_STATES} from '@/lib/ui-copy.mjs';
 import Link from 'next/link';
+import {DetailedSearchLink} from '@/components/detailed-search-link';
 import {Breadcrumb,Heading} from '@/components/ui';
 import {useCatalogEntryIndex} from '@/lib/catalog-mode';
 import {privateSnapshotEnabled} from '@/lib/private-snapshot';
@@ -49,9 +50,9 @@ export default function Guide(){
    <p>「NO IMAGE」は、画像が未登録、または読み込めない場合の表示です。</p>
   </section>
   <section id="detailed-search" className="info-section"><h2>詳細検索</h2>
-   <p>歌唱者・楽曲区分・公開や収録先などで絞り込む場合は、<Link href="/search">{PAGE_LABELS.search}</Link>をご利用ください。現在は整備中で、登録情報の不足により結果に漏れがある場合があります。</p>
+   <p>歌唱者・楽曲区分・公開や収録先などで絞り込む場合は、<DetailedSearchLink href="/search">{PAGE_LABELS.search}</DetailedSearchLink>をご利用ください。現在は整備中で、登録情報の不足により結果に漏れがある場合があります。</p>
    <p>見つからないときは条件を減らすか、各一覧の名前検索もお試しください。</p>
-   <p>「公開・収録先」も検索条件の一つです。YouTube・CD・LIVEなどを、歌唱者や初出日と組み合わせられます。「すべてに一致」で絞り込み、「いずれかに一致」で候補を広げ、まとまりごとの除外もできます。入力した条件は「この条件で検索」を押すと適用されます。</p>
+   <p>「公開・収録先」も検索条件の一つです。YouTube・CD・LIVEなどを、歌唱者や初出日と組み合わせられます。ANDとORの箱で組み合わせられ、箱ごとに除外もできます。入力した条件は「この条件で検索」を押すと適用されます。</p>
    {(newCatalog||liveFilters)&&<details className="info-details"><summary>絞り込み条件の説明</summary>
     {newCatalog&&<>
      <div id="singer-filters"><h3>歌唱者</h3>

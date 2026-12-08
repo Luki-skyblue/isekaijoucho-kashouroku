@@ -1,6 +1,7 @@
 import {sitePageMetadata} from '@/lib/page-metadata';
 import {PAGE_LABELS,NAME_FIELDS,EMPTY_RESULTS} from '@/lib/ui-copy.mjs';
 import Link from 'next/link';
+import {DetailedSearchLink} from '@/components/detailed-search-link';
 import {rpc} from '@/lib/api';
 import {asArray,num,pageNumber,pageOffset,searchTerm,viewMode} from '@/lib/core';
 import {getReleaseList} from '@/lib/release-list-api';
@@ -31,7 +32,7 @@ export default async function Releases({searchParams}:{searchParams:Promise<{q?:
   <Breadcrumb parts={[{label:PAGE_LABELS.releases}]}/><Heading title={PAGE_LABELS.releases}/>
   <nav className="release-list-categories" aria-label="収録作品の分類">{data.categories.map(category=><Link key={category.id} href={href({category:category.id,page:1})} aria-current={category.id===data.category?'page':undefined}>{category.label}<small>{category.count}</small></Link>)}</nav>
   <ListSearchForm action="/releases" searchValue={term} resetKey={href()}>
-   <div className="search-line"><input id="q" type="search" name="q" defaultValue={term} maxLength={100} aria-label={NAME_FIELDS.release+'を入力'} placeholder={NAME_FIELDS.release+'を入力'}/><button type="submit">検索</button><Link className="search-detail-link" href={detailSearchHref(href())}>{PAGE_LABELS.search}</Link></div>
+   <div className="search-line"><input id="q" type="search" name="q" defaultValue={term} maxLength={100} aria-label={NAME_FIELDS.release+'を入力'} placeholder={NAME_FIELDS.release+'を入力'}/><button type="submit">検索</button><DetailedSearchLink className="search-detail-link" href={detailSearchHref(href())}>{PAGE_LABELS.search}</DetailedSearchLink></div>
    <input name="category" type="hidden" value={data.category}/><input name="view" type="hidden" value={view}/>
    {data.sort!=='date_desc'&&<input name="sort" type="hidden" value={data.sort}/>}
   </ListSearchForm>

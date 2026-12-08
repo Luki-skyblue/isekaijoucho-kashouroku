@@ -1,6 +1,7 @@
 import {sitePageMetadata} from '@/lib/page-metadata';
 import {PAGE_LABELS,NAME_FIELDS,EMPTY_RESULTS} from '@/lib/ui-copy.mjs';
 import Link from 'next/link';
+import {DetailedSearchLink} from '@/components/detailed-search-link';
 import {notFound} from 'next/navigation';
 import {getPeopleList} from '@/lib/person-api';
 import {peopleListHref,personDetailHref,PEOPLE_SORTS,type PeopleListQuery,type PeopleListData} from '@/lib/person-detail-data.mjs';
@@ -29,7 +30,7 @@ export default async function People({searchParams}:{searchParams:Promise<Record
  return <article className="people-list-page">
   <Breadcrumb parts={[{label:PAGE_LABELS.people}]}/><Heading title={PAGE_LABELS.people} description="未調査の情報があるため、人数・曲数は暫定です。"/>
   <nav className="people-list-tabs" aria-label="関わり方">{data.categories.map(c=><Link key={c.id} href={href({category:c.id,role:'all',page:1})} scroll={false} aria-current={c.id===data.category?'page':undefined}>{c.label}<small>{c.count}</small></Link>)}</nav>
-  <ListSearchForm action="/people" searchValue={data.term} resetKey={href()}><div className="search-line"><input id="q" type="search" name="q" defaultValue={data.term} maxLength={100} aria-label={NAME_FIELDS.person+'を入力'} placeholder={NAME_FIELDS.person+'を入力'}/><button type="submit">検索</button><Link className="search-detail-link" href={detailSearchHref(href())}>{PAGE_LABELS.search}</Link></div><AppliedInputs data={data} sort/></ListSearchForm>
+  <ListSearchForm action="/people" searchValue={data.term} resetKey={href()}><div className="search-line"><input id="q" type="search" name="q" defaultValue={data.term} maxLength={100} aria-label={NAME_FIELDS.person+'を入力'} placeholder={NAME_FIELDS.person+'を入力'}/><button type="submit">検索</button><DetailedSearchLink className="search-detail-link" href={detailSearchHref(href())}>{PAGE_LABELS.search}</DetailedSearchLink></div><AppliedInputs data={data} sort/></ListSearchForm>
   {conditions.length>0&&<div className="catalog-applied" aria-label="適用中の条件"><span className="catalog-applied-heading">適用中</span><div className="catalog-applied-tags">{conditions.map(c=><Link key={c.key} className="catalog-applied-tag" href={c.href} aria-label={c.label+'を解除'}>{c.label}<span aria-hidden="true">×</span></Link>)}<Link className="catalog-applied-reset" href={href({term:'',kind:'all',role:'all',page:1})}>すべて解除</Link></div></div>}
   <div className="list-toolbar"><p className="toolbar-hint">{data.total}件</p><div className="catalog-toolbar-controls">
    <ListSort id="people-sort" action="/people" value={data.sort} options={PEOPLE_SORTS.map(s=>({value:s.id,label:s.label,href:href({sort:s.id,page:1})}))}><AppliedInputs data={data} search/></ListSort>

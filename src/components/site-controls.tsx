@@ -2,6 +2,7 @@
 import {PAGE_LABELS} from '@/lib/ui-copy.mjs';
 
 import Link from 'next/link';
+import {DetailedSearchLink} from './detailed-search-link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 
@@ -83,7 +84,9 @@ export default function SiteControls() {
     </button>
     {open && <div className="menu-panel" id={panelId}>
       <nav aria-label="サイト内メニュー" className="drawer-links">
-        {LINKS.map(({ href, label, en }) => <Link key={href} href={href} aria-current={path === href ? 'page' : undefined} onClick={() => setOpen(false)}>
+        {LINKS.map(({ href, label, en }) => href==='/search'
+          ? <DetailedSearchLink key={href} href={href} aria-current={path===href?'page':undefined} onClick={path===href?()=>setOpen(false):undefined} aside={<small>{en}</small>}>{label}</DetailedSearchLink>
+          : <Link key={href} href={href} aria-current={path === href ? 'page' : undefined} onClick={() => setOpen(false)}>
           <span>{label}</span><small>{en}</small>
         </Link>)}
       </nav>

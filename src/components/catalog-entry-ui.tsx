@@ -1,5 +1,6 @@
 import {PAGE_LABELS,EMPTY_RESULTS,INFO_STATES} from '@/lib/ui-copy.mjs';
 import Link from 'next/link';
+import {DetailedSearchLink} from '@/components/detailed-search-link';
 import {RecordArtwork} from './record-artwork';
 import type {CatalogEntryCard} from '@/lib/catalog-entry-api';
 import {asArray,asObject,displayDate,explicitThumbnail,num,str,textOr,validId,JsonObject} from '@/lib/core';
@@ -14,11 +15,11 @@ import {songTypeLabel} from '@/lib/catalog-song-classification.mjs';
 import type {CreditFilterChoices} from '@/lib/person-detail-data.mjs';
 
 export function CatalogIndex({items,total,query,limit,singerChoices=SINGERS,creditChoices}: {items:CatalogEntryCard[];total:number;query:ParsedCatalogQuery;limit:number;singerChoices?:ReadonlyArray<SingerChoice>;creditChoices?:CreditFilterChoices}){
- if(query.dateError)return <><Breadcrumb parts={[{label:PAGE_LABELS.songs}]}/><Heading title={PAGE_LABELS.songs}/><p role="alert">{query.dateError} <Link href={detailSearchHref(catalogHref(query))}>条件を修正する</Link></p></>;
+ if(query.dateError)return <><Breadcrumb parts={[{label:PAGE_LABELS.songs}]}/><Heading title={PAGE_LABELS.songs}/><p role="alert">{query.dateError} <DetailedSearchLink href={detailSearchHref(catalogHref(query))}>条件を修正する</DetailedSearchLink></p></>;
  const pages=Math.ceil(total/limit),conditions=activeCatalogConditions(query,singerChoices,creditChoices),returnTo=catalogHref(query);
  return <><Breadcrumb parts={[{label:PAGE_LABELS.songs}]}/><Heading title={PAGE_LABELS.songs}/>
  <ListSearchForm action="/songs" searchValue={query.q} resetKey={returnTo}>
-  <div className="search-line"><CatalogSearchInput query={query.q}/><button type="submit">検索</button><Link className="search-detail-link" href={detailSearchHref(catalogHref(query))}>{PAGE_LABELS.search}</Link></div>
+  <div className="search-line"><CatalogSearchInput query={query.q}/><button type="submit">検索</button><DetailedSearchLink className="search-detail-link" href={detailSearchHref(catalogHref(query))}>{PAGE_LABELS.search}</DetailedSearchLink></div>
   {query.singerIds.map(id=><input key={id} type="hidden" name="singer" value={id}/>)}
   {query.singerIds.length>0&&<input type="hidden" name="singerMatch" value={query.singerMatch}/>}
   {query.kinds.map(kind=><input key={kind} type="hidden" name="type" value={kind}/>)}
