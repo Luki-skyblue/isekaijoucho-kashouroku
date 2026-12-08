@@ -66,6 +66,24 @@
           "sourceUrl": "https://www.youtube.com/watch?v=lqTS5eaEhbI"
         }
       ]
+    },
+    {
+      "entryId": "11c3167c-c93d-4d19-9458-e623c9742879",
+      "primaryWorkId": "b9378f90-f7c3-5d27-9d81-0c10e37f1e5f",
+      "title": "クロマティック",
+      "kind": "song_variant",
+      "singerIds": [
+        "81a01233-230e-50a8-a309-11275c794cd0"
+      ],
+      "variations": [],
+      "candidates": [
+        {
+          "kind": "digital_single",
+          "imageUrl": "/artwork/chromatic-single-20251224.webp",
+          "sourceUrl": "https://kamitsubaki.jp/news/2025/12/24/9655/",
+          "date": "2025-12-24"
+        }
+      ]
     }
   ],
   "releases": [
@@ -261,6 +279,296 @@
             "9ab42d1f-671c-57c5-a5ce-b5bd4303232c",
             "ae41fa12-3b09-52c0-bc08-1d9218492391",
             "b8307e06-2046-5415-a1f7-0b892dd41041"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "a0f1ac05-3d3b-58ce-a588-5c9e852a62f3",
+      "editionId": "f03202ad-83ad-5f26-995c-812d6369fd3c",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2026/07/shinkainoflame_jkt_HP.jpg",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/11625/",
+      "entries": [
+        {
+          "entryId": "98b38ff9-de4b-4db7-887f-b5c1059f56ed",
+          "primaryWorkId": "16997dee-ebcd-57ae-a936-2cabe89ec33c",
+          "title": "深海のフレイム",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "e131a740-d09c-54de-8be5-9b9e4b62063a",
+      "editionId": "db99e116-4e8a-597f-af3d-5c24fe472918",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2026/06/e61853b28e75fe534d9becba57c0416d.png",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/11208/",
+      "entries": [
+        {
+          "entryId": "4a9953be-e317-44c4-bc3d-337d5dedda9d",
+          "primaryWorkId": "b26bcd19-ddbd-544e-b926-08c91b111de9",
+          "title": "永久に枯れぬ花",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "1baab866-1b1f-5623-b4c5-1ce9aedcce58",
+      "editionId": "d92a728b-6de4-5e3b-a1a6-cbe16b302d99",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2026/06/FARAWAY_HP.png",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/11207/",
+      "entries": [
+        {
+          "entryId": "ccb53089-bcad-4ad4-b157-7a77b267aa60",
+          "primaryWorkId": "60635e39-1165-5fac-b000-551140ad215c",
+          "title": "FARAWAY",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "4429a7c2-4dca-5836-a75a-3ec82473eb0b",
+      "editionId": "c1183e19-9230-5dc1-b3b3-17e6fd17424d",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2024/12/Isekaijoucho_ToTheEndlessSky_JKT-1400x1400.png",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/5916/",
+      "entries": [
+        {
+          "entryId": "0752e1ae-7724-4b97-aa7f-dfa4fa6dcb3a",
+          "primaryWorkId": "a6a01c60-0944-5ccb-a15f-ae5504537ba0",
+          "title": "果てなきソラへ",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "df1fca6d-b8b6-5037-b0e8-7978270c02f2",
+      "editionId": "5ff9540e-ed4b-54a0-9923-d6064b0fe9f2",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2024/09/Isekaijoucho_Nemuriyukumebuki_JKT-scaled.jpg",
+      "sourceUrl": "https://kamitsubaki.jp/news/2024/09/11/4274/",
+      "entries": [
+        {
+          "entryId": "364df801-b656-4862-910e-87953d9bd670",
+          "primaryWorkId": "f85e4b9b-abf0-5fa3-ba62-86854320635e",
+          "title": "眠りゆく芽吹き",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "71aa1f2c-ddbc-5ff7-9e61-b8c3f2772520",
+      "editionId": "c56966de-6dd7-5ffb-bcb5-01a0a268ea02",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2025/03/5a5bed302a58b049400db9d8803e71ed-1400x1400.jpg",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/6543/",
+      "entries": [
+        {
+          "entryId": "386c21cf-c706-4fe3-8d39-b1b59a9ec336",
+          "primaryWorkId": "79154cb8-2990-5070-a15d-3d106cefe675",
+          "title": "みらいのかたち",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "dda2946d-f192-55ba-a5ff-0e783f2b2646",
+      "editionId": "15033908-e926-55ef-a00a-0871cca1cae9",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2025/07/831d06ec67cfb77cfecfc3ac471884c2.jpg",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/8045/",
+      "entries": [
+        {
+          "entryId": "be24b3d7-cc9f-4601-b7a5-da9f6e267288",
+          "primaryWorkId": "d11b98f1-aa7c-5ff0-a2f1-bc8d63cccb93",
+          "title": "BREATHE",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "4ac5ffd9-8fa9-536d-b075-ed1e995526c9",
+      "editionId": "07d01017-0fa0-5c2b-89de-430c70f410fe",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2025/07/3906cd0751b761b9ca28c76f350b6234.jpg",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/8042/",
+      "entries": [
+        {
+          "entryId": "0d101860-d929-4f90-990b-153d16db70a5",
+          "primaryWorkId": "b9dc6a58-5c53-5b1e-96f4-f9f5d7e7094a",
+          "title": "ETERNAL",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "7f9565a8-19a4-55c1-89c6-6ef0388ec2af",
+      "editionId": "44fc664f-c131-5957-833c-f65a5b0307dd",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2026/06/virtualties_themesongs_jkt-1-1-1400x1400.jpg",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/11204/",
+      "entries": [
+        {
+          "entryId": "7e9b5fd4-e604-4afe-b78e-3ba13c1eb719",
+          "primaryWorkId": "2c134fe6-2016-5e6b-ba79-1e951ea09164",
+          "title": "コンパスローズ",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        },
+        {
+          "entryId": "cbf5f682-886e-49f8-93ae-e25ae31c6493",
+          "primaryWorkId": "9faddd4f-8ba5-53b5-8ad5-cb9b11dc180d",
+          "title": "モシモノセカイ",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        },
+        {
+          "entryId": "b30b5cde-b57c-471c-bb4f-b4f9f92a318c",
+          "primaryWorkId": "f10a4983-97a8-5a15-8b63-5c33460fda6e",
+          "title": "また、ここから",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "2408dbd8-0034-5566-b97e-758e2854360a",
+      "editionId": "89d50d6e-1d7f-59bd-8af5-0366472b1458",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2024/08/ff4e9f6996f254432a51fb9004642233-1400x1400.jpg",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/4197/",
+      "entries": [
+        {
+          "entryId": "a4e71ff7-1c06-4d92-9213-c88c52720c82",
+          "primaryWorkId": "256052cc-45b4-53c5-9517-56f270b6bfe7",
+          "title": "システムズコア",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "7c381c41-1067-5f16-a7cb-a14d805f2689",
+      "editionId": "31d11506-880f-5b71-b535-8acee4a072ea",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2026/01/d0c5b7f1eb7dab6943fa3960853a8f6e-1400x1400.png",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/10114/",
+      "entries": [
+        {
+          "entryId": "9b0ebdd2-7a38-4692-ba73-af836a535858",
+          "primaryWorkId": "6ed4a21c-cf3d-5dda-b974-018ee899e588",
+          "title": "ラケナリアの夢",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "034ed052-a395-5aba-99dd-98eca40b7bb5",
+      "editionId": "e1280f0d-c70d-5598-9475-9d6953217cb1",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2026/01/jkt_maboroshi-1400x1400.jpg",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/10118/",
+      "entries": [
+        {
+          "entryId": "2beb11f5-eb4b-44cb-84b1-7e935b298d68",
+          "primaryWorkId": "93701476-9d22-5905-9081-d5d867dcb12c",
+          "title": "まぼろしの行方",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "85afaae1-ce45-5c9d-86c9-e51cd4fc3c38",
+      "editionId": "e5dd4d4e-b689-5bd4-b2a2-4e87ddbe4a48",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2024/11/Jacket-_-A-1400x1400.png",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/5040/",
+      "entries": [
+        {
+          "entryId": "8e455052-c9e4-492e-923c-644f8287ccf2",
+          "primaryWorkId": "73c47810-c809-5e51-b340-0351146786e5",
+          "title": "アンビバレント",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "236e488e-dc63-5cbe-9512-eac9ebcfcef9",
+      "editionId": "dec7204f-c75d-599d-af7d-b1fc508b3799",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2023/09/lp_-jacket_c1-1400x1400.jpg",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/2631/",
+      "entries": [
+        {
+          "entryId": "e3d9c3a1-8c3d-49e6-947b-d0e200e8b6d4",
+          "primaryWorkId": "b966dc71-8a4c-561e-86eb-c6321ea93b61",
+          "title": "ラピスのお人形",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
+          ],
+          "variations": []
+        }
+      ]
+    },
+    {
+      "familyId": "6e1a626a-4023-5d6b-a66b-9a19ec972880",
+      "editionId": "44b73394-95ff-5fb3-9708-a9f57aa2b554",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2022/11/thumnail_Katachinakimono-2_v2-1400x1400.png",
+      "sourceUrl": "https://kamitsubaki.jp/discography/isekaijoucho/1681/",
+      "entries": [
+        {
+          "entryId": "7f3d424f-1ae1-45b6-88b1-9abd5498c514",
+          "primaryWorkId": "afc3bd45-9f8b-5a67-abda-f0e07ffdd24b",
+          "title": "かたちなきもの",
+          "kind": "song_variant",
+          "singerIds": [
+            "81a01233-230e-50a8-a309-11275c794cd0"
           ],
           "variations": []
         }
@@ -549,6 +857,13 @@
       "officialDate": "2021-07-03",
       "imageUrl": "/artwork/lives/virtual-music-award2021.png",
       "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000778.000004237.html"
+    },
+    {
+      "eventId": "9691c2de-85dc-55cd-9282-4f64faec7d49",
+      "title": "Anime Festival Asia Singapore 2026",
+      "officialDate": "2026-11-28",
+      "imageUrl": "https://isekaijoucho.kamitsubaki.jp/s3/skiyaki/uploads/ckeditor/pictures/878671/content_S__16302094.jpg",
+      "sourceUrl": "https://isekaijoucho.kamitsubaki.jp/contents/1112545?tag=all"
     }
   ]
 }

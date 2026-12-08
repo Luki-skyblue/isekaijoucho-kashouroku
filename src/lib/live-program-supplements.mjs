@@ -11,7 +11,8 @@ export function liveProgramSupplementsForEvent(model,eventId,records=LIVE_PROGRA
  const candidates=arr(records).filter(r=>r.status==='active'&&r.eventId===eventId&&r.title===event.detail.title&&sourceUrl(r.url));
  const result=[];
  for(const occurrence of arr(event.occurrences)){
-  const matches=candidates.filter(r=>r.occurrenceId===occurrence.occurrenceId&&r.officialDate===occurrence.officialDate&&r.sessionLabel===occurrence.sessionLabel);
+  const matches=candidates.filter(r=>r.officialDate===occurrence.officialDate&&(r.occurrenceId===occurrence.occurrenceId&&r.sessionLabel===occurrence.sessionLabel||
+   r.occurrenceId===null&&r.onlyOccurrenceOnDate===true&&arr(event.occurrences).filter(o=>o.officialDate===r.officialDate).length===1));
   // A new canonical programme wins as a whole, including partial programmes.
   // Never append an old source snapshot to it or replace a deliberately empty one.
   if(matches.length!==1||occurrence.programId!==null||occurrence.programItemCount!==0)continue;

@@ -3784,6 +3784,386 @@
         "audioActuallyChecked": false,
         "note": "既存歌唱の追加視聴先。商品トラックは盤内番号とアルバム通番を分けて照合。新曲/新録音/マスター同一性や現在の再生を認定しない。"
       }
+    },
+    {
+      "key": "chat-b112-wind-name-digital-20261013",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "5ea0b6b3-53e4-446a-b7f3-0bcfd829889a",
+        "kind": "song_variant",
+        "primaryWorkId": "d106e67d-72e0-4b5e-b382-77e9fce47507",
+        "title": "風の名前",
+        "displayCredit": null,
+        "variations": [],
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ]
+      },
+      "kind": "digital_single",
+      "url": "https://linkco.re/G5dx24ge?lang=ja",
+      "title": "風の名前 (feat. ヰ世界情緒)",
+      "artistCredit": "MIMI",
+      "releaseDate": "2026-10-13",
+      "trackNumber": 1,
+      "rawTrackTitle": "風の名前 (feat. ヰ世界情緒)",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/03/2b/59/032b5950-1344-08f8-4e5d-be2ad3cafd35/4550795527801_cover.png/600x600bb.jpg",
+      "evidenceUrls": [
+        "https://linkco.re/G5dx24ge?lang=ja"
+      ],
+      "evidence": {
+        "report": "B112",
+        "records": [
+          "B112-001"
+        ],
+        "scope": "release_item",
+        "newVocalRecordingAsserted": false
+      }
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "kind": "release",
+      "releaseKind": "single",
+      "editionKind": "physical",
+      "componentKind": "cd",
+      "title": "歌姫",
+      "artistCredit": "V.W.P",
+      "url": "https://kamitsubaki-anime.jp/music/",
+      "releaseDate": "2025-07-30",
+      "catalogNumber": "KTR-201",
+      "catalogNumberAliases": [
+        "KTR-0201",
+        "KTR-201"
+      ],
+      "barcode": "4582736589425",
+      "imageUrl": "https://kamitsubaki-anime.jp/assets/img/music/op_jk.jpg",
+      "evidenceUrls": [
+        "https://kamitsubaki-anime.jp/music/",
+        "https://www.gamers.co.jp/pd/10800021/"
+      ],
+      "evidence": {
+        "report": "B113",
+        "scope": "release_item",
+        "newVocalRecordingAsserted": false,
+        "records": [
+          "B113-001",
+          "B113-002",
+          "B113-004"
+        ]
+      },
+      "key": "chat-b113-utahime-cd-track-1",
+      "entry": {
+        "entryId": "545b1065-2273-43b2-9828-4e6832c36ba1",
+        "kind": "song_variant",
+        "primaryWorkId": "3264c8ed-5d57-5db4-8b4a-f832e1c21356",
+        "title": "歌姫",
+        "displayCredit": "V.W.P",
+        "variations": [],
+        "singerIds": [
+          "36129afb-1fe8-5255-958e-b090e17c7905",
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "9ab42d1f-671c-57c5-a5ce-b5bd4303232c",
+          "ae41fa12-3b09-52c0-bc08-1d9218492391",
+          "b8307e06-2046-5415-a1f7-0b892dd41041"
+        ]
+      },
+      "trackNumber": 1,
+      "rawTrackTitle": "歌姫"
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "kind": "release",
+      "releaseKind": "single",
+      "editionKind": "physical",
+      "componentKind": "cd",
+      "title": "歌姫",
+      "artistCredit": "V.W.P",
+      "url": "https://kamitsubaki-anime.jp/music/",
+      "releaseDate": "2025-07-30",
+      "catalogNumber": "KTR-201",
+      "catalogNumberAliases": [
+        "KTR-0201",
+        "KTR-201"
+      ],
+      "barcode": "4582736589425",
+      "imageUrl": "https://kamitsubaki-anime.jp/assets/img/music/op_jk.jpg",
+      "evidenceUrls": [
+        "https://kamitsubaki-anime.jp/music/",
+        "https://www.gamers.co.jp/pd/10800021/"
+      ],
+      "evidence": {
+        "report": "B113",
+        "scope": "release_item",
+        "newVocalRecordingAsserted": false,
+        "records": [
+          "B113-001",
+          "B113-003",
+          "B113-004"
+        ]
+      },
+      "key": "chat-b113-utahime-cd-track-2",
+      "entry": {
+        "entryId": "f78ca0d9-9ac3-4b35-bad1-cf0a01948422",
+        "kind": "song_variant",
+        "primaryWorkId": "8c6506c7-289d-5a15-9bdb-213ea18698ce",
+        "title": "追憶",
+        "displayCredit": "V.W.P",
+        "variations": [],
+        "singerIds": [
+          "36129afb-1fe8-5255-958e-b090e17c7905",
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "9ab42d1f-671c-57c5-a5ce-b5bd4303232c",
+          "ae41fa12-3b09-52c0-bc08-1d9218492391",
+          "b8307e06-2046-5415-a1f7-0b892dd41041"
+        ]
+      },
+      "trackNumber": 2,
+      "rawTrackTitle": "追憶"
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-12-08",
+      "key": "d185-related-TEObom_cRPc",
+      "entry": {
+        "entryId": "4331657f-ccdd-414a-951c-c08f5d3eedd8",
+        "kind": "song_variant",
+        "primaryWorkId": "38d51e8b-c2ed-55d6-bceb-f2115799152d",
+        "title": "ころしちゃった!",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "kind": "youtube",
+      "url": "https://www.youtube.com/watch?v=TEObom_cRPc",
+      "title": "【歌って踊ってみた】ころしちゃった! / covered by ヰ世界情緒",
+      "titleBasis": "editorial",
+      "mediaKind": "short_video",
+      "publishedOn": "2026-08-07",
+      "relatedFullVideoId": "tSzv_eQH5RU",
+      "authorName": "ヰ世界情緒 -Isekaijoucho-",
+      "authorUrl": "https://www.youtube.com/@isekaijoucho",
+      "evidenceUrls": [
+        "https://www.youtube.com/watch?v=TEObom_cRPc",
+        "https://www.youtube.com/channel/UCah4_WVjmr8XA7i5aigwV-Q"
+      ],
+      "evidence": {
+        "report": "B120",
+        "basis": "official_description_index_preserved_in_B120",
+        "sameMasterAsserted": false
+      }
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-12-08",
+      "key": "d185-related-3DYD311JFDU",
+      "entry": {
+        "entryId": "2beb11f5-eb4b-44cb-84b1-7e935b298d68",
+        "kind": "song_variant",
+        "primaryWorkId": "93701476-9d22-5905-9081-d5d867dcb12c",
+        "title": "まぼろしの行方",
+        "displayCredit": "ヰ世界情緒",
+        "variations": [],
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ]
+      },
+      "kind": "youtube",
+      "url": "https://www.youtube.com/watch?v=3DYD311JFDU",
+      "title": "【Music Archive】まぼろしの行方",
+      "titleBasis": "editorial",
+      "mediaKind": "short_video",
+      "publishedOn": "2026-11-15",
+      "relatedFullVideoId": "egZZpZPaJmo",
+      "authorName": "ヰ世界情緒 -Isekaijoucho-",
+      "authorUrl": "https://www.youtube.com/@isekaijoucho",
+      "evidenceUrls": [
+        "https://ckworks.jp/vinforadar/video/3DYD311JFDU",
+        "https://www.youtube.com/channel/UCah4_WVjmr8XA7i5aigwV-Q"
+      ],
+      "evidence": {
+        "report": "B122",
+        "basis": "official_channel_and_mirrored_full_url",
+        "sameMasterAsserted": false
+      }
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-12-08",
+      "key": "d185-related-3eIor7k1vSs",
+      "entry": {
+        "entryId": "f27f9134-825c-4a0b-9dab-dc57c8e9c966",
+        "kind": "song_variant",
+        "primaryWorkId": "8e8e2788-72b4-50d5-8384-92d9b6ee4553",
+        "title": "暮れなずむ約束",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "kind": "youtube",
+      "url": "https://www.youtube.com/watch?v=3eIor7k1vSs",
+      "title": "【Music Archive】暮れなずむ約束",
+      "titleBasis": "editorial",
+      "mediaKind": "short_video",
+      "publishedOn": "2026-11-22",
+      "relatedFullVideoId": "RcWMQCnAafY",
+      "authorName": "ヰ世界情緒 -Isekaijoucho-",
+      "authorUrl": "https://www.youtube.com/@isekaijoucho",
+      "evidenceUrls": [
+        "https://yutura.net/channel/28641/video/3eIor7k1vSs/",
+        "https://www.youtube.com/channel/UCah4_WVjmr8XA7i5aigwV-Q"
+      ],
+      "evidence": {
+        "report": "B122",
+        "basis": "official_channel_and_mirrored_exact_full_video_heading",
+        "sameMasterAsserted": false
+      }
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-12-08",
+      "key": "d185-related-oe3yBqXsSDw",
+      "entry": {
+        "entryId": "3f1fe286-d04a-459f-a9af-e7772f0360d5",
+        "kind": "song_variant",
+        "primaryWorkId": "d4adeac4-fad5-5af5-9d5e-ba3723dc82f2",
+        "title": "V〈Re-birth version〉",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "kind": "youtube",
+      "url": "https://www.youtube.com/watch?v=oe3yBqXsSDw",
+      "title": "【歌ってみた】V〈Re-birth version〉 / covered by ヰ世界情緒",
+      "titleBasis": "editorial",
+      "mediaKind": "short_video",
+      "publishedOn": "2026-12-05",
+      "relatedFullVideoId": "ScSYk12eCTk",
+      "authorName": "ヰ世界情緒 -Isekaijoucho-",
+      "authorUrl": "https://www.youtube.com/@isekaijoucho",
+      "evidenceUrls": [
+        "https://yutura.net/channel/28641/video/oe3yBqXsSDw/",
+        "https://www.youtube.com/channel/UCah4_WVjmr8XA7i5aigwV-Q"
+      ],
+      "evidence": {
+        "report": "B126",
+        "basis": "official_channel_and_mirrored_exact_full_video_heading",
+        "sameMasterAsserted": false
+      }
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-12-08",
+      "key": "d185-related-typqHIECrck",
+      "entry": {
+        "entryId": "2c130953-3c9c-4d02-a1e8-a8f237eb6b56",
+        "kind": "song_variant",
+        "primaryWorkId": "40aa4d65-a4a1-5928-8cdb-61f4c4ab4b6c",
+        "title": "誰もいない絵で",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "kind": "youtube",
+      "url": "https://www.youtube.com/watch?v=typqHIECrck",
+      "title": "【Music Archive】誰もいない絵で",
+      "titleBasis": "editorial",
+      "mediaKind": "short_video",
+      "publishedOn": "2026-12-06",
+      "relatedFullVideoId": "LgR34fFacVw",
+      "authorName": "ヰ世界情緒 -Isekaijoucho-",
+      "authorUrl": "https://www.youtube.com/@isekaijoucho",
+      "evidenceUrls": [
+        "https://ckworks.jp/vinforadar/video/typqHIECrck",
+        "https://www.youtube.com/channel/UCah4_WVjmr8XA7i5aigwV-Q"
+      ],
+      "evidence": {
+        "report": "B127-recovered",
+        "basis": "official_channel_and_mirrored_full_url",
+        "sameMasterAsserted": false
+      }
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-12-08",
+      "key": "d185-alias-steam-ost",
+      "entry": {
+        "entryId": "81ec6b69-3b37-4f09-a1fb-1b25d156cccd",
+        "kind": "song_variant",
+        "primaryWorkId": "db5f4cbe-1dc2-4b5c-88d4-333e1d589826",
+        "title": "Alias",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "kind": "download_album",
+      "url": "https://store.steampowered.com/app/5086660/",
+      "title": "偽りのアリス -Retold Tale- Original Soundtrack",
+      "artistCredit": "VISUAL ARTS / team Aeca",
+      "releaseDate": "2026-11-27",
+      "trackNumber": 1,
+      "rawTrackTitle": "Alias",
+      "firstFull": true,
+      "partialDebut": {
+        "date": "2026-09-18",
+        "videoId": "V6ISfJpDthE"
+      },
+      "evidenceUrls": [
+        "https://prtimes.jp/main/html/rd/p/000000103.000147227.html",
+        "https://store.steampowered.com/app/5086660/",
+        "https://steamdb.info/app/5086660/"
+      ],
+      "evidence": {
+        "report": "B123",
+        "releaseDateBasis": "JST: publisher launch and same-day soundtrack availability; Steam English storefront labels Nov 26, timestamp corroboration 2026-11-27 02:00 UTC",
+        "trackDurationSeconds": 186,
+        "sameMasterAsserted": false
+      }
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-12-08",
+      "key": "d185-related-fy2IEAhR5Cg",
+      "entry": {
+        "entryId": "c6972d8d-1bbe-4fec-ab9a-0a9edc9e40e3",
+        "primaryWorkId": "378892de-fade-590f-b309-d22428b47ac4",
+        "title": "死ぬのがいいわ",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": [],
+        "kind": "song_variant",
+        "displayCredit": "ヰ世界情緒"
+      },
+      "kind": "youtube",
+      "url": "https://www.youtube.com/watch?v=fy2IEAhR5Cg",
+      "title": "【歌ってみた】死ぬのがいいわ / covered by ヰ世界情緒",
+      "titleBasis": "editorial",
+      "mediaKind": "short_video",
+      "publishedOn": "2026-11-14",
+      "relatedFullVideoId": "VjjKPXgQquQ",
+      "authorName": "ヰ世界情緒 -Isekaijoucho-",
+      "authorUrl": "https://www.youtube.com/@isekaijoucho",
+      "evidenceUrls": [
+        "https://ckworks.jp/vinforadar/video/fy2IEAhR5Cg",
+        "https://www.youtube.com/channel/UCah4_WVjmr8XA7i5aigwV-Q"
+      ],
+      "evidence": {
+        "report": "B115-002 and D184 B114",
+        "basis": "official_channel_and_mirrored_full_url",
+        "sameMasterAsserted": false
+      }
     }
   ],
   "exclusions": [
@@ -18181,6 +18561,1525 @@
         "previousNames": [
           "岡嶋かな多, Shao Hao, Nay Shalom"
         ]
+      }
+    },
+    {
+      "key": "chat-d183-a5304276-792b-47aa-aaef-bca85485b20e",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "a5304276-792b-47aa-aaef-bca85485b20e",
+        "kind": "song_variant",
+        "primaryWorkId": "def26c05-9432-5f46-b8b0-4cf2ee4d4340",
+        "title": "ほしをみるひと",
+        "displayCredit": "ヰ世界情緒",
+        "variations": [],
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ]
+      },
+      "creditBasis": [
+        [
+          "original",
+          "arranger",
+          "近藤芳樹"
+        ],
+        [
+          "original",
+          "composer",
+          "橘井健一・大川茂伸"
+        ],
+        [
+          "original",
+          "lyricist",
+          "西憂花・まだら牛"
+        ],
+        [
+          "work",
+          "arranger",
+          "近藤芳樹"
+        ],
+        [
+          "work",
+          "composer",
+          "橘井健一・大川茂伸"
+        ],
+        [
+          "work",
+          "lyricist",
+          "西憂花・まだら牛"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "B104"
+        ],
+        "observations": [
+          {
+            "recordId": "B104-001",
+            "field": "credit",
+            "sourceScope": "original_work",
+            "sourceWording": "作詞：西憂花、まだら牛",
+            "note": "D182保存参照ではlyricist.namesが「西憂花・まだら牛」の1文字列。二人に分ける構造修正候補。既存の人物ID同定はWorkに委ねる。"
+          },
+          {
+            "recordId": "B104-002",
+            "field": "credit",
+            "sourceScope": "original_work",
+            "sourceWording": "作曲：橘井健一、大川茂伸",
+            "note": "D182保存参照ではcomposer.namesが「橘井健一・大川茂伸」の1文字列。編曲近藤芳樹は参照一致し再提案しない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://nakedpeak.jp/",
+            "kind": "official",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "映画公式サイト主題歌欄本文に日本語・英語の作詞人名を個別列挙"
+          },
+          {
+            "url": "https://camp-fire.jp/projects/653933/view/activities/474697",
+            "kind": "official",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "映画企画運営による2023年5月8日の本人告知本文。作詞2名個別表記"
+          },
+          {
+            "url": "https://nakedpeak.jp/",
+            "kind": "official",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "映画公式サイト主題歌欄本文に作曲人名を個別列挙"
+          },
+          {
+            "url": "https://camp-fire.jp/projects/653933/view/activities/474697",
+            "kind": "official",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "映画企画運営による当該MVのスタッフ告知本文"
+          }
+        ],
+        "reviewedReplacement": true,
+        "note": "Exact entry, source work and frozen raw credit basis only. Existing identities are reused by their credited names. Unspecified arrangement and recording duties are unchanged."
+      },
+      "credits": {
+        "lyricist": [
+          "西憂花",
+          "まだら牛"
+        ],
+        "composer": [
+          "橘井健一",
+          "大川茂伸"
+        ]
+      },
+      "creditScopes": {
+        "lyricist": "work",
+        "composer": "work"
+      },
+      "replaceExistingCredits": [
+        "lyricist",
+        "composer"
+      ],
+      "metadata": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "西憂花"
+          },
+          {
+            "role": "lyricist",
+            "name": "まだら牛"
+          },
+          {
+            "role": "composer",
+            "name": "橘井健一"
+          },
+          {
+            "role": "composer",
+            "name": "大川茂伸"
+          },
+          {
+            "role": "arranger",
+            "name": "近藤芳樹"
+          }
+        ]
+      },
+      "metadataBasis": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "西憂花・まだら牛"
+          },
+          {
+            "role": "composer",
+            "name": "橘井健一・大川茂伸"
+          },
+          {
+            "role": "arranger",
+            "name": "近藤芳樹"
+          }
+        ]
+      },
+      "url": "https://nakedpeak.jp/"
+    },
+    {
+      "key": "chat-d183-cf96b9f2-bd90-477a-b300-4a2d454db61d",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "cf96b9f2-bd90-477a-b300-4a2d454db61d",
+        "kind": "song_variant",
+        "primaryWorkId": "851c6e81-0155-5bba-ba03-4441ce163eae",
+        "title": "感情",
+        "displayCredit": "V.W.P",
+        "variations": [],
+        "singerIds": [
+          "36129afb-1fe8-5255-958e-b090e17c7905",
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "9ab42d1f-671c-57c5-a5ce-b5bd4303232c",
+          "ae41fa12-3b09-52c0-bc08-1d9218492391",
+          "b8307e06-2046-5415-a1f7-0b892dd41041"
+        ]
+      },
+      "creditBasis": [
+        [
+          "work",
+          "arranger",
+          "朝比奈健人"
+        ],
+        [
+          "work",
+          "composer",
+          "松田純一, MILKEY"
+        ],
+        [
+          "work",
+          "lyricist",
+          "AMAMOGU"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "B105"
+        ],
+        "observations": [
+          {
+            "recordId": "B105-002",
+            "field": "credit_structure",
+            "sourceScope": "work",
+            "sourceWording": "作曲：松田純一, MILKEY",
+            "note": "D182の保存参照はcomposer.names=[\"松田純一, MILKEY\"]。1文字列から2人へ構造分離。作詞・編曲は一致し再提出しない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://kamitsubaki.jp/discography/v-w-p/3085/",
+            "kind": "official",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "KAMITSUBAKI STUDIO「感情」配信個別ページで歌唱・作詞・作曲・編曲の原文を直接閲覧。"
+          }
+        ],
+        "reviewedReplacement": true,
+        "note": "Exact entry, source work and frozen raw credit basis only. Existing identities are reused by their credited names. Unspecified arrangement and recording duties are unchanged."
+      },
+      "credits": {
+        "composer": [
+          "松田純一",
+          "MILKEY"
+        ]
+      },
+      "creditScopes": {
+        "composer": "work"
+      },
+      "replaceExistingCredits": [
+        "composer"
+      ],
+      "metadata": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "AMAMOGU"
+          },
+          {
+            "role": "composer",
+            "name": "松田純一"
+          },
+          {
+            "role": "composer",
+            "name": "MILKEY"
+          },
+          {
+            "role": "arranger",
+            "name": "朝比奈健人"
+          }
+        ]
+      },
+      "metadataBasis": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "AMAMOGU"
+          },
+          {
+            "role": "composer",
+            "name": "松田純一, MILKEY"
+          },
+          {
+            "role": "arranger",
+            "name": "朝比奈健人"
+          }
+        ]
+      },
+      "url": "https://kamitsubaki.jp/discography/v-w-p/3085/"
+    },
+    {
+      "key": "chat-d183-a7b1e00d-4f2d-48fe-a54d-824ce237dd0b",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "a7b1e00d-4f2d-48fe-a54d-824ce237dd0b",
+        "kind": "song_variant",
+        "primaryWorkId": "5ab3b234-b19b-5ddb-8ed2-4a451a308783",
+        "title": "同盟 (現象II(再) ver.)",
+        "displayCredit": "V.W.P with 狐子",
+        "variations": [],
+        "singerIds": [
+          "36129afb-1fe8-5255-958e-b090e17c7905",
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "9ab42d1f-671c-57c5-a5ce-b5bd4303232c",
+          "ae41fa12-3b09-52c0-bc08-1d9218492391",
+          "b8307e06-2046-5415-a1f7-0b892dd41041"
+        ]
+      },
+      "creditBasis": [
+        [
+          "original",
+          "arranger",
+          "MEG (MEGMETAL)"
+        ],
+        [
+          "original",
+          "composer",
+          "岡嶋かな多/山本隼人/MEG (MEGMETAL)"
+        ],
+        [
+          "original",
+          "lyricist",
+          "岡嶋かな多/山本隼人"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "B105"
+        ],
+        "observations": [
+          {
+            "recordId": "B105-005",
+            "field": "credit_structure",
+            "sourceScope": "original_work",
+            "sourceWording": "作詞：Kanata Okajima/Hayato Yamamoto",
+            "note": "D182の本エントリは「岡嶋かな多/山本隼人」を1文字列として保存。他の同workIdエントリはすでにKanata Okajima・Hayato Yamamotoを個人別に保持。Workが既存人物IDと和英表記を照合する。版名の変更・編曲者の推定をしない。"
+          },
+          {
+            "recordId": "B105-006",
+            "field": "credit_structure",
+            "sourceScope": "original_work",
+            "sourceWording": "作曲：Kanata Okajima/Hayato Yamamoto/MEG (MEGMETAL)",
+            "note": "D182の本エントリは「岡嶋かな多/山本隼人/MEG (MEGMETAL)」を1文字列として保存。同一workIdの既存他エントリ3名と揃える構造候補。公式ページ上の原曲編曲MEGをこのライブ版の編曲として流用しない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://kamitsubaki.jp/discography/v-w-p/3219/",
+            "kind": "official",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "KAMITSUBAKI STUDIO「同盟」原曲配信ページの作詞・作曲・編曲を直接閲覧（2024-03-06）。現象II(再)録音に対する個別編曲の記述ではない。"
+          }
+        ],
+        "reviewedReplacement": true,
+        "note": "Exact entry, source work and frozen raw credit basis only. Existing identities are reused by their credited names. Unspecified arrangement and recording duties are unchanged."
+      },
+      "credits": {
+        "lyricist": [
+          "Kanata Okajima",
+          "Hayato Yamamoto"
+        ],
+        "composer": [
+          "Kanata Okajima",
+          "Hayato Yamamoto",
+          "MEG (MEGMETAL)"
+        ]
+      },
+      "creditScopes": {
+        "lyricist": "original",
+        "composer": "original"
+      },
+      "replaceExistingCredits": [
+        "lyricist",
+        "composer"
+      ],
+      "metadata": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "Kanata Okajima"
+          },
+          {
+            "role": "lyricist",
+            "name": "Hayato Yamamoto"
+          },
+          {
+            "role": "composer",
+            "name": "Kanata Okajima"
+          },
+          {
+            "role": "composer",
+            "name": "Hayato Yamamoto"
+          },
+          {
+            "role": "composer",
+            "name": "MEG (MEGMETAL)"
+          },
+          {
+            "role": "arranger",
+            "name": "MEG (MEGMETAL)"
+          }
+        ]
+      },
+      "metadataBasis": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "岡嶋かな多/山本隼人"
+          },
+          {
+            "role": "composer",
+            "name": "岡嶋かな多/山本隼人/MEG (MEGMETAL)"
+          },
+          {
+            "role": "arranger",
+            "name": "MEG (MEGMETAL)"
+          }
+        ]
+      },
+      "url": "https://kamitsubaki.jp/discography/v-w-p/3219/"
+    },
+    {
+      "key": "chat-d183-a7984370-6f9b-4109-a8f4-0213cd167247",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "a7984370-6f9b-4109-a8f4-0213cd167247",
+        "kind": "song_variant",
+        "primaryWorkId": "3d37539d-ac86-5aeb-b140-0f4583db0789",
+        "title": "何億光年の孤独",
+        "displayCredit": "ヰ世界情緒",
+        "variations": [],
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ]
+      },
+      "creditBasis": [
+        [
+          "work",
+          "arranger",
+          "rionos"
+        ],
+        [
+          "work",
+          "composer",
+          "rionos"
+        ],
+        [
+          "work",
+          "lyricist",
+          "rionos"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "B106"
+        ],
+        "observations": [
+          {
+            "recordId": "B106-001",
+            "field": "credit",
+            "sourceScope": "version",
+            "sourceWording": "4. 何億光年の孤独 - ヰ世界情緒 （作詞・作曲・編曲：rionos)",
+            "note": "Awakeの収録トラック4に明記された編曲。現D182参照の当該entryのarranger.namesは空。ライブ再演・独立solo/リミックスへの同一編曲適用はしない。作詞作曲は既存と一致し重複提案しない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://kamitsubaki.jp/discography/kaf/831/",
+            "kind": "official",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "KAMITSUBAKI STUDIOディスコグラフィーの曲別収録リストを直接閲覧。対象トラック番号・歌唱名義・作詞作曲編曲を一行で確認。"
+          }
+        ],
+        "reviewedReplacement": false,
+        "note": "Exact entry, source work and frozen raw credit basis only. Existing identities are reused by their credited names. Unspecified arrangement and recording duties are unchanged."
+      },
+      "credits": {
+        "arranger": [
+          "rionos"
+        ]
+      },
+      "creditScopes": {
+        "arranger": "version"
+      },
+      "url": "https://kamitsubaki.jp/discography/kaf/831/"
+    },
+    {
+      "key": "chat-d183-1f15847e-171d-489d-a22d-3a4d06a0cd21",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "1f15847e-171d-489d-a22d-3a4d06a0cd21",
+        "kind": "song_variant",
+        "primaryWorkId": "d78197a3-282f-555c-a0cd-a20f97d8fb29",
+        "title": "この夢に弔いを",
+        "displayCredit": "ヰ世界情緒",
+        "variations": [],
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ]
+      },
+      "creditBasis": [
+        [
+          "work",
+          "arranger",
+          "rionos"
+        ],
+        [
+          "work",
+          "composer",
+          "rionos"
+        ],
+        [
+          "work",
+          "lyricist",
+          "rionos"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "B106"
+        ],
+        "observations": [
+          {
+            "recordId": "B106-002",
+            "field": "credit",
+            "sourceScope": "version",
+            "sourceWording": "7. この夢に弔いを- ヰ世界情緒 （作詞・作曲・編曲：rionos)",
+            "note": "Awakeの収録トラック7に明記された編曲。現D182参照の当該entryのarranger.namesは空。ライブ再演・独立solo/リミックスへの同一編曲適用はしない。作詞作曲は既存と一致し重複提案しない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://kamitsubaki.jp/discography/kaf/831/",
+            "kind": "official",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "KAMITSUBAKI STUDIOディスコグラフィーの曲別収録リストを直接閲覧。対象トラック番号・歌唱名義・作詞作曲編曲を一行で確認。"
+          }
+        ],
+        "reviewedReplacement": false,
+        "note": "Exact entry, source work and frozen raw credit basis only. Existing identities are reused by their credited names. Unspecified arrangement and recording duties are unchanged."
+      },
+      "credits": {
+        "arranger": [
+          "rionos"
+        ]
+      },
+      "creditScopes": {
+        "arranger": "version"
+      },
+      "url": "https://kamitsubaki.jp/discography/kaf/831/"
+    },
+    {
+      "key": "chat-d183-2b06be9b-5835-4d6c-9251-c3ab496ad9f7",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "2b06be9b-5835-4d6c-9251-c3ab496ad9f7",
+        "kind": "song_variant",
+        "primaryWorkId": "c6b9caf2-6682-571e-95d0-98f7d7a7e352",
+        "title": "生きていく光は",
+        "displayCredit": "夜河世界",
+        "variations": [],
+        "singerIds": []
+      },
+      "creditBasis": [
+        [
+          "work",
+          "arranger",
+          "rionos"
+        ],
+        [
+          "work",
+          "composer",
+          "rionos"
+        ],
+        [
+          "work",
+          "lyricist",
+          "rionos"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "B106"
+        ],
+        "observations": [
+          {
+            "recordId": "B106-003",
+            "field": "credit",
+            "sourceScope": "version",
+            "sourceWording": "4：生きていく光は／歌唱：夜河世界　作詞・作曲・編曲：rionos",
+            "note": "Memoriesの収録トラック4に明記された編曲。現D182参照の当該entryのarranger.namesは空。ライブ再演・独立solo/リミックスへの同一編曲適用はしない。作詞作曲は既存と一致し重複提案しない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://kamitsubaki.jp/discography/other/833/",
+            "kind": "official",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "KAMITSUBAKI STUDIOディスコグラフィーの曲別収録リストを直接閲覧。対象トラック番号・歌唱名義・作詞作曲編曲を一行で確認。"
+          }
+        ],
+        "reviewedReplacement": false,
+        "note": "Exact entry, source work and frozen raw credit basis only. Existing identities are reused by their credited names. Unspecified arrangement and recording duties are unchanged."
+      },
+      "credits": {
+        "arranger": [
+          "rionos"
+        ]
+      },
+      "creditScopes": {
+        "arranger": "version"
+      },
+      "url": "https://kamitsubaki.jp/discography/other/833/"
+    },
+    {
+      "key": "chat-d183-c88c2b28-3f04-40f6-ad06-9cc3e7cb560a",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "c88c2b28-3f04-40f6-ad06-9cc3e7cb560a",
+        "kind": "song_variant",
+        "primaryWorkId": "b979a25e-9538-5318-ace1-33f0fa0dcec4",
+        "title": "革命道中",
+        "displayCredit": "ヰ世界情緒 × 梓川",
+        "variations": [],
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ]
+      },
+      "creditBasis": [
+        [
+          "work",
+          "arranger",
+          "Shin Sakiura"
+        ],
+        [
+          "work",
+          "composer",
+          "アイナ・ジ・エンド, Shin Sakiura"
+        ],
+        [
+          "work",
+          "lyricist",
+          "アイナ・ジ・エンド, Shin Sakiura"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "B109"
+        ],
+        "observations": [
+          {
+            "recordId": "B109-001",
+            "field": "credit",
+            "sourceScope": "original_work",
+            "sourceWording": "作詞・作曲アイナ・ジ・エンド、Shin Sakiura、編曲はShin Sakiuraが担当。",
+            "note": "原曲の作詞・作曲は2名。D182単一文字列「アイナ・ジ・エンド, Shin Sakiura」を2人物へ。原曲のShin Sakiura編曲をヰ世界情緒×梓川のカバー版編曲へ流用しない。"
+          },
+          {
+            "recordId": "B109-002",
+            "field": "credit",
+            "sourceScope": "original_work",
+            "sourceWording": "作詞・作曲アイナ・ジ・エンド、Shin Sakiura、編曲はShin Sakiuraが担当。",
+            "note": "作曲についても原曲の2名を人物別登録。作詞と作曲を1項目へ結合しない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://ainatheend.jp/news/detail.php?id=1125067",
+            "kind": "official",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "原曲歌手・アイナ・ジ・エンド公式ニュース2025-05-20本文の作詞・作曲・編曲文を直接確認。別歌唱版の編曲ではない。"
+          }
+        ],
+        "reviewedReplacement": true,
+        "note": "Exact entry, source work and frozen raw credit basis only. Existing identities are reused by their credited names. Unspecified arrangement and recording duties are unchanged."
+      },
+      "credits": {
+        "lyricist": [
+          "アイナ・ジ・エンド",
+          "Shin Sakiura"
+        ],
+        "composer": [
+          "アイナ・ジ・エンド",
+          "Shin Sakiura"
+        ]
+      },
+      "creditScopes": {
+        "lyricist": "original",
+        "composer": "original"
+      },
+      "replaceExistingCredits": [
+        "lyricist",
+        "composer"
+      ],
+      "metadata": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "アイナ・ジ・エンド"
+          },
+          {
+            "role": "lyricist",
+            "name": "Shin Sakiura"
+          },
+          {
+            "role": "composer",
+            "name": "アイナ・ジ・エンド"
+          },
+          {
+            "role": "composer",
+            "name": "Shin Sakiura"
+          },
+          {
+            "role": "arranger",
+            "name": "Shin Sakiura"
+          }
+        ]
+      },
+      "metadataBasis": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "アイナ・ジ・エンド, Shin Sakiura"
+          },
+          {
+            "role": "composer",
+            "name": "アイナ・ジ・エンド, Shin Sakiura"
+          },
+          {
+            "role": "arranger",
+            "name": "Shin Sakiura"
+          }
+        ]
+      },
+      "url": "https://ainatheend.jp/news/detail.php?id=1125067"
+    },
+    {
+      "key": "chat-d183-145a1282-983e-41de-9935-dd63d4207f60",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "145a1282-983e-41de-9935-dd63d4207f60",
+        "kind": "song_variant",
+        "primaryWorkId": "92c2c0f2-baa3-5d69-b54e-b9613f7b25ac",
+        "title": "FREELY TOMORROW",
+        "displayCredit": "ヰ世界情緒",
+        "variations": [],
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ]
+      },
+      "creditBasis": [
+        [
+          "work",
+          "arranger",
+          "Mitchie M"
+        ],
+        [
+          "work",
+          "composer",
+          "Mitchie M"
+        ],
+        [
+          "work",
+          "lyricist",
+          "ЯIRE, Mitchie M"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "B109"
+        ],
+        "observations": [
+          {
+            "recordId": "B109-003",
+            "field": "credit",
+            "sourceScope": "original_work",
+            "sourceWording": "私の楽曲『FREELY TOMORROW』（作詞はЯIREさんと共作）",
+            "note": "原曲制作者本人が共同作詞を明示。D182の一つの人名「ЯIRE, Mitchie M」を2人へ。composer=Mitchie Mは保存済みで再提案しない。原曲の初出2011年をヰ世界情緒歌唱版の初出日にしない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://mitchie-m.com/blog/information/project-sekai-freely-tomorrow/",
+            "kind": "official",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "原曲制作者Mitchie M本人2022-12-16の記事本文。作詞をЯIREと共作と明記。"
+          },
+          {
+            "url": "https://mitchie-m.com/blog/hatsune-miku/freely-tomorrow-10th-anniversary/",
+            "kind": "official",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "原曲制作者Mitchie M本人2021-07-31回顧記事本文にЯIREとの共作。記事中のяIREの大小文字は別人としない。"
+          }
+        ],
+        "reviewedReplacement": true,
+        "note": "Exact entry, source work and frozen raw credit basis only. Existing identities are reused by their credited names. Unspecified arrangement and recording duties are unchanged."
+      },
+      "credits": {
+        "lyricist": [
+          "ЯIRE",
+          "Mitchie M"
+        ]
+      },
+      "creditScopes": {
+        "lyricist": "original"
+      },
+      "replaceExistingCredits": [
+        "lyricist"
+      ],
+      "metadata": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "ЯIRE"
+          },
+          {
+            "role": "lyricist",
+            "name": "Mitchie M"
+          },
+          {
+            "role": "composer",
+            "name": "Mitchie M"
+          },
+          {
+            "role": "arranger",
+            "name": "Mitchie M"
+          }
+        ]
+      },
+      "metadataBasis": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "ЯIRE, Mitchie M"
+          },
+          {
+            "role": "composer",
+            "name": "Mitchie M"
+          },
+          {
+            "role": "arranger",
+            "name": "Mitchie M"
+          }
+        ]
+      },
+      "url": "https://mitchie-m.com/blog/information/project-sekai-freely-tomorrow/"
+    },
+    {
+      "key": "chat-d183-0695e401-81d1-4376-a11e-ab1c2ebdd0c7",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "0695e401-81d1-4376-a11e-ab1c2ebdd0c7",
+        "kind": "song_variant",
+        "primaryWorkId": "70e89b04-4e47-5685-9b44-0a360cfc8caa",
+        "title": "桜流し",
+        "displayCredit": "ヰ世界情緒",
+        "variations": [],
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ]
+      },
+      "creditBasis": [
+        [
+          "work",
+          "arranger",
+          "宇多田ヒカル・Paul Carter"
+        ],
+        [
+          "work",
+          "composer",
+          "宇多田ヒカル・Paul Carter"
+        ],
+        [
+          "work",
+          "lyricist",
+          "宇多田ヒカル"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "B109"
+        ],
+        "observations": [
+          {
+            "recordId": "B109-004",
+            "field": "credit",
+            "sourceScope": "original_work",
+            "sourceWording": "作曲：Utada Hikaru，Paul Carter",
+            "note": "原曲作曲は2人。D182の「宇多田ヒカル・Paul Carter」を人物別へ分離する候補。宇多田ヒカル/Utada Hikaruは既存同一人物IDと突合。ヰ世界情緒録音の版別編曲（Kevin、Sosuke Oikawa）を変えない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.joysound.com/web/search/song/246339",
+            "kind": "service",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "原曲宇多田ヒカルのJOYSOUND楽曲情報「作曲 Utada Hikaru，Paul Carter」を直接確認。"
+          },
+          {
+            "url": "https://news.panasonic.com/jp/topics/150086",
+            "kind": "third_party",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "2016-11-18 Panasonicニュース本文に原曲アルバム曲別「11. 桜流し Music by Utada Hikaru and Paul Carter / Words by Utada Hikaru」。原盤側の収録曲情報を掲載する協業企業記事。"
+          },
+          {
+            "url": "https://tower.jp/item/3184921",
+            "kind": "service",
+            "access": "search_excerpt",
+            "checkedOn": "2026-11-13",
+            "location": "EMI発売元提供説明を含むTower Records商品検索結果に宇多田ヒカルとPaul Carterが作曲と表示。商品ページ直接オープンは403、検索本文でのみ確認。"
+          }
+        ],
+        "reviewedReplacement": true,
+        "note": "Exact entry, source work and frozen raw credit basis only. Existing identities are reused by their credited names. Unspecified arrangement and recording duties are unchanged."
+      },
+      "credits": {
+        "composer": [
+          "宇多田ヒカル",
+          "Paul Carter"
+        ]
+      },
+      "creditScopes": {
+        "composer": "original"
+      },
+      "replaceExistingCredits": [
+        "composer"
+      ],
+      "metadata": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "宇多田ヒカル"
+          },
+          {
+            "role": "composer",
+            "name": "宇多田ヒカル"
+          },
+          {
+            "role": "composer",
+            "name": "Paul Carter"
+          },
+          {
+            "role": "arranger",
+            "name": "宇多田ヒカル・Paul Carter"
+          }
+        ]
+      },
+      "metadataBasis": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "宇多田ヒカル"
+          },
+          {
+            "role": "composer",
+            "name": "宇多田ヒカル・Paul Carter"
+          },
+          {
+            "role": "arranger",
+            "name": "宇多田ヒカル・Paul Carter"
+          }
+        ]
+      },
+      "url": "https://www.joysound.com/web/search/song/246339"
+    },
+    {
+      "key": "chat-d183-192b2ab7-ab19-4f1a-bdbc-655c4741c7b6",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "192b2ab7-ab19-4f1a-bdbc-655c4741c7b6",
+        "kind": "song_variant",
+        "primaryWorkId": "ea811755-b5cc-5ec7-b241-b5533b89b464",
+        "title": "強気",
+        "displayCredit": "V.W.P",
+        "variations": [],
+        "singerIds": [
+          "36129afb-1fe8-5255-958e-b090e17c7905",
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "9ab42d1f-671c-57c5-a5ce-b5bd4303232c",
+          "ae41fa12-3b09-52c0-bc08-1d9218492391",
+          "b8307e06-2046-5415-a1f7-0b892dd41041"
+        ]
+      },
+      "creditBasis": [
+        [
+          "work",
+          "arranger",
+          "久保田真悟 (Jazzin'park)"
+        ],
+        [
+          "work",
+          "composer",
+          "岡嶋かな多, Jazzin'park"
+        ],
+        [
+          "work",
+          "lyricist",
+          "岡嶋かな多, 栗原暁 (Jazzin'park)"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "B110"
+        ],
+        "observations": [
+          {
+            "recordId": "B110-001",
+            "field": "credit",
+            "sourceScope": "original_work",
+            "sourceWording": "作詞：Kanata Okajima・栗原暁(Jazzin'park)",
+            "note": "D182保存参照の単一のカンマ区切り文字列を個別の作者名へ分離する構造修正。原文Kanata Okajimaと既存「岡嶋かな多」の名寄せはWorkで確認し、重複人物を新設しない。作詞と作曲の担当数を混同しない。既報B087に編曲の公式MV説明と歌ネットの不一致があり、今回編曲は修正候補にしない。原曲作家の情報であり、ライブ版の編曲・録音担当は推定しない。"
+          },
+          {
+            "recordId": "B110-002",
+            "field": "credit",
+            "sourceScope": "original_work",
+            "sourceWording": "作曲：Kanata Okajima・久保田真悟(Jazzin'park)・栗原暁(Jazzin'park)",
+            "note": "D182保存参照の単一のカンマ区切り文字列を個別の作者名へ分離する構造修正。原文Kanata Okajimaと既存「岡嶋かな多」の名寄せはWorkで確認し、重複人物を新設しない。作詞と作曲の担当数を混同しない。既報B087に編曲の公式MV説明と歌ネットの不一致があり、今回編曲は修正候補にしない。原曲作家の情報であり、ライブ版の編曲・録音担当は推定しない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.qobuz.com/jp-ja/album/vwp/hl19y418434vc",
+            "kind": "service",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "PHENOMENON RECORDの2024-03-27発売「覚醒」4曲目「強気」。Composer/Lyricistを人物別に示す提供メタデータ本文。"
+          },
+          {
+            "url": "https://www.uta-net.com/song/352281/",
+            "kind": "service",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "V.W.P「強気」の歌詞ページ冒頭、作詞・作曲・編曲の各行。"
+          }
+        ],
+        "reviewedReplacement": true,
+        "note": "Exact entry, source work and frozen raw credit basis only. Existing identities are reused by their credited names. Unspecified arrangement and recording duties are unchanged.",
+        "nameSpellingNote": "Kanata Okajima / 岡嶋かな多 relation reuses D182 verification. Jazzin park individuals are explicitly named in this song metadata, not inferred from group membership. Parenthesis spacing follows existing standalone name pages."
+      },
+      "credits": {
+        "lyricist": [
+          "Kanata Okajima",
+          "栗原暁(Jazzin'park)"
+        ],
+        "composer": [
+          "Kanata Okajima",
+          "久保田真悟(Jazzin'park)",
+          "栗原暁(Jazzin'park)"
+        ]
+      },
+      "creditScopes": {
+        "lyricist": "work",
+        "composer": "work"
+      },
+      "replaceExistingCredits": [
+        "lyricist",
+        "composer"
+      ],
+      "metadata": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "Kanata Okajima"
+          },
+          {
+            "role": "lyricist",
+            "name": "栗原暁(Jazzin'park)"
+          },
+          {
+            "role": "composer",
+            "name": "Kanata Okajima"
+          },
+          {
+            "role": "composer",
+            "name": "久保田真悟(Jazzin'park)"
+          },
+          {
+            "role": "composer",
+            "name": "栗原暁(Jazzin'park)"
+          },
+          {
+            "role": "arranger",
+            "name": "久保田真悟 (Jazzin'park)"
+          }
+        ]
+      },
+      "metadataBasis": {
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "岡嶋かな多, 栗原暁 (Jazzin'park)"
+          },
+          {
+            "role": "composer",
+            "name": "岡嶋かな多, Jazzin'park"
+          },
+          {
+            "role": "arranger",
+            "name": "久保田真悟 (Jazzin'park)"
+          }
+        ]
+      },
+      "url": "https://www.qobuz.com/jp-ja/album/vwp/hl19y418434vc"
+    },
+    {
+      "key": "chat-d183-48432623-3315-49c5-8f86-461c6e771ab0",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "48432623-3315-49c5-8f86-461c6e771ab0",
+        "kind": "song_variant",
+        "primaryWorkId": "aaf251d0-c51b-5167-8401-7214d93d8051",
+        "title": "変身",
+        "displayCredit": "V.W.P & 裏命",
+        "variations": [],
+        "singerIds": [
+          "36129afb-1fe8-5255-958e-b090e17c7905",
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "9ab42d1f-671c-57c5-a5ce-b5bd4303232c",
+          "ae41fa12-3b09-52c0-bc08-1d9218492391",
+          "b8307e06-2046-5415-a1f7-0b892dd41041"
+        ]
+      },
+      "creditBasis": [
+        [
+          "work",
+          "arranger",
+          "安宅秀紀"
+        ],
+        [
+          "work",
+          "composer",
+          "カンザキイオリ"
+        ],
+        [
+          "work",
+          "lyricist",
+          "カンザキイオリ"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "R038"
+        ],
+        "observations": [
+          {
+            "recordId": "R038-003",
+            "field": "titleKana",
+            "sourceScope": "original_work",
+            "sourceWording": "変身(henshin) V.W.P",
+            "note": "基本題名のみのよみ。原曲の歌ネット英語版題名ローマ字表記であり、作者本人の正式指定と断定しない。別ライブ版・別録音の同一性や版名の読みは未検証。 旧保存参照はreadingReference=null。これは現行所有者DBの空欄を直接確認した意味ではない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.uta-net.com/global/en/lyric/342886/",
+            "kind": "service",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "歌ネット英語版で原曲V.W.Pの独立した歌詞ページ本文・題名ローマ字を確認。"
+          }
+        ],
+        "basicTitleOnly": true,
+        "officialArtistReadingVerified": false
+      },
+      "metadata": {
+        "titleKana": "へんしん"
+      },
+      "metadataBasis": {
+        "titleKana": null
+      },
+      "url": "https://www.uta-net.com/global/en/lyric/342886/"
+    },
+    {
+      "key": "chat-d183-b814bf14-9662-4280-879c-81c41069d335",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "b814bf14-9662-4280-879c-81c41069d335",
+        "kind": "song_variant",
+        "primaryWorkId": "ad4d19c0-1b4d-5744-92ef-cab362ce1ec9",
+        "title": "電脳",
+        "displayCredit": "V.W.P & V.I.P",
+        "variations": [],
+        "singerIds": [
+          "36129afb-1fe8-5255-958e-b090e17c7905",
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "9ab42d1f-671c-57c5-a5ce-b5bd4303232c",
+          "ae41fa12-3b09-52c0-bc08-1d9218492391",
+          "b8307e06-2046-5415-a1f7-0b892dd41041"
+        ]
+      },
+      "creditBasis": [
+        [
+          "work",
+          "arranger",
+          "カンザキイオリ"
+        ],
+        [
+          "work",
+          "composer",
+          "カンザキイオリ"
+        ],
+        [
+          "work",
+          "lyricist",
+          "カンザキイオリ"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "R038"
+        ],
+        "observations": [
+          {
+            "recordId": "R038-006",
+            "field": "titleKana",
+            "sourceScope": "original_work",
+            "sourceWording": "電脳(dennou) V.W.P",
+            "note": "基本題名のみのよみ。原曲の歌ネット英語版題名ローマ字表記であり、作者本人の正式指定と断定しない。別ライブ版・別録音の同一性や版名の読みは未検証。 旧保存参照はreadingReference=null。これは現行所有者DBの空欄を直接確認した意味ではない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.uta-net.com/global/en/lyric/342893/",
+            "kind": "service",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "歌ネット英語版で原曲V.W.Pの独立した歌詞ページ本文・題名ローマ字を確認。"
+          }
+        ],
+        "basicTitleOnly": true,
+        "officialArtistReadingVerified": false
+      },
+      "metadata": {
+        "titleKana": "でんのう"
+      },
+      "metadataBasis": {
+        "titleKana": null
+      },
+      "url": "https://www.uta-net.com/global/en/lyric/342893/"
+    },
+    {
+      "key": "chat-d183-0d843407-54e4-4dbe-bda3-26a738256c27",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "0d843407-54e4-4dbe-bda3-26a738256c27",
+        "kind": "song_variant",
+        "primaryWorkId": "ad4d19c0-1b4d-5744-92ef-cab362ce1ec9",
+        "title": "電脳 -THE DAY THE EARTH STOOD STILL-",
+        "displayCredit": "V.W.P",
+        "variations": [],
+        "singerIds": [
+          "36129afb-1fe8-5255-958e-b090e17c7905",
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "9ab42d1f-671c-57c5-a5ce-b5bd4303232c",
+          "ae41fa12-3b09-52c0-bc08-1d9218492391",
+          "b8307e06-2046-5415-a1f7-0b892dd41041"
+        ]
+      },
+      "creditBasis": [
+        [
+          "work",
+          "arranger",
+          "カンザキイオリ"
+        ],
+        [
+          "work",
+          "composer",
+          "カンザキイオリ"
+        ],
+        [
+          "work",
+          "lyricist",
+          "カンザキイオリ"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "R038"
+        ],
+        "observations": [
+          {
+            "recordId": "R038-008",
+            "field": "titleKana",
+            "sourceScope": "original_work",
+            "sourceWording": "電脳(dennou) V.W.P",
+            "note": "基本題名のみのよみ。原曲の歌ネット英語版題名ローマ字表記であり、作者本人の正式指定と断定しない。別ライブ版・別録音の同一性や版名の読みは未検証。 このentryの版サフィックスは読みに含めず、元参照のフル表記を基本名だけに上書きしない。 旧保存参照はreadingReference=null。これは現行所有者DBの空欄を直接確認した意味ではない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.uta-net.com/global/en/lyric/342893/",
+            "kind": "service",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "歌ネット英語版で原曲V.W.Pの独立した歌詞ページ本文・題名ローマ字を確認。"
+          }
+        ],
+        "basicTitleOnly": true,
+        "officialArtistReadingVerified": false
+      },
+      "metadata": {
+        "titleKana": "でんのう"
+      },
+      "metadataBasis": {
+        "titleKana": null
+      },
+      "url": "https://www.uta-net.com/global/en/lyric/342893/"
+    },
+    {
+      "key": "chat-d183-b917906f-3323-41e6-acaf-2b1f50b2c89f",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "b917906f-3323-41e6-acaf-2b1f50b2c89f",
+        "kind": "song_variant",
+        "primaryWorkId": "9d3fb83d-e0b3-5b96-b347-75711308d94d",
+        "title": "玩具",
+        "displayCredit": "V.W.P & 裏命",
+        "variations": [],
+        "singerIds": [
+          "36129afb-1fe8-5255-958e-b090e17c7905",
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "9ab42d1f-671c-57c5-a5ce-b5bd4303232c",
+          "ae41fa12-3b09-52c0-bc08-1d9218492391",
+          "b8307e06-2046-5415-a1f7-0b892dd41041"
+        ]
+      },
+      "creditBasis": [
+        [
+          "work",
+          "arranger",
+          "カンザキイオリ"
+        ],
+        [
+          "work",
+          "composer",
+          "カンザキイオリ"
+        ],
+        [
+          "work",
+          "lyricist",
+          "カンザキイオリ"
+        ]
+      ],
+      "evidence": {
+        "reports": [
+          "R039"
+        ],
+        "observations": [
+          {
+            "recordId": "R039-004",
+            "field": "titleKana",
+            "sourceScope": "original_work",
+            "sourceWording": "玩具(gangu) V.W.P",
+            "note": "同一workIdの基本題名に関する歌詞サービス明示ローマ字。原曲と別版を同一録音と推定しない。歌ネットの曲名読みを本人・作者の公式読み指定と混同しない。 旧保存参照では基本題名readingReference=null。現行DBの空欄を確認したものではない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.uta-net.com/global/en/lyric/342889/",
+            "kind": "service",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "歌ネット英語版、該当V.W.P原曲歌詞の独立ページ本文でタイトル直後のローマ字を直接確認。"
+          },
+          {
+            "url": "https://kamitsubaki.jp/news/2023/07/12/2451/",
+            "kind": "official",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "KAMITSUBAKI STUDIO公式「玩具」配信告知本文のリンク末尾 /gangu を照合（主根拠は歌ネット曲名）。"
+          }
+        ],
+        "basicTitleOnly": true,
+        "officialArtistReadingVerified": false
+      },
+      "metadata": {
+        "titleKana": "がんぐ"
+      },
+      "metadataBasis": {
+        "titleKana": null
+      },
+      "url": "https://www.uta-net.com/global/en/lyric/342889/"
+    },
+    {
+      "key": "chat-d183-0dd053d3-bb52-4283-b053-439d9fac3ca2",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "0dd053d3-bb52-4283-b053-439d9fac3ca2",
+        "kind": "song_variant",
+        "primaryWorkId": "ae2bbe13-3978-541d-8abb-552222c16300",
+        "title": "祭壇",
+        "displayCredit": "V.W.P & 裏命",
+        "variations": [],
+        "singerIds": [
+          "36129afb-1fe8-5255-958e-b090e17c7905",
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "9ab42d1f-671c-57c5-a5ce-b5bd4303232c",
+          "ae41fa12-3b09-52c0-bc08-1d9218492391",
+          "b8307e06-2046-5415-a1f7-0b892dd41041"
+        ]
+      },
+      "creditBasis": [],
+      "evidence": {
+        "reports": [
+          "R039"
+        ],
+        "observations": [
+          {
+            "recordId": "R039-005",
+            "field": "titleKana",
+            "sourceScope": "original_work",
+            "sourceWording": "祭壇(saidan) V.W.P",
+            "note": "同一workIdの基本題名に関する歌詞サービス明示ローマ字。原曲と別版を同一録音と推定しない。歌ネットの曲名読みを本人・作者の公式読み指定と混同しない。 旧保存参照では基本題名readingReference=null。現行DBの空欄を確認したものではない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.uta-net.com/global/en/lyric/342892/",
+            "kind": "service",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "歌ネット英語版、該当V.W.P原曲歌詞の独立ページ本文でタイトル直後のローマ字を直接確認。"
+          }
+        ],
+        "basicTitleOnly": true,
+        "officialArtistReadingVerified": false
+      },
+      "metadata": {
+        "titleKana": "さいだん"
+      },
+      "metadataBasis": {
+        "titleKana": null
+      },
+      "url": "https://www.uta-net.com/global/en/lyric/342892/"
+    },
+    {
+      "key": "chat-d183-14380c81-cbce-4555-9119-31d9487a3a82",
+      "status": "active",
+      "checkedOn": "2026-11-14",
+      "entry": {
+        "entryId": "14380c81-cbce-4555-9119-31d9487a3a82",
+        "kind": "song_variant",
+        "primaryWorkId": "ae2bbe13-3978-541d-8abb-552222c16300",
+        "title": "祭壇",
+        "displayCredit": "春猿火 feat. ヰ世界情緒",
+        "variations": [],
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "b8307e06-2046-5415-a1f7-0b892dd41041"
+        ]
+      },
+      "creditBasis": [],
+      "evidence": {
+        "reports": [
+          "R039"
+        ],
+        "observations": [
+          {
+            "recordId": "R039-006",
+            "field": "titleKana",
+            "sourceScope": "original_work",
+            "sourceWording": "祭壇(saidan) V.W.P",
+            "note": "同一workIdの基本題名に関する歌詞サービス明示ローマ字。原曲と別版を同一録音と推定しない。歌ネットの曲名読みを本人・作者の公式読み指定と混同しない。 旧保存参照では基本題名readingReference=null。現行DBの空欄を確認したものではない。"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.uta-net.com/global/en/lyric/342892/",
+            "kind": "service",
+            "access": "direct",
+            "checkedOn": "2026-11-13",
+            "location": "歌ネット英語版、該当V.W.P原曲歌詞の独立ページ本文でタイトル直後のローマ字を直接確認。"
+          }
+        ],
+        "basicTitleOnly": true,
+        "officialArtistReadingVerified": false
+      },
+      "metadata": {
+        "titleKana": "さいだん"
+      },
+      "metadataBasis": {
+        "titleKana": null
+      },
+      "url": "https://www.uta-net.com/global/en/lyric/342892/"
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-12-08",
+      "key": "d185-alias-arranger",
+      "entry": {
+        "entryId": "81ec6b69-3b37-4f09-a1fb-1b25d156cccd",
+        "kind": "song_variant",
+        "primaryWorkId": "db5f4cbe-1dc2-4b5c-88d4-333e1d589826",
+        "title": "Alias",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "url": "https://prtimes.jp/main/html/rd/p/000000103.000147227.html",
+      "creditBasis": [],
+      "credits": {
+        "arranger": [
+          "岩見 陸"
+        ]
+      },
+      "creditScopes": {
+        "arranger": "version"
+      },
+      "evidence": {
+        "report": "B123-003",
+        "scope": "publisher confirmed arrangement of the song; no OP staff transferred"
       }
     }
   ],

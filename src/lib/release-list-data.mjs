@@ -42,23 +42,24 @@ function rowsFromModel(model,options){
  }
  const externalUrls=new Set(),externalCredits=new Map();
  for(const entry of model.entries.values()){
-  if(!registeredSongSourcesForEntry(entry,options.sourceRecords).some(r=>r.kind==='digital_single'))continue;
+  if(!registeredSongSourcesForEntry(entry,options.sourceRecords).some(r=>['digital_single','release','download_album'].includes(r.kind)))continue;
   // The song adapter owns identity guards, retirement and canonical hand-off.
   for(const product of songReleasesForEntry(entry,model.works.get(entry.detail.primaryWorkId)??{},undefined,options.sourceRecords)){
    if(!product.externalUrl)continue;
-   if(!externalCredits.has(product.externalUrl))externalCredits.set(product.externalUrl,new Set());
-   externalCredits.get(product.externalUrl).add(singleReleaseCreditFromModel(model,entry.detail.entryId));
-   if(externalUrls.has(product.externalUrl))continue;
-   externalUrls.add(product.externalUrl);
-   const artwork=rankArtworkCandidates([{kind:'digital_single',imageUrl:product.imageUrl,sourceUrl:product.imageSourceUrl}]);
-   rows.push({key:product.releaseItemId,familyId:null,title:product.family.title,href:product.externalUrl,external:true,
-    category:'music',date:day(product.edition?.releaseDate),kindLabel:'配信シングル',
+   const productKey=product.externalProductKey??product.externalUrl,digitalSingle=product.edition?.editionKind==='digital'&&product.family.releaseKind==='single';
+   if(!externalCredits.has(productKey))externalCredits.set(productKey,new Set());
+   externalCredits.get(productKey).add(text(product.artistCredit)||singleReleaseCreditFromModel(model,entry.detail.entryId));
+   if(externalUrls.has(productKey))continue;
+   externalUrls.add(productKey);
+   const artwork=rankArtworkCandidates([{kind:digitalSingle?'digital_single':'release',imageUrl:product.imageUrl,sourceUrl:product.imageSourceUrl}]);
+   rows.push({key:product.releaseItemId,...(product.externalProductKey?{externalProductKey:productKey}:{}),familyId:null,title:product.family.title,href:product.externalUrl,external:true,
+    category:'music',date:day(product.edition?.releaseDate),kindLabel:digitalSingle?'配信シングル':product.purchaseOnly?'ダウンロードアルバム':releaseKindLabel(product.family.releaseKind),
     thumbnailUrl:artwork[0]?.imageUrl??null,thumbnailUrls:artwork.map(x=>x.imageUrl)});
   }
  }
  return rows.map(row=>{
   if(!row.external)return row;
-  const credits=externalCredits.get(row.href);
+  const credits=externalCredits.get(row.externalProductKey??row.href);
   return {...row,displayCredit:credits?.size===1?[...credits][0]:''};
  });
 }

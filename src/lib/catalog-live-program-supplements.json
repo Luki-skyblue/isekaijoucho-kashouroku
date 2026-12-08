@@ -225,6 +225,79 @@
           "vocalEntryKey": "fes26-utahime"
         }
       ]
+    },
+    {
+      "status": "active",
+      "sourceId": "D185-AFASG26",
+      "checkedOn": "2026-12-08",
+      "sourceLabel": "ヰ世界情緒 information",
+      "url": "https://x.com/isekai_info/status/2126689928956481826",
+      "evidenceClass": "two_artist_information_posts_via_mirror_plus_official_organizer",
+      "evidenceUrls": [
+        "https://teapawt.net/isekai_info/status/2126689928956481826",
+        "https://www.nitter.cf/kaf_info/status/2126689319561965801",
+        "https://animefestival.asia/afasg26/schedule/",
+        "https://isekaijoucho.kamitsubaki.jp/contents/1112545?tag=all"
+      ],
+      "eventId": "9691c2de-85dc-55cd-9282-4f64faec7d49",
+      "title": "Anime Festival Asia Singapore 2026",
+      "occurrenceId": null,
+      "onlyOccurrenceOnDate": true,
+      "officialDate": "2026-11-28",
+      "items": [
+        {
+          "rawPosition": "1",
+          "rawLabel": "Answer (English ver.)",
+          "displayCredit": "花譜"
+        },
+        {
+          "rawPosition": "2",
+          "rawLabel": "BLUE SIGNAL",
+          "displayCredit": "花譜"
+        },
+        {
+          "rawPosition": "3",
+          "rawLabel": "ラケナリアの夢",
+          "displayCredit": "ヰ世界情緒",
+          "entry": {
+            "entryId": "9b0ebdd2-7a38-4692-ba73-af836a535858",
+            "kind": "song_variant",
+            "primaryWorkId": "6ed4a21c-cf3d-5dda-b974-018ee899e588",
+            "title": "ラケナリアの夢",
+            "displayCredit": "ヰ世界情緒",
+            "variations": [],
+            "singerIds": [
+              "81a01233-230e-50a8-a309-11275c794cd0"
+            ]
+          }
+        },
+        {
+          "rawPosition": "4",
+          "rawLabel": "シリウスの心臓",
+          "displayCredit": "ヰ世界情緒",
+          "entry": {
+            "entryId": "912cf6d0-0f06-4112-9bba-0b1333895122",
+            "kind": "song_variant",
+            "primaryWorkId": "5dd5d31d-4b77-5259-b5b9-d4828d4c1098",
+            "title": "シリウスの心臓",
+            "displayCredit": "ヰ世界情緒",
+            "variations": [],
+            "singerIds": [
+              "81a01233-230e-50a8-a309-11275c794cd0"
+            ]
+          }
+        },
+        {
+          "rawPosition": "5",
+          "rawLabel": "トウキョウ・シャンディ・ランデヴ",
+          "displayCredit": "花譜×ヰ世界情緒"
+        },
+        {
+          "rawPosition": "6",
+          "rawLabel": "歌姫",
+          "displayCredit": "花譜×ヰ世界情緒"
+        }
+      ]
     }
   ]
 }

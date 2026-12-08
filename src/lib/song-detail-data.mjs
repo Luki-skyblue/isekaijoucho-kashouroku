@@ -52,7 +52,18 @@ export function registeredSongSourcesForEntry(entry,records=SONG_SOURCE_RECORDS)
  const liveVideos=records===SONG_SOURCE_RECORDS?liveVocalRecordsForEntry(entry).filter(r=>r.video).map(r=>({key:r.key,status:'active',kind:'youtube',songType:r.songType,...r.video,entry:{...r.match,entryId:entry.detail.entryId}})):[];
  return [...arr(records),...liveVideos].filter(r=>r.status==='active'&&artworkEntryMatches(entry,r.entry)&&
   str(r.entry.displayCredit)===str(entry.detail.displayCredit)&&safeSongUrl(r.url)&&
-  (r.kind==='youtube'?youtubeId(r.url):r.kind==='x'?/^https:\/\/(?:x|twitter)\.com\/[^/]+\/status\/\d+$/.test(r.url):r.kind==='digital_single'));
+  (r.kind==='youtube'?youtubeId(r.url):r.kind==='x'?/^https:\/\/(?:x|twitter)\.com\/[^/]+\/status\/\d+$/.test(r.url):r.kind==='digital_single'||registeredCdSource(r)||registeredDownloadAlbum(r)));
+}
+// A printed CD is a product destination, not a playback or recording claim.
+// Other physical formats need their own reviewed metadata before admission.
+function registeredCdSource(r){
+ return r.kind==='release'&&r.releaseKind==='single'&&r.editionKind==='physical'&&r.componentKind==='cd'&&
+  dated(r.releaseDate)&&str(r.catalogNumber).trim()!==''&&str(r.title).trim()!==''&&
+  Number.isSafeInteger(r.trackNumber)&&r.trackNumber>0&&str(r.rawTrackTitle).trim()!=='';
+}
+function registeredDownloadAlbum(r){
+ return r.kind==='download_album'&&/^https:\/\/store\.steampowered\.com\/app\/[1-9]\d*\/$/.test(r.url)&&
+  dated(r.releaseDate)&&str(r.title).trim()!==''&&str(r.rawTrackTitle).trim()!==''&&Number.isSafeInteger(r.trackNumber)&&r.trackNumber>0;
 }
 // New owner drafts have no legacy classification. A sourced classification is
 // a display fallback for the exact entry, never a change to its DB review state.
@@ -76,8 +87,18 @@ export function songClassificationForEntry(entry,records=SONG_SOURCE_RECORDS,fac
 }
 export function songTypeForEntry(entry,records=SONG_SOURCE_RECORDS,factRecords=SONG_FACT_RECORDS){return songClassificationForEntry(entry,records,factRecords).category;}
 function sourceReleaseMatches(source,release){
- return source.kind==='digital_single'&&str(source.catalogNumber)!==''&&source.catalogNumber===release.edition?.catalogNumber&&
-  source.trackNumber===release.trackNumber;
+ if(source.trackNumber!==release.trackNumber)return false;
+ if(source.kind==='digital_single'){
+  if(str(source.catalogNumber)!=='')return source.catalogNumber===release.edition?.catalogNumber;
+  return dated(source.releaseDate)&&release.edition?.editionKind==='digital'&&source.releaseDate===release.edition?.releaseDate&&
+   arr(release.releaseResources).some(r=>r.officiality==='official'&&safeSongUrl(r.url)===safeSongUrl(source.url));
+ }
+ if(registeredDownloadAlbum(source))return release.family?.releaseKind==='album'&&release.edition?.editionKind==='digital'&&
+  release.edition.releaseDate===source.releaseDate&&release.rawTrackTitle===source.rawTrackTitle&&
+  arr(release.releaseResources).some(r=>r.officiality==='official'&&safeSongUrl(r.url)===source.url);
+ return registeredCdSource(source)&&release.family?.releaseKind===source.releaseKind&&release.edition?.editionKind==='physical'&&
+  release.component?.componentKind==='cd'&&release.edition.releaseDate===source.releaseDate&&release.rawTrackTitle===source.rawTrackTitle&&
+  [source.catalogNumber,...arr(source.catalogNumberAliases)].includes(release.edition.catalogNumber);
 }
 const sourceKey=url=>youtubeId(url)?'youtube:'+youtubeId(url):safeSongUrl(url)?.replace(/^https:\/\/twitter\.com\//,'https://x.com/');
 const excludedSourceKeys=(entry,records=SONG_SOURCE_EXCLUSIONS)=>new Set(registeredSongSourcesForEntry(entry,records).map(r=>sourceKey(r.url)));
@@ -146,13 +167,24 @@ function earliestKnownAppearance(entry,metadata,work,options,factRecords){
   if(dated(sourced.firstAppearance?.date)&&(!dated(metadata.firstAppearance?.date)||sourced.firstAppearance.date<metadata.firstAppearance.date))metadata.firstAppearance=sourced.firstAppearance;
  }
  const first=metadata.firstAppearance;
- const video=songVideosForEntry(entry,work,options.sourceRecords,options.sourceExclusions)
+ const videos=songVideosForEntry(entry,work,options.sourceRecords,options.sourceExclusions);
+ const video=videos
   .filter(v=>dated(v.publishedOn)).sort((a,b)=>a.publishedOn.localeCompare(b.publishedOn)||a.url.localeCompare(b.url))[0];
- if(!video||(dated(first?.date)&&first.date<=video.publishedOn))return metadata;
  // First appearance means the earliest publication currently known. A null
  // first date is a research gap; an older exact publication advances it.
- return {...metadata,firstAppearance:{date:video.publishedOn,label:youtubeId(video.url)?'YouTube':songListenLabel(video.url)==='Xで見る'?'X':'動画'},
+ if(video&&(!dated(first?.date)||first.date>video.publishedOn))metadata={...metadata,firstAppearance:{date:video.publishedOn,label:youtubeId(video.url)?'YouTube':songListenLabel(video.url)==='Xで見る'?'X':'動画'},
   firstAppearanceReview:{coverage:'unknown',partialConfirmed:false}};
+ // A confirmed partial debut and first complete product are separate dates.
+ // Only fill an unreviewed gap when the exact earlier video is still attached.
+ if(!metadata.firstFull&&!metadata.fieldReview?.firstFull&&
+  (!metadata.firstAppearanceReview?.coverage||metadata.firstAppearanceReview.coverage==='unknown')){
+  const full=known(registeredSongSourcesForEntry(entry,options.sourceRecords).filter(r=>registeredDownloadAlbum(r)&&
+   r.firstFull===true&&r.partialDebut?.date===metadata.firstAppearance?.date&&r.releaseDate>r.partialDebut.date&&
+   videos.some(v=>v.kind==='opening_video'&&youtubeId(v.url)===r.partialDebut.videoId&&v.publishedOn===r.partialDebut.date))
+   .map(r=>({date:r.releaseDate,label:r.title})));
+  if(full)metadata={...metadata,firstFull:full,firstAppearanceReview:{coverage:'partial',partialConfirmed:true}};
+ }
+ return metadata;
 }
 function artistCreditForEntry(entry,metadata,factRecords){
  if(Object.hasOwn(metadata??{},'artistCredit'))return str(metadata.artistCredit).trim()?metadata.artistCredit:null;
@@ -268,7 +300,8 @@ function songVideosForEntry(entry,work,sourceRecords,sourceExclusions,mediaCredi
    if(!videos.some(x=>youtubeId(x.url)&&youtubeId(x.url)===id||x.url===url))videos.push(video);
   }
  }
- for(const source of registeredSongSourcesForEntry(entry,sourceRecords).filter(r=>['youtube','x'].includes(r.kind))){
+ const sources=registeredSongSourcesForEntry(entry,sourceRecords).filter(r=>['youtube','x'].includes(r.kind));
+ for(const source of sources){
   const existing=videos.find(v=>sourceKey(v.url)===sourceKey(source.url));
   if(existing){
    existing.authorName=source.authorName??null;existing.authorUrl=source.authorUrl??null;
@@ -286,11 +319,14 @@ function songVideosForEntry(entry,work,sourceRecords,sourceExclusions,mediaCredi
  }
  videos.sort((a,b)=>(a.kind==='music_video'?0:1)-(b.kind==='music_video'?0:1)||str(a.publishedOn).localeCompare(str(b.publishedOn)));
  const excluded=excludedSourceKeys(entry,sourceExclusions);
- return videos.filter(v=>!excluded.has(sourceKey(v.url))).map(video=>({...video,credits:mediaCreditsForVideo(entry,video,work,mediaCreditRecords)}));
+ const visible=videos.filter(v=>!excluded.has(sourceKey(v.url))),fullIds=new Set(visible.filter(v=>v.kind!=='short_video').map(v=>youtubeId(v.url)).filter(Boolean));
+ const dependent=sources.filter(r=>r.kind==='youtube'&&r.relatedFullVideoId);
+ return visible.filter(v=>!dependent.some(r=>sourceKey(r.url)===sourceKey(v.url)&&!fullIds.has(r.relatedFullVideoId)&&v.mediaId==='registered:'+r.key))
+  .map(video=>({...video,credits:mediaCreditsForVideo(entry,video,work,mediaCreditRecords)}));
 }
 export function songReleasesForEntry(entry,work={},releaseRecords=RELEASE_ARTWORK_RECORDS,sourceRecords,additionalReleases=[]){
  const records=legacyRecords(entry),solo=exactSiriusSolo(entry);
- const sources=registeredSongSourcesForEntry(entry,sourceRecords).filter(r=>r.kind==='digital_single');
+ const sources=registeredSongSourcesForEntry(entry,sourceRecords).filter(r=>['digital_single','release','download_album'].includes(r.kind));
  const targets=registeredSongFactsForEntry(entry).flatMap(f=>arr(f.releaseItems));
  const rawReleases=arr(work.releases),releases=[];
  for(const r of rawReleases){
@@ -309,9 +345,13 @@ export function songReleasesForEntry(entry,work={},releaseRecords=RELEASE_ARTWOR
  // A registered external product remains an external link until it has an
  // actual catalogue family. Never invent a DB family ID or an empty detail.
  for(const source of sources)if(rawReleases.filter(r=>sourceReleaseMatches(source,r)).length!==1)releases.push({
-  releaseItemId:'registered:'+source.key,family:{title:source.title,releaseKind:'single'},
-  edition:{editionKind:'digital',releaseDate:source.releaseDate??null,catalogNumber:source.catalogNumber??null},
-  trackNumber:source.trackNumber??null,editionLabel:'配信',externalUrl:source.url,imageUrl:source.imageUrl??null,imageSourceUrl:source.url});
+  releaseItemId:'registered:'+source.key,family:{title:source.title,releaseKind:source.kind==='download_album'?'album':'single'},
+  edition:{editionKind:source.kind==='release'?'physical':'digital',releaseDate:source.releaseDate??null,catalogNumber:source.catalogNumber??null},
+  ...(source.kind==='release'?{component:{componentKind:'cd'},externalProductKey:[source.url,source.catalogNumber,source.releaseDate,'cd'].join('|')}:{}),
+  ...(str(source.artistCredit).trim()?{artistCredit:source.artistCredit}:{}),
+  ...(str(source.rawTrackTitle)?{rawTrackTitle:source.rawTrackTitle}:{}),
+  trackNumber:source.trackNumber??null,editionLabel:source.kind==='release'?'CD':source.kind==='download_album'?'ダウンロード':'配信',
+  ...(source.kind==='download_album'?{purchaseOnly:true}:{}),externalUrl:source.url,imageUrl:source.imageUrl??null,imageSourceUrl:source.url});
  return [...releases,...arr(additionalReleases).filter(r=>!releases.some(existing=>existing.releaseItemId===r.releaseItemId))];
 }
 function songLivesForEntry(entry,eventRecords=EVENT_ARTWORK_RECORDS,additionalLives=[]){
@@ -354,7 +394,7 @@ export function buildSongDetail(entry,work={},options={}){
   .filter(record=>!Object.hasOwn(record.metadata??{},'titleKana')||record.metadata.titleKana===metadata.titleKana)
   .flatMap(record=>arr(record.publicNotes)).filter(note=>str(note.text).trim()&&safeSongUrl(note.sourceUrl)).map(note=>({text:note.text})));
  return {detail:{...d,title:songDisplayTitle(d),...(vocalCredit?{vocalDisplayCredit:vocalCredit}:{}),legacySongType:songTypeForEntry(entry,options.sourceRecords,options.factRecords),singers:singersForEntry(entry)},metadata,credits:creditData.rows,originalCredits:creditData.originalCredits,originalArranger:creditData.originalArranger,...(creditData.originalArrangerCredit?{originalArrangerCredit:creditData.originalArrangerCredit}:{}),
-  artwork:images[0]??null,artworkCandidates:images,listenUrl:videos[0]?.url??known(registeredSongFactsForEntry(entry,options.factRecords).map(r=>safeSongUrl(r.listenUrl)))??releases.find(r=>r.externalUrl)?.externalUrl??null,videos,releases,lives:allLives,
+  artwork:images[0]??null,artworkCandidates:images,listenUrl:videos[0]?.url??known(registeredSongFactsForEntry(entry,options.factRecords).map(r=>safeSongUrl(r.listenUrl)))??releases.find(r=>r.externalUrl&&r.edition?.editionKind==='digital'&&!r.purchaseOnly)?.externalUrl??null,videos,releases,lives:allLives,
   hasUncertainLives:allLives.some(x=>x.uncertain),comparison:entry.compare??null,firstAppearanceLink:null,firstFullLink:null,...(notes.length?{notes}:{}),
   versionLabel:d.entryId===SIRIUS_DUET&&d.primaryWorkId===SIRIUS_WORK?'デュエット':null};
 }
