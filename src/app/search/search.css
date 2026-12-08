@@ -1,4 +1,7 @@
 .search-detail-page{max-width:1120px}
+.search-opening{margin:0;font:13px/1.8 var(--sans);color:var(--quiet);animation:search-opening-in 140ms 250ms both}
+@keyframes search-opening-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.search-opening{animation-duration:0ms}}
 .search-targets{display:flex;gap:28px;border-bottom:1px solid var(--hair);margin:22px 0 28px;overflow-x:auto;scrollbar-width:thin}
 .search-targets a{flex-shrink:0;padding:12px 0;border-bottom:2px solid transparent;color:var(--quiet);text-decoration:none;font-size:14px;white-space:nowrap}
 .search-targets a[aria-current=page]{border-color:var(--accent);color:var(--ink)}
