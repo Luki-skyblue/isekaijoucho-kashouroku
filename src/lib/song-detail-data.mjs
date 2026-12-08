@@ -122,14 +122,14 @@ const dated=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&N
 function reviewedMetadataForEntry(entry,metadata,factRecords){
  const facts=registeredSongFactsForEntry(entry,factRecords);
  let result=metadata;
- for(const key of ['titleKana','lyricsUrl','tieUp','firstAppearance','originalCredits','originalArtist']){
+ for(const key of ['titleKana','lyricsUrl','tieUp','originalTieUp','firstAppearance','originalCredits','originalArtist']){
   if(['not_found','not_applicable'].includes(metadata.fieldReview?.[key]?.outcome))continue;
   const values=facts.filter(r=>Object.hasOwn(r.metadataBasis??{},key)&&Object.hasOwn(r.metadata??{},key)&&
    (JSON.stringify(r.metadataBasis[key])===JSON.stringify(metadata[key])||
-    (key==='titleKana'||key==='originalArtist')&&r.metadataBasis[key]===null&&!Object.hasOwn(metadata,key))).map(r=>r.metadata[key]).filter(value=>{
+    (['titleKana','originalArtist','tieUp','originalTieUp'].includes(key)&&r.metadataBasis[key]===null&&!Object.hasOwn(metadata,key)))).map(r=>r.metadata[key]).filter(value=>{
     if(key==='titleKana'||key==='originalArtist')return typeof value==='string'&&!!value.trim()&&value.length<=500;
     if(key==='lyricsUrl')return typeof value==='string'&&!!safeSongUrl(value);
-    if(key==='tieUp')return typeof value==='string'&&!!value.trim();
+    if(key==='tieUp'||key==='originalTieUp')return typeof value==='string'&&!!value.trim();
     if(key==='originalCredits')return Array.isArray(value)&&value.every(c=>str(c.role).trim()&&str(c.name).trim())&&
      [...new Set([...arr(metadata.originalCredits),...value].map(c=>c.role))].every(role=>
       !['not_found','not_applicable'].includes(metadata.fieldReview?.credits?.[role]?.outcome)||
@@ -144,9 +144,14 @@ function reviewedMetadataForEntry(entry,metadata,factRecords){
 function earliestKnownAppearance(entry,metadata,work,options,factRecords){
  metadata=reviewedMetadataForEntry(entry,metadata,factRecords);
  // A scoped source review is a fallback, never a replacement for a later
- // canonical outcome or a named version credit. No placeholder becomes data.
+ // canonical outcome, populated tie-up or named version credit.
+ const reviewed=registeredSongFactsForEntry(entry,factRecords);
+ if(!metadata.tieUp&&!Object.hasOwn(metadata.fieldReview??{},'tieUp')){
+  const outcome=known(reviewed.map(r=>r.fieldReview?.tieUp?.outcome));
+  if(['not_found','not_applicable'].includes(outcome))metadata={...metadata,fieldReview:{...metadata.fieldReview,tieUp:{outcome}}};
+ }
  for(const role of ['lyricist','composer','arranger'])if(!Object.hasOwn(metadata.fieldReview?.credits??{},role)&&!arr(entry?.credits?.credits).some(c=>c.scope==='version'&&c.role===role)){
-  const outcome=known(registeredSongFactsForEntry(entry,factRecords).map(r=>r.fieldReview?.credits?.[role]?.outcome));
+  const outcome=known(reviewed.map(r=>r.fieldReview?.credits?.[role]?.outcome));
   if(['not_found','not_applicable'].includes(outcome))metadata={...metadata,fieldReview:{...metadata.fieldReview,credits:{...metadata.fieldReview?.credits,[role]:{outcome}}}};
  }
  metadata=classificationMetadataForEntry(entry,metadata,factRecords);

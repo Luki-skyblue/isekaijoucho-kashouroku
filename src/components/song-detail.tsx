@@ -35,19 +35,21 @@ export function CatalogSongDetail({song,initialTab='info',returnTo}:{song:SongDe
  const titlePrefix=formatSongTitleCredit(titleCredit,d.legacySongType,d.kind)!==titleCredit?'Covered by ':'';
  const firstReview=asObject(m.firstAppearanceReview),fullVisible=firstReview.coverage==='partial'&&firstReview.partialConfirmed===true;
  const originalAuthors=song.originalCredits.filter(c=>['lyricist','composer'].includes(c.role)&&!song.credits.some(row=>songCreditRole(d,row)==='original_'+c.role&&row.names.includes(c.name)));
- const originalInfo=isCoverSongType(d.legacySongType)&&(str(m.originalArtist)||str(m.originalVocal)||song.originalArranger||originalAuthors.length>0);
+ const originalTieUp=str(m.originalTieUp),tieUpReview=asObject(review.tieUp);
+ const originalInfo=isCoverSongType(d.legacySongType)&&(str(m.originalArtist)||str(m.originalVocal)||originalTieUp||song.originalArranger||originalAuthors.length>0);
+ const tieUpVisible=!!str(m.tieUp)||!['not_found','not_applicable'].includes(str(tieUpReview.outcome));
  const hero=song.artwork;
  const imageUrl=hero?.imageUrl??null,heroShape=hero&&(['mv','cover','live_mv','other_video'].includes(hero.kind)||(hero.kind==='manual'&&youtubeId(hero.sourceUrl)))?'video':'jacket';
  const info=<>
   <dl className="song-detail-facts"><dt>歌唱</dt><dd>{singers?<SingerNames detail={{...d,displayCredit:singers}}/>:<Value value={singers}/>}</dd><dt>楽曲区分</dt><dd><Value value={d.kind==='medley'?'メドレー':songTypeLabel(d.legacySongType)}/></dd>
    <dt>初出</dt><dd><First value={m.firstAppearance} review={review.firstAppearance} link={song.firstAppearanceLink}/></dd>
    {fullVisible&&<><dt>初出（フル）</dt><dd><First value={m.firstFull} review={review.firstFull} link={song.firstFullLink}/></dd></>}
-   <dt>タイアップ</dt><dd><Value value={m.tieUp} review={review.tieUp}/></dd>
+   {tieUpVisible&&<><dt>タイアップ</dt><dd><Value value={m.tieUp} review={review.tieUp}/></dd></>}
    {variations.length>0&&<><dt>バリエーション</dt><dd>{variations.join(' / ')}</dd></>}
   </dl>
   <div className="song-detail-credits"><dl className="song-detail-facts">{song.credits.map(c=><div className="song-detail-fact-pair" key={c.role}><dt>{creditRoleLabel(songCreditRole(d,c))}</dt><dd>{c.people.length?c.people.map((person,i)=><span key={person.name}>{i>0?'・':''}<CreditName name={person.name} personKey={person.personKey} parts={person.parts}/></span>):<Value value={c.value} review={c.review}/>}</dd></div>)}</dl></div>
   {originalInfo&&<div className="song-detail-original"><h2>原曲</h2><dl className="song-detail-facts">
-   {str(m.originalArtist)&&<><dt>アーティスト</dt><dd>{str(m.originalArtist)}</dd></>}{str(m.originalVocal)&&<><dt>歌唱</dt><dd>{str(m.originalVocal)}</dd></>}{originalAuthors.map(c=><div className="song-detail-fact-pair" key={c.role+'|'+c.name}><dt>{creditRoleLabel(c.role)}</dt><dd><CreditName name={c.name} personKey={c.personKey} parts={c.parts}/></dd></div>)}{song.originalArranger&&<><dt>編曲</dt><dd><CreditName name={song.originalArranger} parts={song.originalArrangerCredit?.parts}/></dd></>}
+   {str(m.originalArtist)&&<><dt>アーティスト</dt><dd>{str(m.originalArtist)}</dd></>}{str(m.originalVocal)&&<><dt>歌唱</dt><dd>{str(m.originalVocal)}</dd></>}{originalAuthors.map(c=><div className="song-detail-fact-pair" key={c.role+'|'+c.name}><dt>{creditRoleLabel(c.role)}</dt><dd><CreditName name={c.name} personKey={c.personKey} parts={c.parts}/></dd></div>)}{song.originalArranger&&<><dt>編曲</dt><dd><CreditName name={song.originalArranger} parts={song.originalArrangerCredit?.parts}/></dd></>}{originalTieUp&&<><dt>タイアップ</dt><dd>{originalTieUp}</dd></>}
   </dl></div>}
   {safeSongUrl(m.lyricsUrl)&&<dl className="song-detail-facts song-detail-lyrics"><dt>歌詞</dt><dd><a href={safeSongUrl(m.lyricsUrl)!} target="_blank" rel="noopener noreferrer">{new URL(str(m.lyricsUrl)).hostname==='piapro.jp'?'piaproで読む':'歌詞を見る'} ↗</a></dd></dl>}
   {!!song.notes?.length&&<div className="song-detail-supplement"><h2>備考</h2>{song.notes.map((note,i)=><p className="song-detail-note" key={i}>{note.text}</p>)}</div>}

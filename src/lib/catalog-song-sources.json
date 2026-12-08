@@ -20220,6 +20220,476 @@
         "report": "B125",
         "scope": "printed original billing and authors; no arrangement inference"
       }
+    },
+    {
+      "checkedOn": "2026-12-08",
+      "status": "active",
+      "key": "d198-visible-wakacchainaine-checked",
+      "entry": {
+        "entryId": "625dd4d9-075c-498e-b152-76a8b017aa60",
+        "title": "分かっちゃいないね",
+        "kind": "song_variant",
+        "primaryWorkId": "4eb0a8ab-a156-4de3-872a-1c14cc73268d",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "url": "https://www.youtube.com/watch?v=E_uHmxIbjBU",
+      "creditBasis": [],
+      "fieldReview": {
+        "tieUp": {
+          "outcome": "not_found"
+        },
+        "credits": {
+          "arranger": {
+            "outcome": "not_found"
+          }
+        }
+      },
+      "evidence": {
+        "scope": "this_vocal_version",
+        "checkedDescription": "https://ckworks.jp/vinforadar/video/E_uHmxIbjBU",
+        "note": "原曲と作詞・作曲、イラスト、Mixを掲載。歌唱版の編曲担当とタイアップは確認できない。"
+      }
+    },
+    {
+      "checkedOn": "2026-12-08",
+      "status": "active",
+      "key": "d198-visible-fatal-checked",
+      "entry": {
+        "entryId": "f95216be-1833-4768-aa9b-be265c717c73",
+        "kind": "song_variant",
+        "primaryWorkId": "f661806b-5233-4426-8d72-5d69b5f22824",
+        "title": "ファタール",
+        "displayCredit": "ヰ世界情緒 × 夜乃くろむ",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "e827fa7d-2562-56c4-9984-742c9b2281f8"
+        ],
+        "variations": []
+      },
+      "url": "https://www.youtube.com/watch?v=SySRldWdFs0",
+      "creditBasis": [],
+      "fieldReview": {
+        "tieUp": {
+          "outcome": "not_found"
+        },
+        "credits": {
+          "arranger": {
+            "outcome": "not_found"
+          }
+        }
+      },
+      "evidence": {
+        "scope": "this_vocal_version",
+        "checkedDescription": "https://ckworks.jp/vinforadar/video/SySRldWdFs0",
+        "note": "歌唱版の作詞・作曲（原曲）、歌唱、イラスト、Mixを掲載。原曲のアニメ主題歌起用と歌唱版を区別。"
+      }
+    },
+    {
+      "checkedOn": "2026-12-08",
+      "status": "active",
+      "key": "d198-visible-string-theocracy-checked",
+      "entry": {
+        "entryId": "e2035c03-dc9b-4f10-9f2f-06b956556707",
+        "kind": "song_variant",
+        "primaryWorkId": "1f45268e-fb48-4206-a6fe-c1182e0a3c7d",
+        "title": "String Theocracy",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "url": "https://www.youtube.com/watch?v=bi5Kgp9o594",
+      "creditBasis": [],
+      "fieldReview": {
+        "tieUp": {
+          "outcome": "not_found"
+        },
+        "credits": {
+          "arranger": {
+            "outcome": "not_found"
+          }
+        }
+      },
+      "evidence": {
+        "scope": "this_vocal_version",
+        "checkedDescription": "https://ckworks.jp/vinforadar/video/bi5Kgp9o594",
+        "note": "歌唱版の原曲紹介、原曲の作詞・作曲、イラスト、Mixを掲載。ゲームの主題歌起用は原曲。"
+      }
+    },
+    {
+      "checkedOn": "2026-12-08",
+      "status": "active",
+      "key": "d198-visible-loop-the-room-checked",
+      "entry": {
+        "entryId": "ec7a3087-97d2-416a-a950-21562334b698",
+        "kind": "song_variant",
+        "primaryWorkId": "82276abc-fce5-48a1-8650-2608481bb2bb",
+        "title": "ループザルーム",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "url": "https://www.youtube.com/watch?v=N4nnSxcNr9c",
+      "creditBasis": [],
+      "fieldReview": {
+        "tieUp": {
+          "outcome": "not_found"
+        },
+        "credits": {
+          "arranger": {
+            "outcome": "not_found"
+          }
+        }
+      },
+      "evidence": {
+        "scope": "this_vocal_version",
+        "checkedDescription": "https://ckworks.jp/vinforadar/video/N4nnSxcNr9c",
+        "note": "原曲と作詞・作曲、イラスト、Mixを掲載。歌唱版の編曲担当とタイアップは確認できない。セガによる原曲の収録見合わせは起用の根拠にしない。"
+      }
+    },
+    {
+      "checkedOn": "2026-12-08",
+      "status": "active",
+      "key": "d198-visible-fatal-original-tie-up",
+      "entry": {
+        "entryId": "f95216be-1833-4768-aa9b-be265c717c73",
+        "kind": "song_variant",
+        "primaryWorkId": "f661806b-5233-4426-8d72-5d69b5f22824",
+        "title": "ファタール",
+        "displayCredit": "ヰ世界情緒 × 夜乃くろむ",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "e827fa7d-2562-56c4-9984-742c9b2281f8"
+        ],
+        "variations": []
+      },
+      "url": "https://ichigoproduction.com/Season2/news/index00170000.html",
+      "creditBasis": [],
+      "metadata": {
+        "originalTieUp": "TVアニメ『【推しの子】』第2期オープニング主題歌"
+      },
+      "metadataBasis": {
+        "originalTieUp": null
+      },
+      "evidence": {
+        "scope": "original_work",
+        "corroboration": "https://tatsuyakitani.com/news/1843/"
+      }
+    },
+    {
+      "checkedOn": "2026-12-08",
+      "status": "active",
+      "key": "d198-visible-string-theocracy-original-tie-up",
+      "entry": {
+        "entryId": "e2035c03-dc9b-4f10-9f2f-06b956556707",
+        "kind": "song_variant",
+        "primaryWorkId": "1f45268e-fb48-4206-a6fe-c1182e0a3c7d",
+        "title": "String Theocracy",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "url": "https://linkco.re/qvPTVARd?lang=en",
+      "creditBasis": [],
+      "metadata": {
+        "originalTieUp": "ゲーム『Library of Ruina』主題歌",
+        "originalArtist": "Mili"
+      },
+      "metadataBasis": {
+        "originalTieUp": null,
+        "originalArtist": null
+      },
+      "evidence": {
+        "scope": "original_work",
+        "corroboration": "https://www.youtube.com/watch?v=nOj_A3aZxGs"
+      }
+    },
+    {
+      "checkedOn": "2026-12-08",
+      "status": "active",
+      "key": "d198-visible-loop-the-room-original-artist",
+      "entry": {
+        "entryId": "ec7a3087-97d2-416a-a950-21562334b698",
+        "kind": "song_variant",
+        "primaryWorkId": "82276abc-fce5-48a1-8650-2608481bb2bb",
+        "title": "ループザルーム",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "url": "https://www.youtube.com/watch?v=icBDYkfxpMs",
+      "creditBasis": [],
+      "metadata": {
+        "originalArtist": "ルシノ"
+      },
+      "metadataBasis": {
+        "originalArtist": null
+      },
+      "evidence": {
+        "scope": "original_work",
+        "corroboration": "https://linkco.re/4HYZQc65?lang=ja"
+      }
+    },
+    {
+      "checkedOn": "2026-12-08",
+      "status": "active",
+      "key": "d198-visible-wakacchainaine-original-arranger",
+      "entry": {
+        "entryId": "625dd4d9-075c-498e-b152-76a8b017aa60",
+        "title": "分かっちゃいないね",
+        "kind": "song_variant",
+        "primaryWorkId": "4eb0a8ab-a156-4de3-872a-1c14cc73268d",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "url": "https://www.youtube.com/watch?v=W5N6e4yDOn0",
+      "creditBasis": [],
+      "metadata": {
+        "originalArtist": "monet feat.花隈千冬",
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "ﾏﾅﾑｼﾞｬﾊﾟﾝ"
+          },
+          {
+            "role": "composer",
+            "name": "ﾏﾅﾑｼﾞｬﾊﾟﾝ"
+          },
+          {
+            "role": "arranger",
+            "name": "ﾏﾅﾑｼﾞｬﾊﾟﾝ"
+          }
+        ]
+      },
+      "metadataBasis": {
+        "originalArtist": null,
+        "originalCredits": []
+      },
+      "evidence": {
+        "scope": "original_work",
+        "corroboration": "https://www.youtube.com/watch?v=v4kWR_REDEU"
+      }
+    },
+    {
+      "checkedOn": "2026-12-08",
+      "status": "active",
+      "key": "d198-visible-fatal-original-arranger",
+      "entry": {
+        "entryId": "f95216be-1833-4768-aa9b-be265c717c73",
+        "kind": "song_variant",
+        "primaryWorkId": "f661806b-5233-4426-8d72-5d69b5f22824",
+        "title": "ファタール",
+        "displayCredit": "ヰ世界情緒 × 夜乃くろむ",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0",
+          "e827fa7d-2562-56c4-9984-742c9b2281f8"
+        ],
+        "variations": []
+      },
+      "url": "https://www.youtube.com/watch?v=MmeA6PCF5BM",
+      "creditBasis": [],
+      "metadata": {
+        "originalArtist": "GEMN",
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "キタニタツヤ"
+          },
+          {
+            "role": "composer",
+            "name": "キタニタツヤ"
+          },
+          {
+            "role": "arranger",
+            "name": "Giga"
+          }
+        ]
+      },
+      "metadataBasis": {
+        "originalArtist": null,
+        "originalCredits": []
+      },
+      "evidence": {
+        "scope": "original_work",
+        "corroboration": "https://www.uta-net.com/song/356822/"
+      }
+    },
+    {
+      "checkedOn": "2026-12-08",
+      "status": "active",
+      "key": "d198-visible-wind-name",
+      "entry": {
+        "entryId": "5ea0b6b3-53e4-446a-b7f3-0bcfd829889a",
+        "kind": "song_variant",
+        "primaryWorkId": "d106e67d-72e0-4b5e-b382-77e9fce47507",
+        "title": "風の名前",
+        "displayCredit": null,
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "url": "https://isekaijoucho.kamitsubaki.jp/contents/1118087?tag=all",
+      "creditBasis": [],
+      "songType": "original",
+      "metadata": {
+        "tieUp": "『鳴潮』公式同人楽曲（モーニエ）"
+      },
+      "metadataBasis": {
+        "tieUp": null
+      },
+      "fieldReview": {
+        "credits": {
+          "arranger": {
+            "outcome": "not_found"
+          }
+        }
+      },
+      "evidence": {
+        "scope": "this_vocal_version",
+        "creditSource": "https://www.youtube.com/watch?v=OzBrKRBSYTo",
+        "releaseSource": "https://linkco.re/G5dx24ge?lang=ja",
+        "note": "MIMIの新曲に歌唱参加。公式配信のクレジットで作詞・作曲は明示されるが、編曲者は確認できない。ゲーム内収録とはしない。"
+      }
+    },
+    {
+      "checkedOn": "2026-12-08",
+      "status": "active",
+      "key": "d198-visible-norotte-norotte-original-arranger",
+      "entry": {
+        "entryId": "e3b3ebb5-8004-4a5a-af65-dfa338dfb214",
+        "kind": "song_variant",
+        "primaryWorkId": "b7bbc0fe-8c00-4bec-8596-c542a0de5ec4",
+        "title": "呪って呪って",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "url": "https://prtimes.jp/main/html/rd/p/000004161.000013546.html",
+      "creditBasis": [],
+      "metadata": {
+        "originalArtist": "＝LOVE",
+        "originalCredits": [
+          {
+            "role": "lyricist",
+            "name": "指原莉乃"
+          },
+          {
+            "role": "composer",
+            "name": "白根一成"
+          },
+          {
+            "role": "arranger",
+            "name": "APAZZI"
+          }
+        ]
+      },
+      "metadataBasis": {
+        "originalArtist": null,
+        "originalCredits": []
+      },
+      "evidence": {
+        "scope": "original_work",
+        "corroboration": "https://www.youtube.com/watch?v=cyRZGtNx_a4"
+      }
+    },
+    {
+      "checkedOn": "2026-12-08",
+      "status": "active",
+      "key": "d198-visible-norotte-norotte-checked",
+      "entry": {
+        "entryId": "e3b3ebb5-8004-4a5a-af65-dfa338dfb214",
+        "kind": "song_variant",
+        "primaryWorkId": "b7bbc0fe-8c00-4bec-8596-c542a0de5ec4",
+        "title": "呪って呪って",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "url": "https://www.youtube.com/watch?v=eV1hOTU9Ylo",
+      "creditBasis": [],
+      "fieldReview": {
+        "tieUp": {
+          "outcome": "not_found"
+        },
+        "credits": {
+          "arranger": {
+            "outcome": "not_found"
+          }
+        }
+      },
+      "evidence": {
+        "scope": "this_vocal_version",
+        "checkedDescription": "https://ckworks.jp/vinforadar/video/eV1hOTU9Ylo",
+        "note": "作詞・作曲は原曲。歌唱版の編曲担当とタイアップは公開説明で確認できない。"
+      }
+    },
+    {
+      "checkedOn": "2026-12-08",
+      "status": "active",
+      "key": "d198-visible-towa-ni-karenu-hana-checked",
+      "entry": {
+        "entryId": "4a9953be-e317-44c4-bc3d-337d5dedda9d",
+        "kind": "song_variant",
+        "primaryWorkId": "b26bcd19-ddbd-544e-b926-08c91b111de9",
+        "title": "永久に枯れぬ花",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "url": "https://kamitsubaki.jp/discography/isekaijoucho/11208/",
+      "creditBasis": [
+        [
+          "version",
+          "arranger",
+          "香椎モイミ"
+        ],
+        [
+          "work",
+          "arranger",
+          "香椎モイミ"
+        ],
+        [
+          "work",
+          "composer",
+          "香椎モイミ"
+        ],
+        [
+          "work",
+          "lyricist",
+          "香椎モイミ"
+        ]
+      ],
+      "fieldReview": {
+        "tieUp": {
+          "outcome": "not_found"
+        }
+      },
+      "evidence": {
+        "scope": "this_vocal_version",
+        "corroboration": "https://isekaijoucho.kamitsubaki.jp/musics/21201",
+        "note": "公式の配信案内・作品詳細で香椎モイミの作詞・作曲・編曲を確認。配信やライブでの披露とは別のタイアップは見つからない。"
+      }
     }
   ],
   "mediaCredits": [
