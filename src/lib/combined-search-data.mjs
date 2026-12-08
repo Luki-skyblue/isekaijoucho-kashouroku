@@ -44,7 +44,7 @@ function makeIndex(model,metadata){
   const song=songDetailFromModel(model,id),d=song.detail,title=songDisplayTitle(d),routes=discoveryRoutesForEntry(model,id,metadata);
   const source=sourceKindsForRoutes(routes);
   for(const r of routes)if(r.exactEntry===true&&r.kind==='youtube'&&r.current!==false){const specific={isekai_official:'youtube_isekai',vwp_official:'youtube_vwp',other_channel:'youtube_other'}[r.category];if(specific)source.push(specific);}
-  const releaseIds=unique(song.releases.map(r=>r.externalUrl?releaseByHref.get(r.externalUrl):r.family?.familyId));
+  const releaseIds=unique(song.releases.map(r=>r.family?.familyId??(r.productId?releaseByHref.get('/releases/'+r.productId):null)));
   const events=unique(routes.filter(r=>r.exactEntry===true&&r.kind==='performance'&&r.sourceUrl?.startsWith('/lives/')).map(r=>r.sourceUrl.slice('/lives/'.length)));
   const singers=arr(d.singers);for(const s of singers)add('singers',s.entityId,s.name);
   const kind=d.kind==='medley'?'medley':d.legacySongType;if(kind)add('songKinds',kind,songLabels[kind]??kind);
@@ -77,11 +77,11 @@ function makeIndex(model,metadata){
  const releaseRows=releases.map(r=>{
   const saved=r.familyId?model.releases.get(r.familyId):null,d=saved?.detail,context=saved?releaseDisplayContextFromModel(model,r.familyId):null;
   const songIds=unique(Object.values(context?.itemLinks??{}).map(l=>l.entryId));for(const s of songs)if(s.values.release.includes(r.key))songIds.push(s.id);
-  const events=saved?unique(recordedEventsForRelease(model,r.familyId).map(e=>e.eventId)):[],kind=d?.releaseKind??'single',media=saved?unique(arr(d.components).map(c=>mediumFor[c.componentKind])):['digital'];
+  const events=saved?unique(recordedEventsForRelease(model,r.familyId).map(e=>e.eventId)):[],kind=d?.releaseKind??r.releaseKind??'single',media=saved?unique(arr(d.components).map(c=>mediumFor[c.componentKind])):[r.medium??'digital'];
   add('releaseKinds',kind,kind==='other'?'その他':releaseKindLabel(kind)||r.kindLabel||kind);for(const m of media)add('media',m,m==='dvd'?'DVD':releaseMediaLabel(m)||m);
   return {id:r.key,href:r.href,external:r.external,title:r.title,subtitle:r.displayCredit??'',date:r.date,meta:r.kindLabel??'',imageUrl:r.thumbnailUrl,imageUrls:r.thumbnailUrls??[],
    values:{title:[r.title,...arr(d?.localizedTitles).map(t=>t.title)],billing:[r.displayCredit].filter(Boolean),date:r.date,release_category:[r.category],release_kind:[kind],media,
-    catalog_number:arr(d?.editions).map(e=>e.catalogNumber).filter(Boolean),song:unique(songIds),event:events,
+    catalog_number:unique([...arr(d?.editions).map(e=>e.catalogNumber),r.catalogNumber]),song:unique(songIds),event:events,
     keyword:[r.title,r.displayCredit,r.kindLabel,...arr(d?.editions).flatMap(e=>[e.name,e.catalogNumber]),...arr(saved?.items).map(i=>i.rawTitle),...unique(songIds).map(songId=>songRows.get(songId)?.title),...events.map(eventId=>model.events.get(eventId)?.detail.title)].filter(Boolean)}};
  });
  const people=searchPeopleIndexFromModel(model).map(p=>{

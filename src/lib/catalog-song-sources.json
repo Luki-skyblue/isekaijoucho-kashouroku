@@ -4129,7 +4129,8 @@
         "releaseDateBasis": "JST: publisher launch and same-day soundtrack availability; Steam English storefront labels Nov 26, timestamp corroboration 2026-11-27 02:00 UTC",
         "trackDurationSeconds": 186,
         "sameMasterAsserted": false
-      }
+      },
+      "productImageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5086660/0bd2bc2f07a4bbf484a3a108d8ba51ae79432969/header.jpg?t=1795742747"
     },
     {
       "status": "active",
@@ -4164,6 +4165,100 @@
         "basis": "official_channel_and_mirrored_full_url",
         "sameMasterAsserted": false
       }
+    },
+    {
+      "key": "d186-wakacchainaine-full",
+      "status": "active",
+      "checkedOn": "2026-12-08",
+      "entry": {
+        "entryId": "625dd4d9-075c-498e-b152-76a8b017aa60",
+        "title": "分かっちゃいないね",
+        "kind": "song_variant",
+        "primaryWorkId": "4eb0a8ab-a156-4de3-872a-1c14cc73268d",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "kind": "youtube",
+      "url": "https://www.youtube.com/watch?v=E_uHmxIbjBU",
+      "title": "【歌ってみた】分かっちゃいないね / covered by ヰ世界情緒",
+      "titleBasis": "editorial",
+      "mediaKind": "cover_video",
+      "publishedOn": "2026-12-04",
+      "songType": "cover",
+      "authorName": "ヰ世界情緒 -Isekaijoucho-",
+      "authorUrl": "https://www.youtube.com/@isekaijoucho",
+      "credits": [
+        {
+          "role": "Illust",
+          "name": "うつせみ"
+        },
+        {
+          "role": "Mix",
+          "name": "＄ＫＩＹＡＫＩ＄ＫＩ"
+        }
+      ],
+      "evidenceUrls": [
+        "https://ckworks.jp/vinforadar/video/E_uHmxIbjBU",
+        "https://vmato.jp/watch/E_uHmxIbjBU",
+        "https://digitalcreators.jp/channel/ja/UCah4_WVjmr8XA7i5aigwV-Q/videos",
+        "https://www.youtube.com/watch?v=E_uHmxIbjBU",
+        "https://www.youtube.com/@isekaijoucho/posts"
+      ],
+      "evidence": {
+        "report": "B125",
+        "descriptionBasis": "archived description mirrors, cross-checked on 2026-12-08; each load has its own credit text",
+        "sameMasterAsserted": false
+      }
+    },
+    {
+      "key": "d186-wakacchainaine-short",
+      "status": "active",
+      "checkedOn": "2026-12-08",
+      "entry": {
+        "entryId": "625dd4d9-075c-498e-b152-76a8b017aa60",
+        "title": "分かっちゃいないね",
+        "kind": "song_variant",
+        "primaryWorkId": "4eb0a8ab-a156-4de3-872a-1c14cc73268d",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "kind": "youtube",
+      "url": "https://www.youtube.com/watch?v=ULMbkpm4IEs",
+      "title": "【Shorts】分かっちゃいないね / covered by ヰ世界情緒",
+      "titleBasis": "editorial",
+      "mediaKind": "short_video",
+      "publishedOn": "2026-12-04",
+      "songType": "cover",
+      "authorName": "ヰ世界情緒 -Isekaijoucho-",
+      "authorUrl": "https://www.youtube.com/@isekaijoucho",
+      "credits": [
+        {
+          "role": "Illust",
+          "name": "うつせみ"
+        },
+        {
+          "role": "Mix",
+          "name": "＄ＫＩＹＡＫＩ＄ＫＩ"
+        }
+      ],
+      "evidenceUrls": [
+        "https://ckworks.jp/vinforadar/video/ULMbkpm4IEs",
+        "https://yutura.net/channel/28641/video/ULMbkpm4IEs/",
+        "https://digitalcreators.jp/channel/ja/UCah4_WVjmr8XA7i5aigwV-Q/videos",
+        "https://www.youtube.com/@isekaijoucho/posts"
+      ],
+      "evidence": {
+        "report": "B125",
+        "descriptionBasis": "archived description mirrors, cross-checked on 2026-12-08; each load has its own credit text",
+        "sameMasterAsserted": false
+      },
+      "relatedFullVideoId": "E_uHmxIbjBU"
     }
   ],
   "exclusions": [
@@ -20080,6 +20175,50 @@
       "evidence": {
         "report": "B123-003",
         "scope": "publisher confirmed arrangement of the song; no OP staff transferred"
+      }
+    },
+    {
+      "key": "d186-wakacchainaine-original-credit",
+      "status": "active",
+      "checkedOn": "2026-12-08",
+      "entry": {
+        "entryId": "625dd4d9-075c-498e-b152-76a8b017aa60",
+        "title": "分かっちゃいないね",
+        "kind": "song_variant",
+        "primaryWorkId": "4eb0a8ab-a156-4de3-872a-1c14cc73268d",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "url": "https://www.youtube.com/watch?v=v4kWR_REDEU",
+      "creditBasis": [],
+      "credits": {
+        "lyricist": [
+          "ﾏﾅﾑｼﾞｬﾊﾟﾝ"
+        ],
+        "composer": [
+          "ﾏﾅﾑｼﾞｬﾊﾟﾝ"
+        ]
+      },
+      "creditScopes": {
+        "lyricist": "original",
+        "composer": "original"
+      },
+      "metadata": {
+        "originalArtist": "monet feat.花隈千冬"
+      },
+      "metadataBasis": {
+        "originalArtist": null
+      },
+      "evidenceUrls": [
+        "https://ckworks.jp/vinforadar/video/E_uHmxIbjBU",
+        "https://ckworks.jp/vinforadar/video/ULMbkpm4IEs"
+      ],
+      "evidence": {
+        "report": "B125",
+        "scope": "printed original billing and authors; no arrangement inference"
       }
     }
   ],

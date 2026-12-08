@@ -15,6 +15,7 @@ import {supplementalReleasesForEntry} from './release-content-data.mjs';
 import {resolveCreatorCredit} from './creator-credit-data.mjs';
 import {correctedLegacyTargetTitle} from './catalog-title-corrections.mjs';
 import {songDisplayTitle} from './catalog-song-title.mjs';
+import {isReleaseProductId,releaseProductId} from './release-product-key.mjs';
 
 const arr=x=>Array.isArray(x)?x:[],str=x=>typeof x==='string'?x:'',object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const byLegacyId=new Map(legacy.records.map(x=>[x.legacyId,x]));
@@ -121,12 +122,12 @@ const dated=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&N
 function reviewedMetadataForEntry(entry,metadata,factRecords){
  const facts=registeredSongFactsForEntry(entry,factRecords);
  let result=metadata;
- for(const key of ['titleKana','lyricsUrl','tieUp','firstAppearance','originalCredits']){
+ for(const key of ['titleKana','lyricsUrl','tieUp','firstAppearance','originalCredits','originalArtist']){
   if(['not_found','not_applicable'].includes(metadata.fieldReview?.[key]?.outcome))continue;
   const values=facts.filter(r=>Object.hasOwn(r.metadataBasis??{},key)&&Object.hasOwn(r.metadata??{},key)&&
    (JSON.stringify(r.metadataBasis[key])===JSON.stringify(metadata[key])||
-    key==='titleKana'&&r.metadataBasis[key]===null&&!Object.hasOwn(metadata,key))).map(r=>r.metadata[key]).filter(value=>{
-    if(key==='titleKana')return typeof value==='string'&&!!value.trim()&&value.length<=500;
+    (key==='titleKana'||key==='originalArtist')&&r.metadataBasis[key]===null&&!Object.hasOwn(metadata,key))).map(r=>r.metadata[key]).filter(value=>{
+    if(key==='titleKana'||key==='originalArtist')return typeof value==='string'&&!!value.trim()&&value.length<=500;
     if(key==='lyricsUrl')return typeof value==='string'&&!!safeSongUrl(value);
     if(key==='tieUp')return typeof value==='string'&&!!value.trim();
     if(key==='originalCredits')return Array.isArray(value)&&value.every(c=>str(c.role).trim()&&str(c.name).trim())&&
@@ -303,11 +304,13 @@ function songVideosForEntry(entry,work,sourceRecords,sourceExclusions,mediaCredi
  const sources=registeredSongSourcesForEntry(entry,sourceRecords).filter(r=>['youtube','x'].includes(r.kind));
  for(const source of sources){
   const existing=videos.find(v=>sourceKey(v.url)===sourceKey(source.url));
+  const credits=arr(source.credits).map(publicCredit).filter(Boolean);
   if(existing){
    existing.authorName=source.authorName??null;existing.authorUrl=source.authorUrl??null;
    existing.title??=source.title??null;
    if(!existing.kind||existing.kind==='unknown')existing.kind=source.mediaKind??null;
    existing.publishedOn??=source.publishedOn??null;
+   existing.credits=unique([...existing.credits,...credits.filter(c=>!existing.credits.some(x=>x.role===c.role))]);
    continue;
   }
   const id=youtubeId(source.url);
@@ -315,7 +318,7 @@ function songVideosForEntry(entry,work,sourceRecords,sourceExclusions,mediaCredi
   const publication=arr(canonical?.publications).find(p=>sourceKey(p.url)===sourceKey(source.url));
   videos.push({mediaId:canonical?.mediaId??'registered:'+source.key,url:source.url,title:canonical?.canonicalTitle||publication?.rawTitle||source.title||null,
    kind:canonical?.mediaKind&&canonical.mediaKind!=='unknown'?canonical.mediaKind:source.mediaKind||null,publishedOn:publication?.publishedOn??source.publishedOn??null,
-   imageUrl:id?`https://i.ytimg.com/vi/${id}/hqdefault.jpg`:null,credits:[],authorName:source.authorName??null,authorUrl:source.authorUrl??null});
+   imageUrl:id?`https://i.ytimg.com/vi/${id}/hqdefault.jpg`:null,credits,authorName:source.authorName??null,authorUrl:source.authorUrl??null});
  }
  videos.sort((a,b)=>(a.kind==='music_video'?0:1)-(b.kind==='music_video'?0:1)||str(a.publishedOn).localeCompare(str(b.publishedOn)));
  const excluded=excludedSourceKeys(entry,sourceExclusions);
@@ -340,18 +343,18 @@ export function songReleasesForEntry(entry,work={},releaseRecords=RELEASE_ARTWOR
   if(!unambiguous&&!explicit&&!source&&!(solo&&SIRIUS_SOLO_RELEASES.includes(r.releaseItemId)))continue;
   const cover=known(candidates.map(x=>safeSongUrl(x.imageUrl))),shared=SHARED_RELEASE_TRACKLISTS.some(x=>x.familyId===r.family?.familyId&&x.title===r.family?.title);
   const image=rankArtworkCandidates(registered.map(x=>({kind:'release',imageUrl:x.imageUrl,sourceUrl:x.sourceUrl})))[0];
-  releases.push({...r,imageUrl:image?.imageUrl??(cover?.startsWith('https:')?cover:source?.imageUrl??null),imageSourceUrl:image?.sourceUrl??source?.url??records.find(x=>x.releases.some(y=>candidates.includes(y)))?.sourceUrl??null,editionLabel:shared?null:r.edition?.editionKind==='digital'?'配信':r.edition?.editionName??null});
+  releases.push({...r,...(source?{productId:releaseProductId(source)}:{}),imageUrl:image?.imageUrl??(cover?.startsWith('https:')?cover:source?.imageUrl??null),imageSourceUrl:image?.sourceUrl??source?.url??records.find(x=>x.releases.some(y=>candidates.includes(y)))?.sourceUrl??null,editionLabel:shared?null:r.edition?.editionKind==='digital'?'配信':r.edition?.editionName??null});
  }
- // A registered external product remains an external link until it has an
- // actual catalogue family. Never invent a DB family ID or an empty detail.
+ // Registered products can be viewed internally before they have a DB family.
+ // The official URL remains a separate destination.
  for(const source of sources)if(rawReleases.filter(r=>sourceReleaseMatches(source,r)).length!==1)releases.push({
-  releaseItemId:'registered:'+source.key,family:{title:source.title,releaseKind:source.kind==='download_album'?'album':'single'},
+  releaseItemId:'registered:'+source.key,productId:releaseProductId(source),family:{title:source.title,releaseKind:source.kind==='download_album'?'album':'single'},
   edition:{editionKind:source.kind==='release'?'physical':'digital',releaseDate:source.releaseDate??null,catalogNumber:source.catalogNumber??null},
   ...(source.kind==='release'?{component:{componentKind:'cd'},externalProductKey:[source.url,source.catalogNumber,source.releaseDate,'cd'].join('|')}:{}),
   ...(str(source.artistCredit).trim()?{artistCredit:source.artistCredit}:{}),
   ...(str(source.rawTrackTitle)?{rawTrackTitle:source.rawTrackTitle}:{}),
   trackNumber:source.trackNumber??null,editionLabel:source.kind==='release'?'CD':source.kind==='download_album'?'ダウンロード':'配信',
-  ...(source.kind==='download_album'?{purchaseOnly:true}:{}),externalUrl:source.url,imageUrl:source.imageUrl??null,imageSourceUrl:source.url});
+  ...(source.kind==='download_album'?{purchaseOnly:true}:{}),externalUrl:source.url,imageUrl:source.imageUrl??null,productImageUrl:source.productImageUrl??null,imageSourceUrl:source.url});
  return [...releases,...arr(additionalReleases).filter(r=>!releases.some(existing=>existing.releaseItemId===r.releaseItemId))];
 }
 function songLivesForEntry(entry,eventRecords=EVENT_ARTWORK_RECORDS,additionalLives=[]){
@@ -418,7 +421,7 @@ export function firstSourceLinkFromDetail(song,model,value=song.metadata?.firstA
   if(release.edition?.releaseDate!==date||str(release.family?.title).trim()!==label||(release.edition?.datePrecision&&release.edition.datePrecision!=='date'))continue;
   const familyId=release.family?.familyId;
   if(id.test(str(familyId))&&model.releases?.has(familyId))candidates.set('release:'+familyId,{href:'/releases/'+familyId,external:false});
-  else{const url=safeSongUrl(release.externalUrl);if(url)candidates.set('release:'+url,{href:url,external:true});}
+  else if(isReleaseProductId(release.productId))candidates.set('release:'+release.productId,{href:'/releases/'+release.productId,external:false});
  }
  return candidates.size===1?[...candidates.values()][0]:null;
 }

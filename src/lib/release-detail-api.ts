@@ -1,6 +1,6 @@
 import 'server-only';
 import {rpc} from './api';
-import {asArray,num,numberOfPages} from './core';
+import {asArray,num,numberOfPages,validId} from './core';
 import {publicCatalogEnabled,publicReleaseDetail} from './public-catalog';
 import {privateSnapshotEnabled,privateReleaseDetail} from './private-snapshot';
 import {groupReleaseItems,releaseLinks,type ReleaseDetailQuery,type ReleaseDetailView} from './release-detail-data.mjs';
@@ -8,6 +8,7 @@ import {groupReleaseItems,releaseLinks,type ReleaseDetailQuery,type ReleaseDetai
 export async function getReleaseDetail(familyId:string,query:ReleaseDetailQuery):Promise<ReleaseDetailView|null>{
  if(publicCatalogEnabled())return publicReleaseDetail(familyId,query);
  if(privateSnapshotEnabled())return privateReleaseDetail(familyId,query);
+ if(!validId(familyId))return null;
  // The legacy live RPC has no edition filter. Retain its existing paging
  // instead of filtering a partial page or sending an unsupported DB argument.
  const limit=100,page=query.page??1;

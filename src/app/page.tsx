@@ -36,7 +36,7 @@ export default async function Home() {
    </section>
    <section className="home-recent-section" aria-labelledby="home-releases-title">
     <div className="home-recent-heading"><h2 id="home-releases-title">最近のリリース</h2><Link href="/releases">{PAGE_LABELS.releases} <span aria-hidden="true">→</span></Link></div>
-    {recent.releases.length?<div className="home-recent-list">{recent.releases.map(release=><Link className="home-recent-item home-recent-release" href={'/releases/'+release.familyId} key={release.familyId}>
+    {recent.releases.length?<div className="home-recent-list">{recent.releases.map(release=><Link className="home-recent-item home-recent-release" href={release.href} key={release.familyId}>
      <RecordArtwork url={release.thumbnailUrl} urls={release.thumbnailUrls}/>
      <ReleaseCardText {...release} home/>
     </Link>)}</div>:<p className="home-recent-empty">{INFO_STATES.pending}</p>}

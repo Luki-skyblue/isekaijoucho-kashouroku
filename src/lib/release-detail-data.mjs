@@ -2,6 +2,8 @@
 // disc boundaries and subparts stay intact; links never establish a full song.
 import {songReleasesForEntry,safeSongUrl,SHARED_RELEASE_TRACKLISTS} from './song-detail-data.mjs';
 import {rankArtworkCandidates} from './catalog-artwork.mjs';
+import {isReleaseProductId} from './release-product-key.mjs';
+import {registeredReleaseProducts,registeredReleaseView} from './release-product-data.mjs';
 import {RELEASE_ARTWORK_RECORDS} from './catalog-artwork-data.mjs';
 import {recordedEventsForRelease} from './live-release-links.mjs';
 import {releaseContentFromModel,releaseContentNoteFromModel} from './release-content-data.mjs';
@@ -104,7 +106,14 @@ export function releaseDetailHref(familyId,{editionId=null,page=1}={}){
 /** Select from complete saved items before paging. Common music is admitted
  * only by the reviewed family, editions and exact printed source rows. */
 export function releaseDetailFromModel(model,familyId,{editionId=null,page=1,limit=100}={}){
- const saved=model.releases.get(familyId);if(!saved)return null;
+ const saved=model.releases.get(familyId);
+ if(!saved){
+  if(!isReleaseProductId(familyId))return null;
+  const products=registeredReleaseProducts(model),canonical=products.aliases.get(familyId);
+  if(canonical)return releaseDetailFromModel(model,canonical,{editionId,page,limit});
+  const product=products.visible.find(p=>p.id===familyId);
+  return product?registeredReleaseView(product):null;
+ }
  const release=saved.detail,context=releaseDisplayContextFromModel(model,familyId);
  const rawEditions=arr(release.editions),ids=rawEditions.map(e=>e.editionId);
  const shared=SHARED_RELEASE_TRACKLISTS.find(r=>r.familyId===familyId&&r.title===release.title&&r.editionIds.length===ids.length&&r.editionIds.every(id=>ids.includes(id))&&r.editions.every(e=>rawEditions.some(x=>x.editionId===e.editionId&&x.name===e.name)));

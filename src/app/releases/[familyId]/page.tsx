@@ -1,10 +1,11 @@
 import {PAGE_LABELS,NAME_FIELDS,INFO_STATES} from '@/lib/ui-copy.mjs';
 import Link from 'next/link';
-import {notFound} from 'next/navigation';
+import {notFound,redirect} from 'next/navigation';
 import {asArray,displayDate,str,validId,JsonObject,rpcDetailPage} from '@/lib/core';
 import {Breadcrumb} from '@/components/ui';
 import {RecordArtwork} from '@/components/record-artwork';
 import {releaseKindLabel,releaseMediaLabel,releaseTrackPosition,releaseDuration,releaseEditionName,releaseDetailHref,type ReleaseDisplayContext} from '@/lib/release-detail-data.mjs';
+import {validReleasePageId} from '@/lib/release-page-id';
 import {getReleaseDetail} from '@/lib/release-detail-api';
 import type {Metadata} from 'next';
 import {sitePageMetadata,missingPageMetadata} from '@/lib/page-metadata';
@@ -13,17 +14,19 @@ import '@/components/release-detail.css';
 
 const ITEMS_PER_PAGE=100;
 export async function generateMetadata({params}:{params:Promise<{familyId:string}>}):Promise<Metadata>{
- const {familyId}=await params;if(!validId(familyId))return missingPageMetadata();
+ const {familyId}=await params;if(!validReleasePageId(familyId))return missingPageMetadata();
  const view=await getReleaseDetail(familyId,{}),title=str(view?.release.title)||PAGE_LABELS.releases;
- return view?sitePageMetadata('/releases/'+familyId,title,{description:title+'の発売日・収録曲・商品情報。'}):missingPageMetadata();
+ return view?sitePageMetadata('/releases/'+(str(view.release.familyId)||familyId),title,{description:title+'の発売日・収録曲・商品情報。'}):missingPageMetadata();
 }
 export default async function ReleaseDetail({params,searchParams}:{params:Promise<{familyId:string}>;searchParams:Promise<{itemsPage?:string;edition?:string;from?:string}>}){
- const {familyId}=await params;if(!validId(familyId))notFound();
+ const {familyId}=await params;if(!validReleasePageId(familyId))notFound();
  const query=await searchParams,itemsPage=rpcDetailPage(query.itemsPage,ITEMS_PER_PAGE),returnTo=safeListReturnTo(query.from,'/releases');
  const editionHref=(editionId?:string)=>withListReturnTo(releaseDetailHref(familyId,{editionId} ),'/releases',returnTo);
  const view=await getReleaseDetail(familyId,{editionId:typeof query.edition==='string'?query.edition:null,page:itemsPage});if(!view)notFound();
+ const canonicalId=str(view.release.familyId);if(canonicalId!==familyId&&validId(canonicalId))redirect(withListReturnTo(releaseDetailHref(canonicalId),'/releases',returnTo));
  const {release,context,editions,selectedEdition,components,groups,total,links}=view,activeEditions=selectedEdition?[selectedEdition]:editions;
  const title=str(release.title)||NAME_FIELDS.release+'：'+INFO_STATES.pending,images=view.artwork.map(x=>x.imageUrl);
+ const kind=str(release.displayKindLabel)||releaseKindLabel(release.releaseKind),artist=str(release.artistCredit);
  const dates=[...new Set(activeEditions.map(e=>str(e.releaseDate)).filter(Boolean))];
  const formats=[...new Set(components.map(c=>releaseMediaLabel(c.componentKind)).filter((x):x is string=>!!x))];
  const knownMedia=activeEditions.map(e=>str(e.mediaLabel)).filter(Boolean);if(knownMedia.length){formats.splice(0,formats.length,...new Set(knownMedia));}
@@ -33,7 +36,7 @@ export default async function ReleaseDetail({params,searchParams}:{params:Promis
   <Breadcrumb parts={[{label:returnTo?'検索結果に戻る':PAGE_LABELS.releases,href:returnTo??'/releases'},{label:title}]}/>
   <header className="release-detail-heading">
    <div className="release-detail-art"><RecordArtwork key={str(selectedEdition?.editionId)||'all'} url={images[0]??null} urls={images}/></div>
-   <div className="release-detail-copy">{releaseKindLabel(release.releaseKind)&&<p className="release-detail-kind">{releaseKindLabel(release.releaseKind)}</p>}<h1>{title}</h1>
+   <div className="release-detail-copy">{kind&&<p className="release-detail-kind">{kind}</p>}<h1>{title}</h1>{artist&&<p className="release-detail-kind">{artist}</p>}
     {context&&editions.length>1&&<nav className="release-edition-tabs" aria-label="収録作品の版の切り替え">
      <Link href={editionHref()} scroll={false} aria-current={!selectedEdition?'page':undefined}>すべて</Link>
      {editions.map(e=><Link key={str(e.editionId)} href={editionHref(str(e.editionId))} scroll={false} aria-current={selectedEdition?.editionId===e.editionId?'page':undefined}>{releaseEditionName(e)}</Link>)}

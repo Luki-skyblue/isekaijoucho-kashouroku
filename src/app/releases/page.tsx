@@ -42,7 +42,7 @@ export default async function Releases({searchParams}:{searchParams:Promise<{q?:
   </div>
   {data.items.length?<div className={'records records-'+view}>{data.items.map(item=>{
    const content=<><RecordArtwork url={item.thumbnailUrl} urls={item.thumbnailUrls}/><ReleaseCardText {...item} upcoming={!!item.date&&item.date>today}/><span className="record-arrow" aria-hidden="true">↗</span></>;
-   return item.external?<a className="record" key={item.key} href={item.href} target="_blank" rel="noopener noreferrer">{content}</a>:<Link className="record" key={item.key} href={withListReturnTo(item.href,'/releases',href())}>{content}</Link>;
+   return <Link className="record" key={item.key} href={withListReturnTo(item.href,'/releases',href())}>{content}</Link>;
   })}</div>:<p className="empty">{alternateCategory?<Link href={href({category:alternateCategory.id,page:1})}>{alternateCategory.label}に{alternateCategory.count}件あります<span aria-hidden="true"> →</span></Link>:EMPTY_RESULTS.releases}</p>}
   {data.pages>1&&<nav className="pages" aria-label="ページ送り">{data.page>1&&<Link href={href({page:data.page-1})}>← 前のページ</Link>}<span>{data.page} / {data.pages} ページ</span>{data.page<data.pages&&<Link href={href({page:data.page+1})}>次のページ →</Link>}</nav>}
  </article>;

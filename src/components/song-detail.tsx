@@ -64,10 +64,11 @@ export function CatalogSongDetail({song,initialTab='info',returnTo}:{song:SongDe
  const history=<>{song.hasUncertainLives&&<p className="song-detail-note">歌唱者の組合せが未確認の公演を含みます。</p>}{song.lives.length?<div>{song.lives.map(live=><Link className="song-detail-live" key={live.eventId+'|'+live.date} href={'/lives/'+live.eventId}><SongDetailArtwork url={live.imageUrl} className="song-detail-live-art"/><span className="song-detail-live-copy">{live.date&&<time dateTime={live.date}>{displayDate(live.date,live.date)}</time>}<strong>{live.title}</strong></span><span className="song-detail-arrow" aria-hidden="true">↗</span></Link>)}</div>:<Empty review={review.history}/>}</>;
  const releaseGroups=songReleaseGroups(song.releases);
  const releases=releaseGroups.length?<div>{releaseGroups.map(group=>{
-  const release=group.release,family=asObject(release.family),external=safeSongUrl(release.externalUrl);
-  return <Link className="song-detail-release" key={group.key} href={external??'/releases/'+str(family.familyId)} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined}>
-   <SongDetailArtwork url={str(release.imageUrl)||null} urls={group.items.map(item=>str(item.imageUrl)).filter(Boolean)} className="song-detail-release-art"/>
-   <span className="song-detail-release-copy"><strong>{str(family.title)}</strong><span className="song-detail-release-meta">{[({single:'シングル',album:'アルバム',compilation:'コンピレーション'} as Record<string,string>)[str(family.releaseKind)],group.releaseDate?displayDate(group.releaseDate):null].filter(Boolean).join(' · ')}</span>
+  const release=group.release,family=asObject(release.family),productId=str(family.familyId||release.productId);
+  if(!productId)return null;
+  return <Link className="song-detail-release" key={group.key} href={'/releases/'+productId}>
+   <SongDetailArtwork url={str(release.productImageUrl||release.imageUrl)||null} urls={group.items.map(item=>str(item.productImageUrl||item.imageUrl)).filter(Boolean)} className="song-detail-release-art"/>
+   <span className="song-detail-release-copy"><strong>{str(family.title)}</strong><span className="song-detail-release-meta">{[release.purchaseOnly===true?'ダウンロードアルバム':str(family.releaseKind)==='single'&&asObject(release.edition).editionKind==='digital'?'配信シングル':({single:'シングル',album:'アルバム',compilation:'コンピレーション'} as Record<string,string>)[str(family.releaseKind)],group.releaseDate?displayDate(group.releaseDate):null].filter(Boolean).join(' · ')}</span>
     {group.items.map((item,index)=>{const date=str(asObject(item.edition).releaseDate);return <span className="song-detail-release-track" key={index}>{[!group.releaseDate&&date?displayDate(date):null,str(item.editionLabel),str(item.trackPositionLabel)||(typeof item.trackNumber==='number'?`${item.trackNumber}曲目`:null)].filter(Boolean).join(' · ')}</span>;})}
    </span><span className="song-detail-arrow" aria-hidden="true">↗</span>
   </Link>;
