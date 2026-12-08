@@ -1,6 +1,5 @@
 .live-detail-page{max-width:1050px;margin-inline:auto}
 .live-detail-page .live-detail-heading{margin-bottom:26px}
-.live-detail-art .record-cover:has(img)::before,.live-detail-art .record-cover:has(img) .record-cover-glyph{visibility:hidden}
 .live-detail-page .live-detail-copy .eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.04em;line-height:1.8;color:var(--quiet)}
 .live-detail-official{display:inline-block;font-size:11px;color:var(--quiet);margin-top:14px;text-decoration:none}
 .live-detail-official:hover{text-decoration:underline}

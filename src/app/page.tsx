@@ -14,8 +14,15 @@ export default async function Home() {
  const recent=await homePageData();
  return <div className="home-page">
   <section className="home-cover" aria-labelledby="home-title">
-   {['sunflower','nemophila','anemone'].map(theme=><img key={theme} className="home-cover-art" data-home-theme={theme} src={'/home-themes/'+theme+'/hero.webp'} width={1672} height={941} alt="" aria-hidden="true" loading={theme==='sunflower'?'eager':'lazy'} fetchPriority={theme==='sunflower'?'high':'auto'}/>)}
-   <div className="home-cover-haze" aria-hidden="true"/>
+   <svg className="home-cover-motif" viewBox="0 0 560 560" aria-hidden="true" focusable="false">
+    <circle className="home-cover-disc" cx="280" cy="280" r="164"/>
+    <g className="home-cover-lines" fill="none">
+     <circle cx="280" cy="280" r="123"/><circle cx="280" cy="280" r="164"/><circle cx="280" cy="280" r="216"/>
+     <ellipse cx="280" cy="280" rx="266" ry="99" transform="rotate(-32 280 280)"/>
+     <ellipse cx="280" cy="280" rx="246" ry="111" transform="rotate(30 280 280)"/>
+    </g>
+    <g className="home-cover-points"><circle cx="280" cy="280" r="4"/><circle cx="427" cy="157" r="6"/><circle cx="153" cy="363" r="4"/><circle cx="330" cy="484" r="4"/></g>
+   </svg>
    <div className="shell home-cover-inner">
     <p className="home-kicker">非公式ファンサイト</p>
     <h1 id="home-title">ヰ世界情緒<br/>歌唱録</h1>
@@ -37,7 +44,7 @@ export default async function Home() {
    <section className="home-recent-section" aria-labelledby="home-releases-title">
     <div className="home-recent-heading"><h2 id="home-releases-title">最近のリリース</h2><Link href="/releases">{PAGE_LABELS.releases} <span aria-hidden="true">→</span></Link></div>
     {recent.releases.length?<div className="home-recent-list">{recent.releases.map(release=><Link className="home-recent-item home-recent-release" href={release.href} key={release.familyId}>
-     <RecordArtwork url={release.thumbnailUrl} urls={release.thumbnailUrls}/>
+     <RecordArtwork url={release.thumbnailUrl} urls={release.thumbnailUrls} fit="contain"/>
      <ReleaseCardText {...release} home/>
     </Link>)}</div>:<p className="home-recent-empty">{INFO_STATES.pending}</p>}
    </section>

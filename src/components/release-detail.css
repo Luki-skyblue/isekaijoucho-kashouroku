@@ -1,7 +1,6 @@
 .release-detail-page{max-width:1050px;margin-inline:auto}
 .release-detail-heading{display:flex;align-items:center;gap:30px;margin:28px 0 28px}
 .release-detail-art{flex-shrink:0}.release-detail-art .record-cover{width:168px;height:168px;background:var(--panel)}
-.release-detail-art img{object-fit:contain}.release-detail-art .record-cover:has(img)::before,.release-detail-art .record-cover:has(img) .record-cover-glyph{visibility:hidden}
 .release-detail-copy{min-width:0}.release-detail-kind{font-size:12px;color:var(--quiet);margin:0 0 8px;line-height:1.8}
 .release-detail-heading h1{font-family:SongMincho,var(--serif);font-size:34px;font-weight:500;line-height:1.6;letter-spacing:.035em;overflow-wrap:anywhere;margin:0}
 .release-edition-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;font-family:var(--sans);font-size:11px;line-height:1.6}

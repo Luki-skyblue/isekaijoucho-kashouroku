@@ -10,7 +10,7 @@ export default function Contribute(){
  const {email:recipient,formUrl}=configuredFeedbackContact();
  return <article className="info-page">
   <Breadcrumb parts={[{label:PAGE_LABELS.contribute}]}/><Heading title={PAGE_LABELS.contribute}/>
-  <p className="info-intro">情報提供や訂正のほか、感想・要望・不具合などもお寄せください。</p>
+  <p className="info-intro">情報提供や訂正のほか、画像の掲載に関するご連絡、感想・要望・不具合などもお寄せください。</p>
   {formUrl&&<dl className="info-states" aria-label="フォームの入力項目">
    <div><dt>内容</dt><dd>必須</dd></div>
    <div><dt>対象・出典・手がかり</dt><dd>任意。URLでも言葉でも構いません。</dd></div>
@@ -18,8 +18,8 @@ export default function Contribute(){
   </dl>}
   <p>出典が分からなくても、内容だけで投稿できます。</p>
   <p className="info-small">例：「先月の配信で『○○』を歌っていたと思います。」<br/>「スマホで文字をもう少し大きくできるとうれしいです。」</p>
-  {formUrl?<p><a className="contribution-action" href={formUrl} target="_blank" rel="noopener noreferrer">情報提供・訂正フォームを開く ↗</a></p>:<>
-   {recipient?<div className="info-contact"><p>下の入力欄で文章を作り、メールアプリから送信できます。</p><a href={'mailto:'+recipient}>{recipient}</a></div>:<p className="info-state">現在、送信先は未設定です。文章の作成・コピーのみ利用できます。サイトへの送信や運営者への通知は行われません。</p>}
+  {formUrl?<><p>送信にはGoogleフォームを使います。投稿内容は、情報の確認・訂正やご連絡への対応に使います。本文や出典には、住所や電話番号などの個人情報を書かないでください。</p><p><a className="contribution-action" href={formUrl} target="_blank" rel="noopener noreferrer">情報提供・訂正フォームを開く ↗</a></p></>:<>
+   {recipient?<div className="info-contact"><p>下の入力欄で文章を作り、メールアプリから送信できます。下書きはお使いのブラウザーに保存します。</p><a href={'mailto:'+recipient}>{recipient}</a></div>:<p className="info-state">現在、送信先は未設定です。文章の作成・コピーのみ利用できます。下書きはお使いのブラウザーに保存します。</p>}
    <ContributionDraft recipient={recipient}/>
   </>}
  </article>;

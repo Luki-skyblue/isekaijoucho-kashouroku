@@ -35,7 +35,7 @@ export default async function ReleaseDetail({params,searchParams}:{params:Promis
  return <article className="release-detail-page">
   <Breadcrumb parts={[{label:returnTo?'検索結果に戻る':PAGE_LABELS.releases,href:returnTo??'/releases'},{label:title}]}/>
   <header className="release-detail-heading">
-   <div className="release-detail-art"><RecordArtwork key={str(selectedEdition?.editionId)||'all'} url={images[0]??null} urls={images}/></div>
+   <div className="release-detail-art"><RecordArtwork key={str(selectedEdition?.editionId)||'all'} url={images[0]??null} urls={images} fit="contain"/></div>
    <div className="release-detail-copy">{kind&&<p className="release-detail-kind">{kind}</p>}<h1>{title}</h1>{artist&&<p className="release-detail-kind">{artist}</p>}
     {context&&editions.length>1&&<nav className="release-edition-tabs" aria-label="収録作品の版の切り替え">
      <Link href={editionHref()} scroll={false} aria-current={!selectedEdition?'page':undefined}>すべて</Link>

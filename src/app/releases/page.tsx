@@ -41,7 +41,7 @@ export default async function Releases({searchParams}:{searchParams:Promise<{q?:
    </ListSort><nav className="view-switch" aria-label="一覧の表示形式"><span>VIEW</span>{(['list','grid'] as const).map(mode=><Link key={mode} href={href({view:mode})} aria-current={view===mode?'page':undefined}>{mode==='list'?'リスト':'グリッド'}</Link>)}</nav></div>
   </div>
   {data.items.length?<div className={'records records-'+view}>{data.items.map(item=>{
-   const content=<><RecordArtwork url={item.thumbnailUrl} urls={item.thumbnailUrls}/><ReleaseCardText {...item} upcoming={!!item.date&&item.date>today}/><span className="record-arrow" aria-hidden="true">↗</span></>;
+   const content=<><RecordArtwork url={item.thumbnailUrl} urls={item.thumbnailUrls} fit="contain"/><ReleaseCardText {...item} upcoming={!!item.date&&item.date>today}/><span className="record-arrow" aria-hidden="true">↗</span></>;
    return <Link className="record" key={item.key} href={withListReturnTo(item.href,'/releases',href())}>{content}</Link>;
   })}</div>:<p className="empty">{alternateCategory?<Link href={href({category:alternateCategory.id,page:1})}>{alternateCategory.label}に{alternateCategory.count}件あります<span aria-hidden="true"> →</span></Link>:EMPTY_RESULTS.releases}</p>}
   {data.pages>1&&<nav className="pages" aria-label="ページ送り">{data.page>1&&<Link href={href({page:data.page-1})}>← 前のページ</Link>}<span>{data.page} / {data.pages} ページ</span>{data.page<data.pages&&<Link href={href({page:data.page+1})}>次のページ →</Link>}</nav>}
