@@ -1,12 +1,11 @@
 import {ARTWORK_RECORDS,EVENT_ARTWORK_RECORDS} from './catalog-artwork-data.mjs';
-import {artworkForMode} from './public-artwork-policy.mjs';
 
 const PRIORITY={manual:0,digital_single:1,mv:2,cover:3,live_mv:4,release:5,live:6,other_video:7};
 // Extend this list when adopting an image from another confirmed public source.
 const IMAGE_HOSTS=new Set(['i.ytimg.com','img.youtube.com','is1-ssl.mzstatic.com','kamitsubaki.jp','kamitsubaki-anime.jp','isekaijoucho.kamitsubaki.jp','findmestore.thinkr.jp','pbs.twimg.com','linkstorage.linkfire.com','static.wixstatic.com','lantis.jp','shared.akamai.steamstatic.com']);
 
 function usableImage(value){
- if(!artworkForMode(value))return false;
+ if(typeof value!=='string')return false;
  if(value.startsWith('/artwork/')&&!value.includes('..')&&!/[?#\\\s]/.test(value))return true;
  try{const u=new URL(value);
   return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&!u.hash&&IMAGE_HOSTS.has(u.hostname)&&
