@@ -14,7 +14,7 @@ import './search.css';
 export function generateMetadata(){return sitePageMetadata('/search',PAGE_LABELS.search,{description:'楽曲、LIVE、収録作品、関係者の情報を組み合わせて検索。',index:false});}
 function AppliedConditions({node,target,choices}:{node:SearchNode;target:string;choices:Parameters<typeof conditionText>[2]}){
  if(node.type==='rule')return <li>{conditionText(node,target,choices)}</li>;
- return <li className="search-applied-group"><span>{node.not?'除外：':''}{node.match==='all'?'すべてに一致':'いずれかに一致'}</span><ul>{node.children.map((child,i)=><AppliedConditions key={i} node={child} target={target} choices={choices}/>)}</ul></li>;
+ return <li className="search-applied-group"><span>{node.not?'除外：':''}{node.match==='all'?'AND':'OR'}</span><ul>{node.children.map((child,i)=><AppliedConditions key={i} node={child} target={target} choices={choices}/>)}</ul></li>;
 }
 export default async function Search({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
  const raw=await searchParams,data=await getCombinedSearch(raw),query=data??readCombinedSearch(raw),target=query.target;
@@ -31,7 +31,7 @@ export default async function Search({searchParams}:{searchParams:Promise<Record
      {data.items.length?<div className={`records records-${query.view} search-records ${target==='people'?'search-person-records':''}`}>{data.items.map(item=><Link key={item.id} className="record" href={item.external?item.href:listDetailHref(path,item.id,returnTo)} {...(item.external?{target:'_blank',rel:'noopener noreferrer'}:{})}>
       {target!=='people'&&<RecordArtwork url={item.imageUrl} urls={item.imageUrls}/>}
       <span className="record-copy">{target==='lives'&&item.subtitle&&<span className="record-eyebrow">{item.subtitle}</span>}<span className="record-title">{item.title}</span>{target!=='lives'&&item.subtitle&&<span className="record-credit">{item.subtitle}</span>}<span className="record-meta">{item.date&&<time dateTime={item.date}>{displayDate(item.date)}</time>}{item.meta&&!(target==='lives'&&item.subtitle.includes(item.meta))&&<span>{item.meta}</span>}{item.external&&<span>公式サイト ↗</span>}</span></span><span className="record-arrow" aria-hidden="true">↗</span>
-     </Link>)}</div>:<p className="empty">条件に合う結果が見つかりません。条件を減らすか、「いずれかに一致」を試してください。</p>}
+     </Link>)}</div>:<p className="empty">条件に合う結果が見つかりません。条件を減らすか、ORで組み合わせてみてください。</p>}
      {data.pages>1&&<nav className="pages" aria-label="検索結果のページ送り">{data.page>1&&<Link href={combinedSearchHref(query,{page:data.page-1})+'#search-results'}>← 前のページ</Link>}<span>{data.page} / {data.pages} ページ</span>{data.page<data.pages&&<Link href={combinedSearchHref(query,{page:data.page+1})+'#search-results'}>次のページ →</Link>}</nav>}
     </>}
    </section>

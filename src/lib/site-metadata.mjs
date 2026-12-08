@@ -1,7 +1,7 @@
 /** Share metadata uses the public origin, never a preview host or return URL. */
 export const SITE_ORIGIN='https://isekaijoucho-kashouroku.vercel.app';
 export const SITE_TITLE='ヰ世界情緒 歌唱録';
-export const SITE_DESCRIPTION='ヰ世界情緒の楽曲、歌唱履歴、LIVE、動画、収録作品を辿る非公式データベース。';
+export const SITE_DESCRIPTION='ヰ世界情緒が歌った曲をまとめた非公式サイト。';
 export const SHARE_IMAGE={url:SITE_ORIGIN+'/share/site-card-v1.png',width:1200,height:630,alt:'ヰ世界情緒 歌唱録 — 非公式ファンサイト'};
 
 export function pageMetadata(path,title=SITE_TITLE,{description=SITE_DESCRIPTION,index=true,privateView=false}={}){
