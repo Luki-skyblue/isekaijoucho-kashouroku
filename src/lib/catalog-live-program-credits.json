@@ -719,6 +719,212 @@
           "singerSetComplete": true
         }
       ]
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-12-10",
+      "sourceId": "S-165",
+      "url": "https://findmestore.thinkr.jp/products/ktr-100-0247",
+      "eventId": "79744844-4e1f-58a3-93f8-1d8e85cbb8eb",
+      "title": "Anima Re:birth",
+      "occurrenceId": "249eefb4-5d72-5504-8d20-b318b5b2c569",
+      "officialDate": "2026-05-02",
+      "sessionLabel": null,
+      "programId": "d7897e7b-20b5-5ace-a769-085340db0735",
+      "items": [
+        {
+          "programItemId": "cf2835cc-9d7d-56f3-9ac6-09070deaaf6e",
+          "rawLabel": "物語りのワルツ",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "4de27d87-9936-54b7-acc2-02cef34d58a2",
+          "rawLabel": "ジオラマドラマ",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "1698b6e4-9d5d-55da-bf2d-d9bd702d93d4",
+          "rawLabel": "ハイドレンジア",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "3917d958-8a62-5cbf-bd7b-a33bf1d4538a",
+          "rawLabel": "いろはに咲きて",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "1d055677-d44e-5ccf-aab3-53768be1171d",
+          "rawLabel": "ディメンション",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "f58df582-d23d-588d-9f68-fb00768a8a9c",
+          "rawLabel": "斯く美しき造花",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "8bb64029-0983-58e7-8ff1-d8c86c83b14f",
+          "rawLabel": "やさしいせかい",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "ab0db97a-51d8-5ca4-b701-aa2c114dde89",
+          "rawLabel": "マボロシのまち",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "6f553936-9370-5f30-977f-9b057789087d",
+          "rawLabel": "ヰ世界の宝石譚",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "4329a996-d7fe-59df-a591-d66b712adb69",
+          "rawLabel": "霞がついてくる",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "6f94e1dd-be60-53be-b766-049f9d1e905e",
+          "rawLabel": "とめどなき白情",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "3a14655e-0ff0-5768-971b-660f37c8ebc6",
+          "rawLabel": "誰もいない絵で",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "f20ba0e0-30e3-5067-b758-86acdf897c8b",
+          "rawLabel": "シリウスの心臓",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "c9e61df4-2dc6-5be2-9ef6-026c9fbdd991",
+          "rawLabel": "ANEMONE",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "23c373c3-40d3-589b-acec-e9e6919a4d5c",
+          "rawLabel": "グレイスケイル",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        },
+        {
+          "programItemId": "c920342f-1234-5f92-868d-402808d16235",
+          "rawLabel": "描き続けた君へ",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": false
+        }
+      ]
     }
   ]
 }
