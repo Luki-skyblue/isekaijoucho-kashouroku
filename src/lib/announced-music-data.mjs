@@ -27,12 +27,12 @@ export function announcedAlbumView(model,editionId){
  const items=data.tracks.map(track=>{
   const itemId=data.id+':'+track.key,entryId=entryFor(model,track);
   if(entryId)itemLinks[itemId]={entryId};
-  return {itemId,rawTitle:track.title,creditLine:track.credit,tieUpLabel:track.tieUp??null};
+  return {itemId,rawTitle:track.title};
  });
  return {release:{familyId:data.id,title:data.title,releaseKind:'album',artistCredit:data.artistCredit,reading:data.reading},
   context:{artwork,editionArtwork,itemLinks,sharedTracklistLabel:null},editions,selectedEdition,components:[],
-  groups:[{key:'announced',editionId:null,editionName:null,label:null,componentKind:'cd',items,unordered:true}],
-  total:items.length,page:1,pages:1,recordedEvents:[],artwork,contentNote:'収録曲は全形態共通です。曲順は未発表です。',
+  groups:[{key:'shared',editionId:null,editionName:'全形態共通',label:null,componentKind:'cd',items,unordered:true}],
+  total:items.length,page:1,pages:1,recordedEvents:[],artwork,contentNote:'曲順は未発表です。',
   links:[{url:selectedEdition?.url??data.announcementUrl,label:'公式情報'},{url:data.storeUrl,label:'公式ストア'}]};
 }
 export function announcedAlbumLinksForEntry(model,entryId){

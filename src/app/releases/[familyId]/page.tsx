@@ -69,8 +69,6 @@ function Track({item,context,unordered=false}:{item:JsonObject;context:ReleaseDi
  return <li className={'release-detail-track'+(item.contextOnly===true?' release-detail-track-context':'')+(unordered?' release-detail-track-unordered':'')}>
   {!unordered&&<span className="release-detail-position">{releaseTrackPosition(item)}</span>}
   <div className="release-detail-track-copy"><span className="release-detail-track-title">{title?target?<Link href={'/songs/'+target.entryId}>{title}</Link>:title:<Missing/>}</span>
-   {str(item.creditLine)&&<small className="release-detail-track-credit">{str(item.creditLine)}</small>}
-   {str(item.tieUpLabel)&&<small className="release-detail-track-credit">{str(item.tieUpLabel)}</small>}
    {parts.length>0&&<details className="release-detail-parts"><summary>内訳</summary><ol>{parts.map((p,i)=><li key={str(p.partId)||i}>{str(p.rawLabel)||<Missing/>}</li>)}</ol></details>}
   </div>
   {duration&&<span className="release-detail-duration">{duration}</span>}

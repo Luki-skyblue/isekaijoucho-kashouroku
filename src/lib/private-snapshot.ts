@@ -17,6 +17,7 @@ import {discoveryFromModel} from './discovery-data.mjs';
 import discoveryChannels from './discovery-channel-data.json';
 import {creditFilterChoicesFromModel} from './person-detail-data.mjs';
 import {combinedSearchFromModel} from './combined-search-data.mjs';
+import {withAnnouncedLives} from './announced-live-data.mjs';
 
 let cached:{file:string;sha256:string;model:PrivateModel}|null=null;
 export function privateSnapshotEnabled():boolean {return process.env.CATALOG_DATA_MODE!=='public_release'&&privateSnapshotConfig() !== null;}
@@ -51,7 +52,7 @@ export async function privateCatalogList(filters:CatalogListFilters) {return que
 async function liveContext() {
  const base=await load(),config=privateSnapshotConfig();
  const applicable=liveCandidatesApplicable(base,liveCandidates,config?.sha256);
- return {model:applicable?applyLiveFilterCandidates(base,liveCandidates):base,
+ return {model:withAnnouncedLives(applicable?applyLiveFilterCandidates(base,liveCandidates):base),
   review:{id:applicable?liveCandidates.reviewId:null,applied:applicable}};
 }
 export async function privateLiveList(filters:LiveListFilters) {return queryEvents((await liveContext()).model,filters);}
@@ -59,6 +60,6 @@ export async function privateCombinedSearch(query:Record<string,string|string[]|
 export async function privateLiveDisplayContext(eventId:string){return liveDisplayContextFromModel((await liveContext()).model,eventId);}
 export async function privateLiveFilterOptions() {const {model,review}=await liveContext();return {...eventFilterOptions(model),review};}
 export async function privateSnapshotRpc(name:string,params:JsonObject):Promise<JsonObject|null> {
- const model=await load(),result=snapshotRpc(model,name,params);
+ const model=name.startsWith('kashouroku_v3_event')?(await liveContext()).model:await load(),result=snapshotRpc(model,name,params);
  return name==='kashouroku_v3_release_families'?releaseListArtworkFromModel(model,result):result;
 }
