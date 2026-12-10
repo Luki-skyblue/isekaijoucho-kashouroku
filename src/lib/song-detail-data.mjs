@@ -13,6 +13,7 @@ import {supplementalLivesForEntry} from './live-program-supplements.mjs';
 import {liveVocalRecordsForEntry} from './live-vocal-entries.mjs';
 import {supplementalReleasesForEntry} from './release-content-data.mjs';
 import {resolveCreatorCredit} from './creator-credit-data.mjs';
+import {canonicalCreditRole} from './catalog-credit-labels.mjs';
 import {correctedLegacyTargetTitle} from './catalog-title-corrections.mjs';
 import {songDisplayTitle} from './catalog-song-title.mjs';
 import {isReleaseProductId,releaseProductId} from './release-product-key.mjs';
@@ -310,7 +311,10 @@ function songVideosForEntry(entry,work,sourceRecords,sourceExclusions,mediaCredi
  const sources=registeredSongSourcesForEntry(entry,sourceRecords).filter(r=>['youtube','x'].includes(r.kind));
  for(const source of sources){
   const existing=videos.find(v=>sourceKey(v.url)===sourceKey(source.url));
-  const credits=arr(source.credits).map(publicCredit).filter(Boolean);
+  const canonical=!existing||source.videoCreditReview?arr(work.media).find(m=>arr(m.publications).some(p=>sourceKey(p.url)===sourceKey(source.url))):null;
+  // The reviewed source only fills a missing role, including its known aliases.
+  const coveredRoles=source.videoCreditReview?new Set([...arr(canonical?.credits),...arr(existing?.credits)].filter(publicCredit).map(c=>canonicalCreditRole(c.role))):null;
+  const credits=arr(source.credits).map(publicCredit).filter(c=>c&&!coveredRoles?.has(canonicalCreditRole(c.role)));
   if(existing){
    existing.authorName=source.authorName??null;existing.authorUrl=source.authorUrl??null;
    existing.title??=source.title??null;
@@ -320,7 +324,6 @@ function songVideosForEntry(entry,work,sourceRecords,sourceExclusions,mediaCredi
    continue;
   }
   const id=youtubeId(source.url);
-  const canonical=arr(work.media).find(m=>arr(m.publications).some(p=>sourceKey(p.url)===sourceKey(source.url)));
   const publication=arr(canonical?.publications).find(p=>sourceKey(p.url)===sourceKey(source.url));
   videos.push({mediaId:canonical?.mediaId??'registered:'+source.key,url:source.url,title:canonical?.canonicalTitle||publication?.rawTitle||source.title||null,
    kind:canonical?.mediaKind&&canonical.mediaKind!=='unknown'?canonical.mediaKind:source.mediaKind||null,publishedOn:publication?.publishedOn??source.publishedOn??null,

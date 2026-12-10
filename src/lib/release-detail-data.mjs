@@ -14,6 +14,17 @@ const arr=x=>Array.isArray(x)?x:[],text=x=>typeof x==='string'?x.trim():'';
 const kinds={single:'シングル',album:'アルバム',ep:'EP',compilation:'コンピレーション',cover_live_album:'カバーライブアルバム',live_package:'LIVE映像・音源',video_release:'映像作品',cd:'CD'};
 const media={cd:'CD',audio_disc:'音源',audio_program:'音源',digital:'配信',blu_ray:'Blu-ray',download_card:'ダウンロードカード',booklet:'ブックレット'};
 const playable=new Set(['cd','audio_disc','audio_program','digital','blu_ray','download_card']);
+const twoDaysBluRay={familyId:'94b04cfa-2031-5c15-aa67-2f69b645d9dd',title:'ヰ世界情緒 2DAYS LIVE Blu-ray',date:'2026-11-11',links:[
+ ['bb7d2c60-aee0-53c5-98ec-9c0e7b53dcb8','https://findmestore.thinkr.jp/products/ktr-100-0247'],
+ ['8c5b3969-7f7e-5ec4-a4c8-fe170a1332be','https://findmestore.thinkr.jp/products/ktr-100-0246'],
+]};
+function reviewedStoreLinks(release){
+ const {familyId,title,date,links}=twoDaysBluRay;
+ if(release.familyId!==familyId||release.title!==title)return [];
+ return links.filter(([id,url])=>arr(release.editions).some(e=>e.editionId===id&&e.releaseDate===date)&&
+  !arr(release.resources).some(r=>safeSongUrl(r.url)===url))
+  .map(([targetEditionId,url])=>({label:'公式ストア',targetScope:'edition',targetEditionId,url}));
+}
 export const releaseKindLabel=kind=>Object.hasOwn(kinds,kind??'')?kinds[kind]:null;
 export const releaseMediaLabel=kind=>Object.hasOwn(media,kind??'')?media[kind]:null;
 // Separate concert recordings from music, without classifying an album
@@ -162,7 +173,7 @@ export function releaseDetailFromModel(model,familyId,{editionId=null,page=1,lim
  return {release:artistCredit?{...release,artistCredit}:release,context,editions,selectedEdition,components,groups,total,page:current,pages,contentNote:releaseContentNoteFromModel(model,familyId,selectedEdition?.editionId??null),
   recordedEvents:recordedEventsForRelease(model,familyId,{editionId:selectedEdition?.editionId??null}),
   artwork:selectedEdition?context.editionArtwork[selectedEdition.editionId]??[]:context.artwork,
-  links:releaseLinks(release,selectedEdition?.editionId??null,reviewedLinks)};
+  links:releaseLinks(release,selectedEdition?.editionId??null,[...reviewedLinks,...reviewedStoreLinks(release)])};
 }
 export function releaseListArtworkFromModel(model,result){
  if(!result)return result;

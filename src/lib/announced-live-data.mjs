@@ -30,8 +30,27 @@ const rebirthGuests=[
  {entityId:'ae41fa12-3b09-52c0-bc08-1d9218492391',name:'理芽'},
  {entityId:'9ab42d1f-671c-57c5-a5ce-b5bd4303232c',name:'幸祜'}];
 
+// B134: the organiser names Hall 406 for MUSIC FEST. Its advertised
+// start time covers the whole festival programme, not this artist's slot.
+const singaporeId='9691c2de-85dc-55cd-9282-4f64faec7d49';
+function withReviewedSingapore(model){
+ const event=model.events.get(singaporeId),title='Anime Festival Asia Singapore 2026',date='2026-11-28';
+ if(event?.detail.title!==title||!['scheduled','completed'].includes(event.detail.status))return model;
+ const sessions=event.occurrences.filter(o=>o.officialDate===date);
+ if(sessions.length!==1||!['scheduled','completed'].includes(sessions[0].status))return model;
+ const session=sessions[0],venue=session.venueName?.trim();
+ const venueName=!venue||/^suntec singapore(?: convention (?:and|&) exhibition cent(?:er|re))?$/i.test(venue)?'Suntec Singapore Hall 406':session.venueName;
+ if(event.detail.status==='completed'&&session.status==='completed'&&venueName===session.venueName)return model;
+ const status='completed',eventStatus=event.occurrences.length===1?status:event.detail.status;
+ const next={...event,detail:{...event.detail,status:eventStatus},
+  occurrences:event.occurrences.map(o=>o===session?{...o,status,venueName}:o),
+  programs:event.programs.map(p=>p.occurrenceId===session.occurrenceId?{...p,pages:p.pages.map(page=>({...page,eventStatus,occurrenceStatus:status}))}:p)};
+ return {...model,events:new Map(model.events).set(singaporeId,next),
+  directories:{...model.directories,event:model.directories.event.map(r=>r.eventId===singaporeId?{...r,status:eventStatus}:r)}};
+}
+
 export function withReviewedLives(base){
- const model=withAnnouncedLives(base),event=model.events.get(rebirthId);
+ const model=withReviewedSingapore(withAnnouncedLives(base)),event=model.events.get(rebirthId);
  if(event?.detail.title!=='Anima Re:birth'||event.detail.status!=='completed')return model;
  const occurrence=event.occurrences.find(o=>o.occurrenceId===rebirthOccurrence&&o.officialDate==='2026-05-02');
  if(!occurrence)return model;

@@ -172,7 +172,19 @@
       "sourceIds": [
         "S-135",
         "S-140"
-      ]
+      ],
+      "credits": [
+        {
+          "role": "Mix",
+          "name": "Takeshi Saito"
+        }
+      ],
+      "videoCreditReview": {
+        "batch": "B135",
+        "checkedOn": "2026-12-11",
+        "scope": "this_video",
+        "sourceUrl": "https://www.youtube.com/watch?v=N4nnSxcNr9c"
+      }
     },
     {
       "checkedOn": "2026-10-23",
@@ -204,7 +216,19 @@
       "sourceIds": [
         "S-135",
         "S-140"
-      ]
+      ],
+      "credits": [
+        {
+          "role": "Mix",
+          "name": "＄ＫＩＹＡＫＩ＄ＫＩ"
+        }
+      ],
+      "videoCreditReview": {
+        "batch": "B135",
+        "checkedOn": "2026-12-11",
+        "scope": "this_video",
+        "sourceUrl": "https://www.youtube.com/watch?v=bi5Kgp9o594"
+      }
     },
     {
       "checkedOn": "2026-10-23",
@@ -322,7 +346,27 @@
       "sourceIds": [
         "S-161"
       ],
-      "scopeNote": "B011 N019 links the existing official MV. Fill unknown title/kind/date only; preserve known canonical fields, singer set, actual first appearance and existing writing credits."
+      "scopeNote": "B011 N019 links the existing official MV. Fill unknown title/kind/date only; preserve known canonical fields, singer set, actual first appearance and existing writing credits.",
+      "credits": [
+        {
+          "role": "illustration",
+          "name": "ajimita"
+        },
+        {
+          "role": "Movie",
+          "name": "omu"
+        },
+        {
+          "role": "Mix",
+          "name": "はるお"
+        }
+      ],
+      "videoCreditReview": {
+        "batch": "B135",
+        "checkedOn": "2026-12-11",
+        "scope": "this_video",
+        "sourceUrl": "https://www.youtube.com/watch?v=R0b-kJSwUxY"
+      }
     },
     {
       "key": "chat-b029-es-title",
@@ -4259,6 +4303,40 @@
         "sameMasterAsserted": false
       },
       "relatedFullVideoId": "E_uHmxIbjBU"
+    },
+    {
+      "key": "chat-short-v7yxDi42Zgk",
+      "status": "active",
+      "checkedOn": "2026-12-11",
+      "entry": {
+        "entryId": "ec7a3087-97d2-416a-a950-21562334b698",
+        "kind": "song_variant",
+        "primaryWorkId": "82276abc-fce5-48a1-8650-2608481bb2bb",
+        "title": "ループザルーム",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "kind": "youtube",
+      "url": "https://www.youtube.com/watch?v=v7yxDi42Zgk",
+      "title": "ループザルーム (Shorts)",
+      "titleBasis": "editorial",
+      "mediaKind": "short_video",
+      "publishedOn": "2026-09-26",
+      "authorName": "ヰ世界情緒 -Isekaijoucho-",
+      "authorUrl": "https://www.youtube.com/@isekaijoucho",
+      "evidenceUrls": [
+        "https://ckworks.jp/vinforadar/video/v7yxDi42Zgk"
+      ],
+      "evidence": {
+        "report": "B135",
+        "priorBatch": "B094-003",
+        "descriptionBasis": "official description index; explicit Full URL confirmed in archived description",
+        "sameMasterAsserted": false
+      },
+      "relatedFullVideoId": "N4nnSxcNr9c"
     }
   ],
   "exclusions": [
