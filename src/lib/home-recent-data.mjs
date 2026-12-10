@@ -2,7 +2,8 @@
 // form. Home and song detail share it; never use insertion order.
 import {songMetadataForEntry,songArtworkCandidatesForEntry,songTitleCaptionForEntry} from './song-detail-data.mjs';
 import {releaseListFromModel} from './release-list-data.mjs';
-export {homeReleaseCreditFromModel,singleReleaseCreditFromModel} from './release-credit-data.mjs';
+export {singleReleaseCreditFromModel} from './release-credit-data.mjs';
+export {savedReleaseCreditFromModel as homeReleaseCreditFromModel} from './release-detail-data.mjs';
 import {supplementalLivesForEntry} from './live-program-supplements.mjs';
 import {liveDisplayContextFromModel} from './live-detail-data.mjs';
 import {songDisplayTitle} from './catalog-song-title.mjs';

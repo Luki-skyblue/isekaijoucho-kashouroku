@@ -8,6 +8,7 @@ import {RELEASE_ARTWORK_RECORDS} from './catalog-artwork-data.mjs';
 import {recordedEventsForRelease} from './live-release-links.mjs';
 import {releaseContentFromModel,releaseContentNoteFromModel} from './release-content-data.mjs';
 import {JUNSHIN_ID,announcedAlbumSavedIds,announcedAlbumView} from './announced-music-data.mjs';
+import {reviewedSharedRelease,releaseCreditForSaved} from './release-credit-data.mjs';
 
 const arr=x=>Array.isArray(x)?x:[],text=x=>typeof x==='string'?x.trim():'';
 const kinds={single:'シングル',album:'アルバム',ep:'EP',compilation:'コンピレーション',cover_live_album:'カバーライブアルバム',live_package:'LIVE映像・音源',video_release:'映像作品',cd:'CD'};
@@ -109,6 +110,9 @@ export function releaseDetailHref(familyId,{editionId=null,page=1}={}){
  const query=new URLSearchParams();if(editionId)query.set('edition',editionId);if(page>1)query.set('itemsPage',String(page));
  return '/releases/'+encodeURIComponent(familyId)+(query.size?'?'+query.toString():'');
 }
+export function savedReleaseCreditFromModel(model,familyId,records){
+ return releaseCreditForSaved(model,model.releases.get(familyId),()=>releaseDisplayContextFromModel(model,familyId).itemLinks,records);
+}
 /** Select from complete saved items before paging. Common music is admitted
  * only by the reviewed family, editions and exact printed source rows. */
 export function releaseDetailFromModel(model,familyId,{editionId=null,page=1,limit=100}={}){
@@ -125,8 +129,7 @@ export function releaseDetailFromModel(model,familyId,{editionId=null,page=1,lim
   return product?registeredReleaseView(product):null;
  }
  const release=saved.detail,context=releaseDisplayContextFromModel(model,familyId);
- const rawEditions=arr(release.editions),ids=rawEditions.map(e=>e.editionId);
- const shared=SHARED_RELEASE_TRACKLISTS.find(r=>r.familyId===familyId&&r.title===release.title&&r.editionIds.length===ids.length&&r.editionIds.every(id=>ids.includes(id))&&r.editions.every(e=>rawEditions.some(x=>x.editionId===e.editionId&&x.name===e.name)));
+ const rawEditions=arr(release.editions),shared=reviewedSharedRelease(release);
  const reviewedLinks=shared?.relatedLinks?[...shared.editions.flatMap(e=>[
   {label:'公式情報',url:e.sourceUrl,targetScope:'edition',targetEditionId:e.editionId},
   ...(e.storeUrl?[{label:'公式ストア',url:e.storeUrl,targetScope:'edition',targetEditionId:e.editionId}]:[])
@@ -155,7 +158,7 @@ export function releaseDetailFromModel(model,familyId,{editionId=null,page=1,lim
  const visible=new Set(groups.flatMap(g=>g.items).slice((current-1)*size,current*size).map(i=>i.itemId));
  groups=groups.filter(g=>g.items.some(i=>visible.has(i.itemId))||g.items.length===0&&(total===0||sourced.items.length>0&&current===1)).map(g=>({...g,items:g.items.filter(i=>visible.has(i.itemId))}));
  const components=arr(release.components).filter(c=>!selectedEdition||c.editionId===selectedEdition.editionId);
- const artistCredit=text(release.artistCredit)||text(shared?.artistCredit);
+ const artistCredit=releaseCreditForSaved(model,saved,()=>context.itemLinks);
  return {release:artistCredit?{...release,artistCredit}:release,context,editions,selectedEdition,components,groups,total,page:current,pages,contentNote:releaseContentNoteFromModel(model,familyId,selectedEdition?.editionId??null),
   recordedEvents:recordedEventsForRelease(model,familyId,{editionId:selectedEdition?.editionId??null}),
   artwork:selectedEdition?context.editionArtwork[selectedEdition.editionId]??[]:context.artwork,

@@ -1,10 +1,9 @@
 // One read-only index of real release families and registered external products.
 // Classification happens before search/pagination and shares the home predicate.
-import {isLiveRelease,releaseKindLabel,releaseMediaLabel,releaseListArtworkFromModel} from './release-detail-data.mjs';
+import {isLiveRelease,releaseKindLabel,releaseMediaLabel,releaseListArtworkFromModel,savedReleaseCreditFromModel} from './release-detail-data.mjs';
 import {registeredReleaseProducts} from './release-product-data.mjs';
 import {catalogNameMatches} from './catalog-name-search.mjs';
 import {releaseTitleMatches} from './catalog-title-search.mjs';
-import {homeReleaseCreditFromModel} from './release-credit-data.mjs';
 import {announcedAlbumListRow} from './announced-music-data.mjs';
 
 const arr=x=>Array.isArray(x)?x:[],text=x=>typeof x==='string'?x.trim():'';
@@ -54,7 +53,7 @@ export function releaseListFromModel(model,query={},options={}){
  const matches=rowsFromModel(model,options).filter(row=>!term||(row.sourceOnly?catalogNameMatches({name:row.title},term):releaseTitleMatches(model,model.releases.get(row.familyId)?.detail??row,term)));
  const selected=matches.filter(row=>row.category===category).sort((a,b)=>compareReleases(sort,a,b)),pages=Math.max(1,Math.ceil(selected.length/limit));
  const requested=Number.isSafeInteger(query.page)&&query.page>0?query.page:1,page=Math.min(requested,pages);
- const items=selected.slice((page-1)*limit,page*limit).map(row=>row.sourceOnly?row:releaseListArtworkFromModel(model,{items:[{...row,displayCredit:homeReleaseCreditFromModel(model,row.familyId)}]}).items[0]);
+ const items=selected.slice((page-1)*limit,page*limit).map(row=>row.sourceOnly?row:releaseListArtworkFromModel(model,{items:[{...row,displayCredit:savedReleaseCreditFromModel(model,row.familyId)}]}).items[0]);
  return {category,term,sort,page,pages,limit,total:selected.length,categories:categories.map(c=>({...c,count:matches.filter(row=>row.category===c.id).length})),items};
 }
 export function releaseListHref({category='music',term='',page=1,view='list',sort='date_desc'}={}){

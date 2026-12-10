@@ -14,6 +14,7 @@ export function releaseDuration(value:unknown):string|null;
 export function releaseLinks(release:JsonObject,editionId?:string|null):Array<{url:string;label:string}>;
 export function releaseEditionName(edition:JsonObject):string;
 export function releaseDetailHref(familyId:string,query?:ReleaseDetailQuery):string;
+export function savedReleaseCreditFromModel(model:PrivateModel,familyId:string,records?:JsonObject[]):string;
 export function releaseDetailFromModel(model:PrivateModel,familyId:string,query?:ReleaseDetailQuery):ReleaseDetailView|null;
 export function groupReleaseItems(release:JsonObject,items:JsonObject[]):ReleaseItemGroup[];
 export function releaseDisplayContextFromModel(model:PrivateModel,familyId:string,options?:{releaseRecords?:JsonObject[]}):ReleaseDisplayContext|null;
