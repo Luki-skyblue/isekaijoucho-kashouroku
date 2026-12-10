@@ -167,6 +167,13 @@
     {
       "familyId": "bca6130e-c29e-5cbd-a898-cc695bcce702",
       "title": "色彩",
+      "artistCredit": "ヰ世界情緒",
+      "relatedLinks": [
+        {"label": "配信・ダウンロード", "url": "https://phenomenon-record.lnk.to/Colors"},
+        {"label": "OTOTOY", "url": "https://ototoy.jp/_/default/p/2049333"},
+        {"label": "OTOTOY（ハイレゾ）", "url": "https://ototoy.jp/_/default/p/2049312"},
+        {"label": "試聴（XFD）", "url": "https://www.youtube.com/watch?v=21HWFJWClcs"}
+      ],
       "editionIds": [
         "3919ea2f-11a7-5097-bdca-bcc6fd288703",
         "f1bc2f2a-b4e2-56e5-ba32-bfa7b23c8d27"
@@ -180,6 +187,7 @@
           "name": "α",
           "mediaLabel": "CD",
           "catalogNumber": "KTR-0127",
+          "storeUrl": "https://findmestore.thinkr.jp/products/ktr-000-0127",
           "inclusionLabels": [
             "BOXパッケージ",
             "色鉛筆",
@@ -195,6 +203,7 @@
           "name": "β",
           "mediaLabel": "CD",
           "catalogNumber": "KTR-0128",
+          "storeUrl": "https://findmestore.thinkr.jp/products/ktr-000-0128",
           "inclusionLabels": [
             "BOXパッケージ",
             "色鉛筆",

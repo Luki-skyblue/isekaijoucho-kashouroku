@@ -28,13 +28,18 @@ export function releaseDuration(value){
  const total=Math.floor(value/1000),seconds=String(total%60).padStart(2,'0'),minutes=Math.floor(total/60);
  return minutes<60?`${minutes}:${seconds}`:`${Math.floor(minutes/60)}:${String(minutes%60).padStart(2,'0')}:${seconds}`;
 }
-export function releaseLinks(release,editionId=null){
+export function releaseLinks(release,editionId=null,reviewedLinks=[]){
  const editions=arr(release?.editions),links=new Map();
- for(const r of arr(release?.resources)){
+ const reviewedLabels=new Map();
+ for(const r of reviewedLinks){
+  const url=safeSongUrl(r.url),label=text(r.label);
+  if(url&&label&&(r.targetScope!=='edition'||!editionId||r.targetEditionId===editionId))reviewedLabels.set(url,label);
+ }
+ for(const r of [...arr(release?.resources),...reviewedLinks]){
   if(editionId&&r.targetScope==='edition'&&r.targetEditionId!==editionId)continue;
   const url=safeSongUrl(r.url);if(!url)continue;
   const official=r.officiality==='official';
-  const label=official?(r.resourceKind==='official_store_page'?'公式ストア':'公式情報'):'関連ページ';
+  const label=reviewedLabels.get(url)??(official?(r.resourceKind==='official_store_page'?'公式ストア':'公式情報'):'関連ページ');
   const edition=r.targetScope==='edition'?editions.find(e=>e.editionId===r.targetEditionId):null;
   const suffix=!editionId&&editions.length>1?text(edition?.name):'';
   const key=url+'|'+label;
@@ -122,6 +127,10 @@ export function releaseDetailFromModel(model,familyId,{editionId=null,page=1,lim
  const release=saved.detail,context=releaseDisplayContextFromModel(model,familyId);
  const rawEditions=arr(release.editions),ids=rawEditions.map(e=>e.editionId);
  const shared=SHARED_RELEASE_TRACKLISTS.find(r=>r.familyId===familyId&&r.title===release.title&&r.editionIds.length===ids.length&&r.editionIds.every(id=>ids.includes(id))&&r.editions.every(e=>rawEditions.some(x=>x.editionId===e.editionId&&x.name===e.name)));
+ const reviewedLinks=shared?.relatedLinks?[...shared.editions.flatMap(e=>[
+  {label:'公式情報',url:e.sourceUrl,targetScope:'edition',targetEditionId:e.editionId},
+  ...(e.storeUrl?[{label:'公式ストア',url:e.storeUrl,targetScope:'edition',targetEditionId:e.editionId}]:[])
+ ]),...shared.relatedLinks]:[];
  const editions=rawEditions.map(e=>{const info=shared?.editions.find(x=>x.editionId===e.editionId);return {...e,catalogNumber:e.catalogNumber||info?.catalogNumber||null,mediaLabel:info?.mediaLabel??null,inclusionLabels:arr(e.inclusions).length?arr(e.inclusions).map(i=>text(i.rawName)).filter(Boolean):info?.inclusionLabels??[]};});
  const selectedEdition=editions.find(e=>e.editionId===editionId)??null;
  const sourced=releaseContentFromModel(model,familyId);
@@ -146,10 +155,11 @@ export function releaseDetailFromModel(model,familyId,{editionId=null,page=1,lim
  const visible=new Set(groups.flatMap(g=>g.items).slice((current-1)*size,current*size).map(i=>i.itemId));
  groups=groups.filter(g=>g.items.some(i=>visible.has(i.itemId))||g.items.length===0&&(total===0||sourced.items.length>0&&current===1)).map(g=>({...g,items:g.items.filter(i=>visible.has(i.itemId))}));
  const components=arr(release.components).filter(c=>!selectedEdition||c.editionId===selectedEdition.editionId);
- return {release,context,editions,selectedEdition,components,groups,total,page:current,pages,contentNote:releaseContentNoteFromModel(model,familyId,selectedEdition?.editionId??null),
+ const artistCredit=text(release.artistCredit)||text(shared?.artistCredit);
+ return {release:artistCredit?{...release,artistCredit}:release,context,editions,selectedEdition,components,groups,total,page:current,pages,contentNote:releaseContentNoteFromModel(model,familyId,selectedEdition?.editionId??null),
   recordedEvents:recordedEventsForRelease(model,familyId,{editionId:selectedEdition?.editionId??null}),
   artwork:selectedEdition?context.editionArtwork[selectedEdition.editionId]??[]:context.artwork,
-  links:releaseLinks(release,selectedEdition?.editionId??null)};
+  links:releaseLinks(release,selectedEdition?.editionId??null,reviewedLinks)};
 }
 export function releaseListArtworkFromModel(model,result){
  if(!result)return result;
