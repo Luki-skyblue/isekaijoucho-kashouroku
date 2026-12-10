@@ -7,6 +7,7 @@ import {registeredReleaseProducts,registeredReleaseView} from './release-product
 import {RELEASE_ARTWORK_RECORDS} from './catalog-artwork-data.mjs';
 import {recordedEventsForRelease} from './live-release-links.mjs';
 import {releaseContentFromModel,releaseContentNoteFromModel} from './release-content-data.mjs';
+import {JUNSHIN_ID,announcedAlbumSavedIds,announcedAlbumView} from './announced-music-data.mjs';
 
 const arr=x=>Array.isArray(x)?x:[],text=x=>typeof x==='string'?x.trim():'';
 const kinds={single:'シングル',album:'アルバム',ep:'EP',compilation:'コンピレーション',cover_live_album:'カバーライブアルバム',live_package:'LIVE映像・音源',video_release:'映像作品',cd:'CD'};
@@ -108,6 +109,10 @@ export function releaseDetailHref(familyId,{editionId=null,page=1}={}){
 export function releaseDetailFromModel(model,familyId,{editionId=null,page=1,limit=100}={}){
  const saved=model.releases.get(familyId);
  if(!saved){
+  if(familyId===JUNSHIN_ID){
+   const matches=announcedAlbumSavedIds(model);
+   return matches.length===1?releaseDetailFromModel(model,matches[0],{editionId,page,limit}):matches.length?null:announcedAlbumView(model,editionId);
+  }
   if(!isReleaseProductId(familyId))return null;
   const products=registeredReleaseProducts(model),canonical=products.aliases.get(familyId);
   if(canonical)return releaseDetailFromModel(model,canonical,{editionId,page,limit});

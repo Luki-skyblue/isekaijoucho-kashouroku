@@ -6,5 +6,5 @@ export type ReleaseListItem={key:string;familyId:string|null;title:string;displa
 export type ReleaseListData={category:'music'|'live';term:string;sort:ReleaseSort;page:number;pages:number;limit:number;total:number;categories:Array<{id:string;label:string;count:number}>;items:ReleaseListItem[]};
 export const RELEASE_SORTS:Array<{id:ReleaseSort;label:string}>;
 export function releaseListSort(value:unknown):ReleaseSort;
-export function releaseListFromModel(model:PrivateModel,query?:ReleaseListQuery,options?:{sourceRecords?:JsonObject[]}):ReleaseListData;
+export function releaseListFromModel(model:PrivateModel,query?:ReleaseListQuery,options?:{sourceRecords?:JsonObject[];today?:string}):ReleaseListData;
 export function releaseListHref(query?:ReleaseListQuery&{view?:ViewMode}):string;

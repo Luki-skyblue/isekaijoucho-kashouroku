@@ -56,18 +56,21 @@ export default async function ReleaseDetail({params,searchParams}:{params:Promis
    {view.contentNote&&<p className="release-detail-missing">{view.contentNote}</p>}
    {groups.length?groups.map(group=>{
     const label=[...new Set([group.key==='shared'||!selectedEdition?group.editionName:null,groups.length>1?group.label:null].filter(Boolean))].join(' · ');
-    return <section className="release-detail-disc" key={group.key}>{label&&<h3>{label}</h3>}{group.items.length?<ol className="release-detail-tracks">{group.items.map((item,i)=><Track key={str(item.itemId)||i} item={item} context={context}/>)}</ol>:<Missing/>}</section>;
+    const TrackList=group.unordered?'ul':'ol';
+    return <section className="release-detail-disc" key={group.key}>{label&&<h3>{label}</h3>}{group.items.length?<TrackList className="release-detail-tracks">{group.items.map((item,i)=><Track key={str(item.itemId)||i} item={item} context={context} unordered={group.unordered}/>)}</TrackList>:<Missing/>}</section>;
    }):<Missing/>}
    <DetailPager familyId={familyId} editionId={str(selectedEdition?.editionId)||null} page={view.page} pages={view.pages} returnTo={returnTo}/>
   </section>
  </article>;
 }
 function Missing(){return <span className="release-detail-missing">{INFO_STATES.pending}</span>;}
-function Track({item,context}:{item:JsonObject;context:ReleaseDisplayContext|null}){
+function Track({item,context,unordered=false}:{item:JsonObject;context:ReleaseDisplayContext|null;unordered?:boolean}){
  const target=context?.itemLinks[str(item.itemId)],title=str(item.rawTitle),duration=releaseDuration(item.durationMs),parts=asArray(item.subparts);
- return <li className={'release-detail-track'+(item.contextOnly===true?' release-detail-track-context':'')}>
-  <span className="release-detail-position">{releaseTrackPosition(item)}</span>
+ return <li className={'release-detail-track'+(item.contextOnly===true?' release-detail-track-context':'')+(unordered?' release-detail-track-unordered':'')}>
+  {!unordered&&<span className="release-detail-position">{releaseTrackPosition(item)}</span>}
   <div className="release-detail-track-copy"><span className="release-detail-track-title">{title?target?<Link href={'/songs/'+target.entryId}>{title}</Link>:title:<Missing/>}</span>
+   {str(item.creditLine)&&<small className="release-detail-track-credit">{str(item.creditLine)}</small>}
+   {str(item.tieUpLabel)&&<small className="release-detail-track-credit">{str(item.tieUpLabel)}</small>}
    {parts.length>0&&<details className="release-detail-parts"><summary>内訳</summary><ol>{parts.map((p,i)=><li key={str(p.partId)||i}>{str(p.rawLabel)||<Missing/>}</li>)}</ol></details>}
   </div>
   {duration&&<span className="release-detail-duration">{duration}</span>}

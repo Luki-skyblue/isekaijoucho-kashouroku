@@ -1,0 +1,259 @@
+{
+  "id": "product-junshin-20270303",
+  "title": "巡心",
+  "reading": "じゅんしん",
+  "artistCredit": "ヰ世界情緒",
+  "releaseDate": "2027-03-03",
+  "announcementUrl": "https://isekaijoucho.kamitsubaki.jp/contents/1136032?tag=all",
+  "storeUrl": "https://findmestore.thinkr.jp/collections/isekaijoucho_3rd_album_junshin",
+  "premiereAnnouncementUrl": "https://isekaijoucho.kamitsubaki.jp/contents/1135827?tag=all",
+  "editions": [
+    {
+      "key": "regular",
+      "name": "通常盤",
+      "catalogNumber": "KTR-0262",
+      "url": "https://kamitsubaki.jp/discography/isekaijoucho/12270/",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2026/12/junshin_tsujou_h1-1400x1400.jpg",
+      "illustrator": "れおえん"
+    },
+    {
+      "key": "alpha",
+      "name": "Special Box盤 α",
+      "catalogNumber": "KTR-0260",
+      "url": "https://kamitsubaki.jp/discography/isekaijoucho/12264/",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2026/12/junshin_a_h1-1400x1070.jpg",
+      "illustrator": "れおえん",
+      "bonus": "永久に枯れぬ花 (Acoustic ver.)"
+    },
+    {
+      "key": "beta",
+      "name": "Special Box盤 β",
+      "catalogNumber": "KTR-0261",
+      "url": "https://kamitsubaki.jp/discography/isekaijoucho/12268/",
+      "imageUrl": "https://kamitsubaki.jp/wp-content/uploads/2026/12/junshin_b_h1-1400x1070.jpg",
+      "illustrator": "ヰ世界情緒",
+      "bonus": "みらいのかたち (Acoustic ver.)"
+    }
+  ],
+  "tracks": [
+    {
+      "key": "systems-core",
+      "title": "システムズコア",
+      "credit": "作詞・作曲・編曲：廉",
+      "tieUp": "ゲーム『QuantanoID』イメージソング",
+      "entry": {
+        "entryId": "a4e71ff7-1c06-4d92-9213-c88c52720c82",
+        "primaryWorkId": "256052cc-45b4-53c5-9517-56f270b6bfe7",
+        "title": "システムズコア",
+        "kind": "song_variant",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      }
+    },
+    {
+      "key": "nemuriyuku",
+      "title": "眠りゆく芽吹き",
+      "credit": "作詞：mopi／作曲・編曲：mopi、下村陽子",
+      "entry": {
+        "entryId": "364df801-b656-4862-910e-87953d9bd670",
+        "primaryWorkId": "f85e4b9b-abf0-5fa3-ba62-86854320635e",
+        "title": "眠りゆく芽吹き",
+        "kind": "song_variant",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      }
+    },
+    {
+      "key": "sora",
+      "title": "果てなきソラへ",
+      "credit": "作詞：小原琉生／作曲：大川茂伸／編曲：朝比奈健人",
+      "tieUp": "ゲーム『ステラソラ』イメージソング",
+      "entry": {
+        "entryId": "0752e1ae-7724-4b97-aa7f-dfa4fa6dcb3a",
+        "primaryWorkId": "a6a01c60-0944-5ccb-a15f-ae5504537ba0",
+        "title": "果てなきソラへ",
+        "kind": "song_variant",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      }
+    },
+    {
+      "key": "mirai",
+      "title": "みらいのかたち",
+      "credit": "作詞：ヰ世界情緒／作曲・編曲：香椎モイミ",
+      "entry": {
+        "entryId": "386c21cf-c706-4fe3-8d39-b1b59a9ec336",
+        "primaryWorkId": "79154cb8-2990-5070-a15d-3d106cefe675",
+        "title": "みらいのかたち",
+        "kind": "song_variant",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      }
+    },
+    {
+      "key": "eternal",
+      "title": "ETERNAL",
+      "credit": "作詞・作曲・編曲：香椎モイミ",
+      "entry": {
+        "entryId": "0d101860-d929-4f90-990b-153d16db70a5",
+        "primaryWorkId": "b9dc6a58-5c53-5b1e-96f4-f9f5d7e7094a",
+        "title": "ETERNAL",
+        "kind": "song_variant",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      }
+    },
+    {
+      "key": "breathe",
+      "title": "BREATHE",
+      "credit": "作詞・作曲・編曲：香椎モイミ",
+      "tieUp": "TVアニメ『神椿市建設中。』第2話ED",
+      "entry": {
+        "entryId": "be24b3d7-cc9f-4601-b7a5-da9f6e267288",
+        "primaryWorkId": "d11b98f1-aa7c-5ff0-a2f1-bc8d63cccb93",
+        "title": "BREATHE",
+        "kind": "song_variant",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      }
+    },
+    {
+      "key": "lachenalia",
+      "title": "ラケナリアの夢",
+      "credit": "作詞・作曲・編曲：香椎モイミ",
+      "tieUp": "TVアニメ『魔術師クノンは見えている』OP",
+      "entry": {
+        "entryId": "9b0ebdd2-7a38-4692-ba73-af836a535858",
+        "primaryWorkId": "6ed4a21c-cf3d-5dda-b974-018ee899e588",
+        "title": "ラケナリアの夢",
+        "kind": "song_variant",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      }
+    },
+    {
+      "key": "maboroshi",
+      "title": "まぼろしの行方",
+      "credit": "作詞・作曲・編曲：Aira（Dream Monster）",
+      "tieUp": "TVアニメ『カヤちゃんはコワくない』OP",
+      "entry": {
+        "entryId": "2beb11f5-eb4b-44cb-84b1-7e935b298d68",
+        "primaryWorkId": "93701476-9d22-5905-9081-d5d867dcb12c",
+        "title": "まぼろしの行方",
+        "kind": "song_variant",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      }
+    },
+    {
+      "key": "faraway",
+      "title": "FARAWAY",
+      "credit": "作詞・作曲・編曲：香椎モイミ",
+      "tieUp": "ゲーム『ステラソラ』第4章ED",
+      "entry": {
+        "entryId": "ccb53089-bcad-4ad4-b157-7a77b267aa60",
+        "primaryWorkId": "60635e39-1165-5fac-b000-551140ad215c",
+        "title": "FARAWAY",
+        "kind": "song_variant",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      }
+    },
+    {
+      "key": "towa",
+      "title": "永久に枯れぬ花",
+      "credit": "作詞・作曲・編曲：香椎モイミ",
+      "entry": {
+        "entryId": "4a9953be-e317-44c4-bc3d-337d5dedda9d",
+        "primaryWorkId": "b26bcd19-ddbd-544e-b926-08c91b111de9",
+        "title": "永久に枯れぬ花",
+        "kind": "song_variant",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      }
+    },
+    {
+      "key": "flame",
+      "title": "深海のフレイム",
+      "credit": "作詞・作曲：香椎モイミ／編曲：香椎モイミ、朝比奈健人",
+      "tieUp": "ゲーム『アークナイツ：エンドフィールド』オクギのキャラクターイメージソング",
+      "entry": {
+        "entryId": "98b38ff9-de4b-4db7-887f-b5c1059f56ed",
+        "primaryWorkId": "16997dee-ebcd-57ae-a936-2cabe89ec33c",
+        "title": "深海のフレイム",
+        "kind": "song_variant",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      }
+    },
+    {
+      "key": "saso",
+      "title": "タイトル未定",
+      "credit": "作詞・作曲・編曲：笹川真生"
+    },
+    {
+      "key": "fro",
+      "title": "タイトル未定",
+      "credit": "作詞・作曲・編曲：フロクロ"
+    },
+    {
+      "key": "rinri",
+      "title": "タイトル未定",
+      "credit": "作詞・作曲・編曲：rinri"
+    },
+    {
+      "key": "junshin-instrumental",
+      "title": "純真 (instrumental)",
+      "credit": "作曲・編曲：Lemm"
+    }
+  ],
+  "premieres": [
+    {
+      "eventId": "46baac7f-6805-5b22-99d9-ffc30722c20c",
+      "title": "Anima",
+      "officialDate": "2021-10-23",
+      "date": "2026-12-26",
+      "youtubeUrl": "https://youtu.be/U91heBKnzXs"
+    },
+    {
+      "eventId": "f8160fea-7cdd-5fca-b8d5-8f8435c1ce47",
+      "title": "Anima II -神椿市参番街-",
+      "officialDate": "2023-06-18",
+      "date": "2027-01-30"
+    },
+    {
+      "eventId": "42fc7c7e-5831-574c-824c-4be2a36d7003",
+      "title": "Anima III",
+      "officialDate": "2024-08-07",
+      "date": "2027-02-20"
+    },
+    {
+      "eventId": "79744844-4e1f-58a3-93f8-1d8e85cbb8eb",
+      "title": "Anima Re:birth",
+      "officialDate": "2026-05-02",
+      "date": "2027-03-20"
+    }
+  ]
+}

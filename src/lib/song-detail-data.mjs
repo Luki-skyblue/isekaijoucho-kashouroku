@@ -16,6 +16,7 @@ import {resolveCreatorCredit} from './creator-credit-data.mjs';
 import {correctedLegacyTargetTitle} from './catalog-title-corrections.mjs';
 import {songDisplayTitle} from './catalog-song-title.mjs';
 import {isReleaseProductId,releaseProductId} from './release-product-key.mjs';
+import {announcedAlbumLinksForEntry} from './announced-music-data.mjs';
 
 const arr=x=>Array.isArray(x)?x:[],str=x=>typeof x==='string'?x:'',object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const byLegacyId=new Map(legacy.records.map(x=>[x.legacyId,x]));
@@ -432,7 +433,7 @@ export function firstSourceLinkFromDetail(song,model,value=song.metadata?.firstA
 }
 export function songDetailFromModel(model,entryId){
  const entry=model.entries.get(entryId);if(!entry)return null;
- const song=buildSongDetail(entry,model.works.get(entry.detail.primaryWorkId)??{},{additionalLives:supplementalLivesForEntry(model,entryId),additionalReleases:supplementalReleasesForEntry(model,entryId)});
+ const song=buildSongDetail(entry,model.works.get(entry.detail.primaryWorkId)??{},{additionalLives:supplementalLivesForEntry(model,entryId),additionalReleases:[...supplementalReleasesForEntry(model,entryId),...announcedAlbumLinksForEntry(model,entryId)]});
  // Compare the currently visible entries, not stale dates or other versions
  // inherited from the work. Missing/foreign entries contribute no date.
  const comparison=song.comparison?{...song.comparison,entries:arr(song.comparison.entries).map(row=>{

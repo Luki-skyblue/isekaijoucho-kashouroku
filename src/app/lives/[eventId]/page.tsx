@@ -6,6 +6,7 @@ import {asArray,displayDate,num,str,validId,JsonObject,rpcDetailPage,numberOfPag
 import {Breadcrumb} from '@/components/ui';
 import {RecordArtwork} from '@/components/record-artwork';
 import {eventArtworkForEvent} from '@/lib/catalog-artwork.mjs';
+import {anniversaryPremiereForEvent} from '@/lib/announced-music-data.mjs';
 import {isLiveSupplement,liveSessionLabel,liveCoverageNote,liveProgramPosition,type LiveDisplayContext} from '@/lib/live-detail-data.mjs';
 import {publicCatalogEnabled,publicLiveDisplayContext} from '@/lib/public-catalog';
 import {privateSnapshotEnabled,privateLiveDisplayContext} from '@/lib/private-snapshot';
@@ -49,12 +50,14 @@ export default async function EventDetail({params,searchParams}:{params:Promise<
  const cast=context?.performers??asArray(event.eventCast).filter(c=>c.scope==='event'&&c.role==='performer'&&c.castStatus==='confirmed_present');
  const venues=[...new Set(main.map(x=>str(x.occurrence.venueName)).filter(Boolean))];
  const artwork=eventArtworkForEvent(event),official=safeExternalUrl(artwork?.sourceUrl),title=str(event.title)||'公演名未登録';
+ const premiere=anniversaryPremiereForEvent(event);
  const total=main.reduce((count,x)=>count+num(x.program?.totalItems),0);
  return <article className="live-detail-page">
   <Breadcrumb parts={[{label:returnTo?'検索結果に戻る':PAGE_LABELS.lives,href:returnTo??'/lives'},{label:title}]}/>
   <header className="live-detail-heading"><div className="live-detail-art"><RecordArtwork url={artwork?.imageUrl??null}/></div><div className="live-detail-copy"><p className="eyebrow">{context?.billingLabel??'LIVE / EVENT'}</p><h1>{title}</h1>{official&&<a className="live-detail-official" href={official} target="_blank" rel="noopener noreferrer">公式情報 ↗</a>}</div></header>
   <dl className="live-detail-facts">
    <div><dt>開催日</dt><dd>{dates.length?dates.map(d=>displayDate(d)).join('・'):<Missing/>}</dd></div>
+   {premiere&&<div><dt>YouTubeプレミア公開</dt><dd><time dateTime={premiere.date+'T'+premiere.time+':00+09:00'}>{displayDate(premiere.date)} {premiere.time}（JST）</time><br/><span>配信開始から24時間限定</span><br/><a href={premiere.youtubeUrl??premiere.sourceUrl} target="_blank" rel="noopener noreferrer">{premiere.youtubeUrl?'YouTubeの公開ページ':'公式のお知らせ'} ↗</a></dd></div>}
    <div><dt>会場</dt><dd>{venues.length?venues.join('・'):<Missing/>}</dd></div>
    <div><dt>出演</dt><dd>{cast.length?cast.map((c,i)=><span key={str(c.entityId)||i}>{i>0?'・':''}{context&&str(c.personKey)?<Link className="person-name" href={'/people/'+str(c.personKey)}>{str(c.name)}</Link>:str(c.name)}</span>):<Missing/>}</dd></div>
    {!!context?.recordings.length&&<div><dt>収録作品</dt><dd><ul className="live-detail-recordings">{context.recordings.map(recording=><li key={recording.href}><Link href={recording.href}>{recording.title}</Link></li>)}</ul></dd></div>}

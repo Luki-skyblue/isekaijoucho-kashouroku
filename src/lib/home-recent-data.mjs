@@ -6,6 +6,7 @@ export {homeReleaseCreditFromModel,singleReleaseCreditFromModel} from './release
 import {supplementalLivesForEntry} from './live-program-supplements.mjs';
 import {liveDisplayContextFromModel} from './live-detail-data.mjs';
 import {songDisplayTitle} from './catalog-song-title.mjs';
+import {catalogToday} from './announced-music-data.mjs';
 
 const arr=x=>Array.isArray(x)?x:[],text=x=>typeof x==='string'?x.trim():'';
 const compare=(a,b)=>a<b?-1:a>b?1:0;
@@ -14,7 +15,7 @@ function day(value,precision){
  const parsed=new Date(value+'T00:00:00Z');
  return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===value?value:null;
 }
-export function homeToday(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+export const homeToday=catalogToday;
 function debutProgramOrder(model,songs){
  const byId=new Map(songs.map(s=>[s.entryId,s])),counts=new Map();
  for(const song of songs)counts.set(song.date,(counts.get(song.date)??0)+1);
@@ -56,7 +57,7 @@ export function homeRecentFromModel(model,{today=homeToday()}={}){
   const entry=model.entries.get(song.entryId),images=songArtworkCandidatesForEntry(entry,model.works.get(entry.detail.primaryWorkId),{additionalLives:supplementalLivesForEntry(model,song.entryId)});
   return {...song,thumbnailUrl:images[0]?.imageUrl??null,thumbnailUrls:images.map(x=>x.imageUrl)};
  });
- const releases=releaseListFromModel(model,{}, {limit:5}).items.filter(release=>release.date)
+ const releases=releaseListFromModel(model,{}, {limit:5,today}).items.filter(release=>release.date)
   .map(release=>({...release,upcoming:release.date>today}));
  return {songs:recentSongs,releases};
 }

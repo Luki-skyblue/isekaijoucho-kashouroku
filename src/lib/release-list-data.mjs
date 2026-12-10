@@ -5,6 +5,7 @@ import {registeredReleaseProducts} from './release-product-data.mjs';
 import {catalogNameMatches} from './catalog-name-search.mjs';
 import {releaseTitleMatches} from './catalog-title-search.mjs';
 import {homeReleaseCreditFromModel} from './release-credit-data.mjs';
+import {announcedAlbumListRow} from './announced-music-data.mjs';
 
 const arr=x=>Array.isArray(x)?x:[],text=x=>typeof x==='string'?x.trim():'';
 const compare=(a,b)=>a<b?-1:a>b?1:0;
@@ -45,6 +46,7 @@ function rowsFromModel(model,options){
   releaseKind:product.kind,medium:product.edition.kind==='digital'?'digital':'cd',catalogNumber:product.edition.catalogNumber,
   thumbnailUrl:product.artwork[0]?.imageUrl??null,thumbnailUrls:product.artwork.map(x=>x.imageUrl)
  });
+ const announced=announcedAlbumListRow(model,options.today);if(announced)rows.push(announced);
  return rows;
 }
 export function releaseListFromModel(model,query={},options={}){
