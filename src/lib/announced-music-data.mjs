@@ -8,6 +8,12 @@ const editions=data.editions.map(e=>({...e,editionId:e.key,kind:'physical',media
  inclusionLabels:e.bonus?['ヰ世界音声記録（Mカード）：'+e.bonus]:[]}));
 const artworkFor=e=>rankArtworkCandidates([{kind:'release',imageUrl:e.imageUrl,sourceUrl:e.url,date:data.releaseDate}]);
 const entryFor=(model,track)=>track.entry&&artworkEntryMatches(model.entries?.get(track.entry.entryId),track.entry)?track.entry.entryId:null;
+const announcedSongTitle=track=>track.title==='タイトル未定'?`${track.title}（${track.songPage.creator}）`:track.title;
+export function announcedSongForId(songId){
+ const track=data.tracks.find(t=>t.songPage?.id===songId&&t.songPage);
+ return track?{title:announcedSongTitle(track),credit:track.credit,albumTitle:data.title,
+  albumHref:'/releases/'+data.id+'#release-tracks',sourceUrl:data.announcementUrl}:null;
+}
 // Once a saved edition has an announced catalogue number and the exact album
 // identity, keep a single listing. Multiple saved matches never get merged.
 export function announcedAlbumSavedIds(model){
@@ -27,7 +33,7 @@ export function announcedAlbumView(model,editionId){
  const items=data.tracks.map(track=>{
   const itemId=data.id+':'+track.key,entryId=entryFor(model,track);
   if(entryId)itemLinks[itemId]={entryId};
-  return {itemId,rawTitle:track.title};
+  return {itemId,rawTitle:track.title,...(track.songPage?{announcedSongId:track.songPage.id,displayTitle:announcedSongTitle(track)}:{})};
  });
  return {release:{familyId:data.id,title:data.title,releaseKind:'album',artistCredit:data.artistCredit,reading:data.reading},
   context:{artwork,editionArtwork,itemLinks,sharedTracklistLabel:null},editions,selectedEdition,components:[],

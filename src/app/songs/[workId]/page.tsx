@@ -12,9 +12,12 @@ import {Breadcrumb,Chip,Empty,Heading,Panel} from '@/components/ui';
 import type {Metadata} from 'next';
 import {sitePageMetadata,missingPageMetadata} from '@/lib/page-metadata';
 import {songTitleCaptionForEntry} from '@/lib/song-detail-data.mjs';
+import {announcedSongForId} from '@/lib/announced-music-data.mjs';
 
 export async function generateMetadata({params}:{params:Promise<{workId:string}>}):Promise<Metadata>{
  let {workId}=await params;
+ const announcement=announcedSongForId(workId);
+ if(announcement)return {...sitePageMetadata('/songs/'+workId,announcement.title),robots:{index:false,follow:true}};
  if(publicCatalogEnabled()&&/^[1-9]\d{0,8}$/.test(workId))workId=publicLegacySongTarget(Number(workId))??workId;
  if(!validId(workId))return missingPageMetadata();
  if(useCatalogEntryIndex()){
@@ -30,6 +33,13 @@ export async function generateMetadata({params}:{params:Promise<{workId:string}>
 export default async function SongDetail({params,searchParams}:{params:Promise<{workId:string}>;searchParams:Promise<{historyPage?:string;tab?:string;from?:string}>}){
  const query=await searchParams,returnTo=safeCatalogReturnTo(query.from),historyPage=pageNumber(query.historyPage),initialTab=['info','videos','history','releases','versions'].includes(query.tab??'')?query.tab:historyPage>1?'history':'info';
  const {workId}=await params;
+ const announcement=announcedSongForId(workId);
+ if(announcement)return <article className="song-detail-page">
+  <Link className="song-detail-back" href={announcement.albumHref}>← {announcement.albumTitle}の収録内容</Link>
+  <header className="song-detail-heading"><h1>{announcement.title}</h1></header>
+  <dl className="song-detail-facts"><dt>クレジット</dt><dd>{announcement.credit}</dd><dt>収録作品</dt><dd><Link href={announcement.albumHref}>{announcement.albumTitle}</Link></dd></dl>
+  <p className="song-detail-note"><a href={announcement.sourceUrl} target="_blank" rel="noopener noreferrer">公式発表 ↗</a></p>
+ </article>;
  if(publicCatalogEnabled()&&/^[1-9]\d{0,8}$/.test(workId)){
   const target=publicLegacySongTarget(Number(workId));if(target)permanentRedirect(catalogEntryHref(target,returnTo));
  }

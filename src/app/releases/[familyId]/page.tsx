@@ -65,10 +65,11 @@ export default async function ReleaseDetail({params,searchParams}:{params:Promis
 }
 function Missing(){return <span className="release-detail-missing">{INFO_STATES.pending}</span>;}
 function Track({item,context,unordered=false}:{item:JsonObject;context:ReleaseDisplayContext|null;unordered?:boolean}){
- const target=context?.itemLinks[str(item.itemId)],title=str(item.rawTitle),duration=releaseDuration(item.durationMs),parts=asArray(item.subparts);
+ const target=context?.itemLinks[str(item.itemId)],announcedId=str(item.announcedSongId),title=str(item.displayTitle)||str(item.rawTitle),duration=releaseDuration(item.durationMs),parts=asArray(item.subparts);
+ const href=target?'/songs/'+target.entryId:announcedId?'/songs/'+encodeURIComponent(announcedId):null;
  return <li className={'release-detail-track'+(item.contextOnly===true?' release-detail-track-context':'')+(unordered?' release-detail-track-unordered':'')}>
   {!unordered&&<span className="release-detail-position">{releaseTrackPosition(item)}</span>}
-  <div className="release-detail-track-copy"><span className="release-detail-track-title">{title?target?<Link href={'/songs/'+target.entryId}>{title}</Link>:title:<Missing/>}</span>
+  <div className="release-detail-track-copy"><span className="release-detail-track-title">{title?href?<Link href={href}>{title}</Link>:title:<Missing/>}</span>
    {parts.length>0&&<details className="release-detail-parts"><summary>内訳</summary><ol>{parts.map((p,i)=><li key={str(p.partId)||i}>{str(p.rawLabel)||<Missing/>}</li>)}</ol></details>}
   </div>
   {duration&&<span className="release-detail-duration">{duration}</span>}

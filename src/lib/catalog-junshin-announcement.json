@@ -211,16 +211,19 @@
     {
       "key": "saso",
       "title": "タイトル未定",
+      "songPage": {"id": "junshin-saso", "creator": "笹川真生"},
       "credit": "作詞・作曲・編曲：笹川真生"
     },
     {
       "key": "fro",
       "title": "タイトル未定",
+      "songPage": {"id": "junshin-fro", "creator": "フロクロ"},
       "credit": "作詞・作曲・編曲：フロクロ"
     },
     {
       "key": "rinri",
       "title": "タイトル未定",
+      "songPage": {"id": "junshin-rinri", "creator": "rinri"},
       "credit": "作詞・作曲・編曲：rinri"
     },
     {
