@@ -629,6 +629,96 @@
           "singerSetComplete": false
         }
       ]
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-12-10",
+      "sourceId": "B131-003",
+      "url": "https://www.lisani.jp/0000308873/",
+      "eventId": "79744844-4e1f-58a3-93f8-1d8e85cbb8eb",
+      "title": "Anima Re:birth",
+      "occurrenceId": "249eefb4-5d72-5504-8d20-b318b5b2c569",
+      "officialDate": "2026-05-02",
+      "sessionLabel": null,
+      "programId": "d7897e7b-20b5-5ace-a769-085340db0735",
+      "items": [
+        {
+          "programItemId": "5cf8b441-30be-51b2-a081-0051d950cbcc",
+          "rawLabel": "牢獄",
+          "displayCredit": "ヰ世界情緒×春猿火",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            },
+            {
+              "entityId": "b8307e06-2046-5415-a1f7-0b892dd41041",
+              "name": "春猿火"
+            }
+          ],
+          "singerSetComplete": true
+        },
+        {
+          "programItemId": "fc1e7c4f-341e-56c9-9101-32a4850bc415",
+          "rawLabel": "暗闇",
+          "displayCredit": "ヰ世界情緒×花譜",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            },
+            {
+              "entityId": "36129afb-1fe8-5255-958e-b090e17c7905",
+              "name": "花譜"
+            }
+          ],
+          "singerSetComplete": true
+        },
+        {
+          "programItemId": "c4c46370-62b4-52a9-9c27-7e9caf3202ef",
+          "rawLabel": "泡沫",
+          "displayCredit": "ヰ世界情緒×理芽",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            },
+            {
+              "entityId": "ae41fa12-3b09-52c0-bc08-1d9218492391",
+              "name": "理芽"
+            }
+          ],
+          "singerSetComplete": true
+        },
+        {
+          "programItemId": "bf65ca7f-b519-59b1-980d-f12d3e3b61c9",
+          "rawLabel": "刻印",
+          "displayCredit": "ヰ世界情緒×幸祜",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            },
+            {
+              "entityId": "9ab42d1f-671c-57c5-a5ce-b5bd4303232c",
+              "name": "幸祜"
+            }
+          ],
+          "singerSetComplete": true
+        },
+        {
+          "programItemId": "6b3013ae-d750-5971-a358-051e114d4aec",
+          "rawLabel": "変身",
+          "displayCredit": "ヰ世界情緒",
+          "people": [
+            {
+              "entityId": "81a01233-230e-50a8-a309-11275c794cd0",
+              "name": "ヰ世界情緒"
+            }
+          ],
+          "singerSetComplete": true
+        }
+      ]
     }
   ]
 }

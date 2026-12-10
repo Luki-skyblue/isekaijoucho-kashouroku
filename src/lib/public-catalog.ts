@@ -17,7 +17,7 @@ import {discoveryFromModel} from './discovery-data.mjs';
 import discoveryChannels from './discovery-channel-data.json';
 import {creditFilterChoicesFromModel} from './person-detail-data.mjs';
 import {combinedSearchFromModel} from './combined-search-data.mjs';
-import {withAnnouncedLives} from './announced-live-data.mjs';
+import {withReviewedLives} from './announced-live-data.mjs';
 
 let cache:{file:string;model:PrivateModel}|null=null;
 export function publicCatalogEnabled(){return process.env.CATALOG_DATA_MODE==='public_release';}
@@ -27,7 +27,7 @@ function load():PrivateModel{
  const file=process.env.CATALOG_PUBLIC_FILE||join(process.cwd(),'catalog-release.json');
  if(!isAbsolute(file))throw new Error('Public catalog path must be absolute');
  if(cache?.file===file)return cache.model;
- try{const model=withAnnouncedLives(readPublicRelease(file).model);cache={file,model};return model;}
+ try{const model=withReviewedLives(readPublicRelease(file).model);cache={file,model};return model;}
  catch{throw new Error('Public catalog validation failed; live fallback is disabled');}
 }
 export function publicCatalogList(filters:CatalogListFilters){return queryEntries(load(),filters);}

@@ -20,3 +20,30 @@ export function withAnnouncedLives(model){
   filterMetadata:{format:'one_man',billingArtists:[artist],officialBillingLabel:'ヰ世界情緒 Acoustic Live'}};
  return {...model,directories:{...model.directories,event:[...model.directories.event,directory]},events:new Map([...model.events,[eventId,event]])};
 }
+
+// Confirmed by the event's official recap and the Z-aN schedule. Add only to
+// this recorded occurrence; event cast is not a claim about any one song.
+const rebirthId='79744844-4e1f-58a3-93f8-1d8e85cbb8eb', rebirthOccurrence='249eefb4-5d72-5504-8d20-b318b5b2c569';
+const rebirthGuests=[
+ {entityId:'b8307e06-2046-5415-a1f7-0b892dd41041',name:'春猿火'},
+ {entityId:'36129afb-1fe8-5255-958e-b090e17c7905',name:'花譜'},
+ {entityId:'ae41fa12-3b09-52c0-bc08-1d9218492391',name:'理芽'},
+ {entityId:'9ab42d1f-671c-57c5-a5ce-b5bd4303232c',name:'幸祜'}];
+
+export function withReviewedLives(base){
+ const model=withAnnouncedLives(base),event=model.events.get(rebirthId);
+ if(event?.detail.title!=='Anima Re:birth'||event.detail.status!=='completed')return model;
+ const occurrence=event.occurrences.find(o=>o.occurrenceId===rebirthOccurrence&&o.officialDate==='2026-05-02');
+ if(!occurrence)return model;
+ const metadata=event.filterMetadata??{},current=metadata.castAdditions??[];
+ const known=new Set([...(event.detail.eventCast??[]),...(occurrence.occurrenceCast??[]),...current]
+  .filter(c=>c.role==='performer').map(c=>c.entityId));
+ const additions=[artist,...rebirthGuests].filter(p=>!known.has(p.entityId))
+  .map(p=>({...p,scope:'event',role:'performer',castStatus:'confirmed_present',provesParticipationInEverySong:false}));
+ const occurrences=event.occurrences.map(o=>o===occurrence?{...o,
+  venueName:o.venueName||'Zepp Haneda (TOKYO)',doorsAt:o.doorsAt||'2026-05-02T17:00:00+09:00',
+  startsAt:o.startsAt||'2026-05-02T18:00:00+09:00'}:o);
+ const next={...event,occurrences,filterMetadata:{...metadata,
+  officialBillingLabel:metadata.officialBillingLabel??'ヰ世界情緒 2DAYS LIVE DAY-2',castAdditions:[...current,...additions]}};
+ return {...model,events:new Map(model.events).set(rebirthId,next)};
+}

@@ -17,7 +17,7 @@ import {discoveryFromModel} from './discovery-data.mjs';
 import discoveryChannels from './discovery-channel-data.json';
 import {creditFilterChoicesFromModel} from './person-detail-data.mjs';
 import {combinedSearchFromModel} from './combined-search-data.mjs';
-import {withAnnouncedLives} from './announced-live-data.mjs';
+import {withReviewedLives} from './announced-live-data.mjs';
 
 let cached:{file:string;sha256:string;model:PrivateModel}|null=null;
 export function privateSnapshotEnabled():boolean {return process.env.CATALOG_DATA_MODE!=='public_release'&&privateSnapshotConfig() !== null;}
@@ -52,7 +52,7 @@ export async function privateCatalogList(filters:CatalogListFilters) {return que
 async function liveContext() {
  const base=await load(),config=privateSnapshotConfig();
  const applicable=liveCandidatesApplicable(base,liveCandidates,config?.sha256);
- return {model:withAnnouncedLives(applicable?applyLiveFilterCandidates(base,liveCandidates):base),
+ return {model:withReviewedLives(applicable?applyLiveFilterCandidates(base,liveCandidates):base),
   review:{id:applicable?liveCandidates.reviewId:null,applied:applicable}};
 }
 export async function privateLiveList(filters:LiveListFilters) {return queryEvents((await liveContext()).model,filters);}
