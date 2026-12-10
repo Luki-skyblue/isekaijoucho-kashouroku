@@ -3,6 +3,7 @@ import {liveHeading} from './live-heading.mjs';
 // singer-verification assertion. Keep the original rows and their scope intact.
 import registry from './catalog-live-program-links.json' with {type:'json'};
 import creditsRegistry from './catalog-live-program-credits.json' with {type:'json'};
+import releaseContent from './catalog-release-content.json' with {type:'json'};
 import {artworkEntryMatches} from './catalog-artwork.mjs';
 import {entityForId,MAIN_SINGER_IDS,MEDLEY_PERFORMANCE_RECORDS,medleyPerformanceForEntry} from './catalog-people.mjs';
 import {personDetailFromModel} from './person-detail-data.mjs';
@@ -18,8 +19,40 @@ export function liveSessionLabel(occurrence){
  const label=occurrence?.sessionLabel;
  return Object.hasOwn(extraLabels,label??'')?extraLabels[label]:(typeof label==='string'?label.trim():'');
 }
-export function liveCoverageNote(scope){
- return scope==='partial_program'?'セットリストは一部のみ掲載しています。':scope==='target_artist_segment'?'一部の出演者のセットリストを掲載しています。':null;
+const rebirthTracks=releaseContent.records.find(r=>r.key==='twodays-regular-day2')?.items??[];
+const rebirthProgramme=creditsRegistry.records.find(r=>r.sourceId==='B131-003');
+export function liveCoverageNote(scope,eventId,occurrence,items){
+ if(scope==='partial_program'&&rebirthTracks.length===21&&rebirthProgramme&&eventId===rebirthProgramme.eventId&&
+  occurrence?.occurrenceId===rebirthProgramme.occurrenceId&&occurrence.officialDate===rebirthProgramme.officialDate&&
+  occurrence.programId===rebirthProgramme.programId&&rebirthTracks.every(({correspondence:c})=>
+   arr(items).some(i=>i.itemKind==='rendition'&&i.programItemId===c.programItemId&&i.rawLabel===c.eventRawLabel)))return null;
+ return scope==='partial_program'?'確認できた曲のみ掲載しています。':scope==='target_artist_segment'?'一部の出演者のセットリストを掲載しています。':null;
+}
+export function liveDateTime(officialDate,startsAt,timezone){
+ if(typeof officialDate!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(officialDate))return null;
+ const dateOnly={label:officialDate.replaceAll('-','/'),value:officialDate,hasTime:false};
+ if(typeof startsAt!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/.test(startsAt)||typeof timezone!=='string'||!timezone)return dateOnly;
+ const instant=new Date(startsAt);if(!Number.isFinite(+instant))return dateOnly;
+ try{
+  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'longOffset'});
+  const p=Object.fromEntries(fmt.formatToParts(instant).map(({type,value})=>[type,value]));
+  if([p.year,p.month,p.day].join('-')!==officialDate)return dateOnly;
+  const zone=['Asia/Tokyo','Japan'].includes(fmt.resolvedOptions().timeZone)?'':'（'+p.timeZoneName.replace('GMT','UTC')+'）';
+  return {label:dateOnly.label+' '+p.hour+':'+p.minute+zone,value:startsAt,hasTime:true};
+ }catch{return dateOnly;}
+}
+export function liveSchedule(occurrences,allDates=[]){
+ const dates=new Map();
+ for(const row of occurrences.filter(o=>!isLiveSupplement(o))){
+  const display=liveDateTime(row.officialDate,row.startsAt,row.timezone);
+  if(display)dates.set(display.label,display);
+ }
+ const shown=new Set([...dates.keys()].map(s=>s.slice(0,10)));
+ for(const date of allDates){
+  const display=liveDateTime(date);
+  if(display&&!shown.has(display.label))dates.set(display.label,display);
+ }
+ return [...dates.values()].sort((a,b)=>a.label.localeCompare(b.label));
 }
 export function liveProgramPosition(item){
  const raw=typeof item?.rawPosition==='string'?item.rawPosition.trim():'';

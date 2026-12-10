@@ -42,7 +42,7 @@ export function withReviewedLives(base){
   .map(p=>({...p,scope:'event',role:'performer',castStatus:'confirmed_present',provesParticipationInEverySong:false}));
  const occurrences=event.occurrences.map(o=>o===occurrence?{...o,
   venueName:o.venueName||'Zepp Haneda (TOKYO)',doorsAt:o.doorsAt||'2026-05-02T17:00:00+09:00',
-  startsAt:o.startsAt||'2026-05-02T18:00:00+09:00'}:o);
+  startsAt:o.startsAt||'2026-05-02T18:00:00+09:00',timezone:o.timezone||'Asia/Tokyo'}:o);
  const next={...event,occurrences,filterMetadata:{...metadata,
   officialBillingLabel:metadata.officialBillingLabel??'ヰ世界情緒 2DAYS LIVE DAY-2',castAdditions:[...current,...additions]}};
  return {...model,events:new Map(model.events).set(rebirthId,next)};

@@ -2,12 +2,12 @@ import {PAGE_LABELS,INFO_STATES} from '@/lib/ui-copy.mjs';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {rpc} from '@/lib/api';
-import {asArray,displayDate,num,str,validId,JsonObject,rpcDetailPage,numberOfPages,safeExternalUrl} from '@/lib/core';
+import {asArray,num,str,validId,JsonObject,rpcDetailPage,numberOfPages,safeExternalUrl} from '@/lib/core';
 import {Breadcrumb} from '@/components/ui';
 import {RecordArtwork} from '@/components/record-artwork';
 import {eventArtworkForEvent} from '@/lib/catalog-artwork.mjs';
 import {anniversaryPremiereForEvent} from '@/lib/announced-music-data.mjs';
-import {isLiveSupplement,liveSessionLabel,liveCoverageNote,liveProgramPosition,type LiveDisplayContext} from '@/lib/live-detail-data.mjs';
+import {isLiveSupplement,liveSessionLabel,liveCoverageNote,liveProgramPosition,liveDateTime,liveSchedule,type LiveDisplayContext,type LiveDateTime} from '@/lib/live-detail-data.mjs';
 import {publicCatalogEnabled,publicLiveDisplayContext} from '@/lib/public-catalog';
 import {privateSnapshotEnabled,privateLiveDisplayContext} from '@/lib/private-snapshot';
 import type {Metadata} from 'next';
@@ -46,18 +46,19 @@ export default async function EventDetail({params,searchParams}:{params:Promise<
   const itemId=str(item.programItemId),vocals=context?.programVocals[itemId]??context?.programSupplements[str(occurrence.occurrenceId)]?.programVocals[itemId];
   return vocals?.targetVocal==='absent';
  }));
- const dates=context?.dates??[...new Set(main.map(x=>str(x.occurrence.officialDate)).filter(Boolean))].sort();
+ const schedule=liveSchedule(occurrences,context?.dates);
  const cast=context?.performers??asArray(event.eventCast).filter(c=>c.scope==='event'&&c.role==='performer'&&c.castStatus==='confirmed_present');
  const venues=[...new Set(main.map(x=>str(x.occurrence.venueName)).filter(Boolean))];
  const artwork=eventArtworkForEvent(event),official=safeExternalUrl(artwork?.sourceUrl),title=str(event.title)||'公演名未登録';
  const premiere=anniversaryPremiereForEvent(event);
+ const premiereTime=premiere?liveDateTime(premiere.date,premiere.date+'T'+premiere.time+':00+09:00','Asia/Tokyo'):null;
  const total=main.reduce((count,x)=>count+num(x.program?.totalItems),0);
  return <article className="live-detail-page">
   <Breadcrumb parts={[{label:returnTo?'検索結果に戻る':PAGE_LABELS.lives,href:returnTo??'/lives'},{label:title}]}/>
   <header className="live-detail-heading"><div className="live-detail-art"><RecordArtwork url={artwork?.imageUrl??null}/></div><div className="live-detail-copy"><p className="eyebrow">{context?.billingLabel??'LIVE / EVENT'}</p><h1>{title}</h1>{official&&<a className="live-detail-official" href={official} target="_blank" rel="noopener noreferrer">公式情報 ↗</a>}</div></header>
   <dl className="live-detail-facts">
-   <div><dt>開催日</dt><dd>{dates.length?dates.map(d=>displayDate(d)).join('・'):<Missing/>}</dd></div>
-   {premiere&&<div><dt>YouTube再配信</dt><dd><time dateTime={premiere.date+'T'+premiere.time+':00+09:00'}>{displayDate(premiere.date)} {premiere.time}（JST）</time><br/><span>配信開始から24時間限定</span><br/><a href={premiere.youtubeUrl??premiere.sourceUrl} target="_blank" rel="noopener noreferrer">{premiere.youtubeUrl?'YouTubeの公開ページ':'公式のお知らせ'} ↗</a></dd></div>}
+   <div><dt>{schedule.some(date=>date.hasTime)?'開催日時':'開催日'}</dt><dd>{schedule.length?schedule.map((date,i)=><span key={date.label}>{i?'・':''}<DateTime value={date}/></span>):<Missing/>}</dd></div>
+   {premiere&&premiereTime&&<div><dt>YouTube再配信</dt><dd><DateTime value={premiereTime}/><br/><span>配信開始から24時間限定</span><br/><a href={premiere.youtubeUrl??premiere.sourceUrl} target="_blank" rel="noopener noreferrer">{premiere.youtubeUrl?'YouTubeの公開ページ':'公式のお知らせ'} ↗</a></dd></div>}
    <div><dt>会場</dt><dd>{venues.length?venues.join('・'):<Missing/>}</dd></div>
    <div><dt>出演</dt><dd>{cast.length?cast.map((c,i)=><span key={str(c.entityId)||i}>{i>0?'・':''}{context&&str(c.personKey)?<Link className="person-name" href={'/people/'+str(c.personKey)}>{str(c.name)}</Link>:str(c.name)}</span>):<Missing/>}</dd></div>
    {!!context?.recordings.length&&<div><dt>収録作品</dt><dd><ul className="live-detail-recordings">{context.recordings.map(recording=><li key={recording.href}><Link href={recording.href}>{recording.title}</Link></li>)}</ul></dd></div>}
@@ -72,11 +73,13 @@ export default async function EventDetail({params,searchParams}:{params:Promise<
  </article>;
 }
 function Missing(){return <span className="live-detail-missing">{INFO_STATES.pending}</span>;}
+function DateTime({value}:{value:LiveDateTime}){return <time dateTime={value.value}>{value.label}</time>;}
 function SessionView({occurrence,program,page,eventId,occurrencePage,context,showHeading,returnTo}:{occurrence:JsonObject;program:JsonObject|null;page:number;eventId:string;occurrencePage:number;context:LiveDisplayContext|null;showHeading:boolean;returnTo:string|null}){
- const items=asArray(program?.items),note=liveCoverageNote(occurrence.programCoverageScope),label=liveSessionLabel(occurrence),supplement=context?.programSupplements[str(occurrence.occurrenceId)];
+ const items=asArray(program?.items),note=liveCoverageNote(occurrence.programCoverageScope,eventId,occurrence,items),label=liveSessionLabel(occurrence),supplement=context?.programSupplements[str(occurrence.occurrenceId)];
+ const date=liveDateTime(occurrence.officialDate,occurrence.startsAt,occurrence.timezone);
  return <section className="live-detail-session" id={`occ-${str(occurrence.occurrenceId)}`}>
-  {showHeading&&<h3>{label||displayDate(occurrence.officialDate,'日付未確認')}</h3>}
-  {showHeading&&label&&str(occurrence.officialDate)&&<p className="live-detail-session-date">{displayDate(occurrence.officialDate)}</p>}
+  {showHeading&&<h3>{label||(date?<DateTime value={date}/>: '日付未確認')}</h3>}
+  {showHeading&&label&&date&&<p className="live-detail-session-date"><DateTime value={date}/></p>}
   {items.length>0&&note&&<p className="live-detail-coverage">{note}</p>}
   {items.length?<ol className="live-detail-setlist">{items.map((item,i)=>{
    const target=context?.programLinks[str(item.programItemId)]??supplement?.programLinks[str(item.programItemId)],vocals=context?.programVocals[str(item.programItemId)]??supplement?.programVocals[str(item.programItemId)],title=str(item.rawLabel)||'名称未登録';
