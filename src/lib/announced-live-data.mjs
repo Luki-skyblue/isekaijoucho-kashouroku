@@ -49,8 +49,25 @@ function withReviewedSingapore(model){
   directories:{...model.directories,event:model.directories.event.map(r=>r.eventId===singaporeId?{...r,status:eventStatus}:r)}};
 }
 
+// B136: use the official concert billing and parent venue. The exhibition
+// hall numbers and the festival's doors are not the artist's stage metadata.
+const indonesiaId='867196af-3599-5b59-86da-f62540b079ef';
+function withReviewedIndonesia(model){
+ const event=model.events.get(indonesiaId);
+ if(event?.detail.title!=='Anime Festival Asia Indonesia 2026'||event.detail.status!=='completed')return model;
+ const sessions=event.occurrences.filter(o=>o.officialDate==='2026-08-15');
+ if(sessions.length!==1||sessions[0].status!=='completed')return model;
+ const session=sessions[0],venue=session.venueName?.trim();
+ const venueName=!venue||/^indonesia convention exhibition(?: \(ice\))?$/i.test(venue)?'Indonesia Convention Exhibition (ICE), BSD City':session.venueName;
+ const metadata=event.filterMetadata??{},officialBillingLabel=metadata.officialBillingLabel?.trim()?metadata.officialBillingLabel:'AFAID26 Music Fest';
+ if(venueName===session.venueName&&officialBillingLabel===metadata.officialBillingLabel)return model;
+ const next={...event,occurrences:event.occurrences.map(o=>o===session?{...o,venueName}:o),
+  filterMetadata:{...metadata,officialBillingLabel}};
+ return {...model,events:new Map(model.events).set(indonesiaId,next)};
+}
+
 export function withReviewedLives(base){
- const model=withReviewedSingapore(withAnnouncedLives(base)),event=model.events.get(rebirthId);
+ const model=withReviewedIndonesia(withReviewedSingapore(withAnnouncedLives(base))),event=model.events.get(rebirthId);
  if(event?.detail.title!=='Anima Re:birth'||event.detail.status!=='completed')return model;
  const occurrence=event.occurrences.find(o=>o.occurrenceId===rebirthOccurrence&&o.officialDate==='2026-05-02');
  if(!occurrence)return model;

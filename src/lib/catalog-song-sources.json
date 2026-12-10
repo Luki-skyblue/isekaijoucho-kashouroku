@@ -4337,6 +4337,45 @@
         "sameMasterAsserted": false
       },
       "relatedFullVideoId": "N4nnSxcNr9c"
+    },
+    {
+      "key": "chat-art-track-OzBrKRBSYTo",
+      "status": "active",
+      "checkedOn": "2026-12-11",
+      "entry": {
+        "entryId": "5ea0b6b3-53e4-446a-b7f3-0bcfd829889a",
+        "kind": "song_variant",
+        "primaryWorkId": "d106e67d-72e0-4b5e-b382-77e9fce47507",
+        "title": "風の名前",
+        "displayCredit": null,
+        "variations": [],
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ]
+      },
+      "kind": "youtube",
+      "url": "https://www.youtube.com/watch?v=OzBrKRBSYTo",
+      "title": "風の名前 (feat. ヰ世界情緒)",
+      "mediaKind": "art_track",
+      "publishedOn": "2026-10-12",
+      "authorName": "MIMI",
+      "evidenceUrls": [
+        "https://www.youtube.com/watch?v=OzBrKRBSYTo",
+        "https://linkco.re/G5dx24ge?lang=ja",
+        "https://linkco.re/G5dx24ge?lang=en"
+      ],
+      "evidence": {
+        "report": "B136 r001",
+        "scope": "existing_entry_and_release_track",
+        "readExtent": "official_youtube_description_index_and_distributor_page",
+        "artistAsPrinted": "MIMI · Isekai Joucho",
+        "englishTitleAsPrinted": "Name of the Wind (feat. Isekai Joucho)",
+        "youtubePublishedOn": "2026-10-12",
+        "youtubeReleasedOnAsPrinted": "2026-10-12",
+        "productReleaseDateJp": "2026-10-13",
+        "audioActuallyChecked": false,
+        "note": "既存歌唱の追加視聴先。配信元の商品日付を採用し、YouTubeの表記とは別に保持。新録音・MV担当・マスター同一性は認定しない。"
+      }
     }
   ],
   "exclusions": [
