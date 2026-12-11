@@ -4336,7 +4336,19 @@
         "descriptionBasis": "official description index; explicit Full URL confirmed in archived description",
         "sameMasterAsserted": false
       },
-      "relatedFullVideoId": "N4nnSxcNr9c"
+      "relatedFullVideoId": "N4nnSxcNr9c",
+      "credits": [
+        {
+          "role": "Mix",
+          "name": "Takeshi Saito"
+        }
+      ],
+      "videoCreditReview": {
+        "checkedOn": "2026-12-11",
+        "scope": "this_short_only",
+        "sourceUrl": "https://ckworks.jp/vinforadar/video/v7yxDi42Zgk",
+        "basis": "owner_decision_2"
+      }
     },
     {
       "key": "chat-art-track-OzBrKRBSYTo",
@@ -4375,6 +4387,93 @@
         "productReleaseDateJp": "2026-10-13",
         "audioActuallyChecked": false,
         "note": "既存歌唱の追加視聴先。配信元の商品日付を採用し、YouTubeの表記とは別に保持。新録音・MV担当・マスター同一性は認定しない。"
+      }
+    },
+    {
+      "key": "b137-doppelganger-character-covers-single",
+      "status": "active",
+      "checkedOn": "2026-12-11",
+      "entry": {
+        "entryId": "49cc367b-b40c-4fbf-bfd1-3181827f3121",
+        "kind": "song_variant",
+        "primaryWorkId": "a0930d24-2796-5f59-b838-4e382d18b83a",
+        "title": "ドッペルゲンガー",
+        "displayCredit": "日暮翠 & 日暮紅",
+        "variations": [],
+        "singerIds": []
+      },
+      "kind": "digital_single",
+      "url": "https://linkco.re/cgHQcpX8",
+      "officialUrlAliases": [
+        "https://linkco.re/cgHQcpX8?lang=ja",
+        "https://linkco.re/cgHQcpX8?lang=en"
+      ],
+      "matchExactProductTitle": true,
+      "title": "ドッペルゲンガー (feat. 日暮翠 (cv.ヰ世界情緒) & 日暮紅 (cv.宮崎 恵里花))",
+      "artistCredit": "はるまきごはん",
+      "releaseDate": "2026-07-19",
+      "trackNumber": 1,
+      "rawTrackTitle": "ドッペルゲンガー (feat. 日暮翠 (cv.ヰ世界情緒) & 日暮紅 (cv.宮崎 恵里花))",
+      "imageUrl": "https://imgs.ototoy.jp/imgs/jacket/3958/00000003.3958865.1788397814.1488_320.jpg",
+      "evidenceUrls": [
+        "https://linkco.re/cgHQcpX8?lang=ja",
+        "https://linkco.re/cgHQcpX8?lang=en",
+        "https://ototoy.jp/_/default/p/3958865"
+      ],
+      "evidence": {
+        "report": "B137",
+        "scope": "existing_vocal_form_and_distributor_product",
+        "englishTitle": "Doppelgänger",
+        "label": "スタジオごはん",
+        "durationMs": 205000,
+        "recordingCredits": {
+          "Mix": "はるまきごはん",
+          "Mastering": "はるまきごはん",
+          "Guitar": "和田たけあき",
+          "Bass": "はるまきごはん",
+          "Programming": "はるまきごはん"
+        },
+        "note": "配信音源情報を他版・動画に転用しない。"
+      }
+    },
+    {
+      "key": "b137-doppelganger-character-covers-mv",
+      "status": "active",
+      "checkedOn": "2026-12-11",
+      "entry": {
+        "entryId": "49cc367b-b40c-4fbf-bfd1-3181827f3121",
+        "kind": "song_variant",
+        "primaryWorkId": "a0930d24-2796-5f59-b838-4e382d18b83a",
+        "title": "ドッペルゲンガー",
+        "displayCredit": "日暮翠 & 日暮紅",
+        "variations": [],
+        "singerIds": []
+      },
+      "kind": "youtube",
+      "url": "https://www.youtube.com/watch?v=3IjT_4F-i5o",
+      "title": "ドッペルゲンガー / 日暮翠（cv.ヰ世界情緒）& 日暮紅（cv.宮崎 恵里花）Character Covers",
+      "mediaKind": "cover_video",
+      "publishedOn": "2026-07-19",
+      "authorName": "はるまきごはん",
+      "credits": [
+        {
+          "role": "Mix",
+          "name": "はるまきごはん"
+        },
+        {
+          "role": "Guitar",
+          "name": "和田たけあき"
+        }
+      ],
+      "evidenceUrls": [
+        "https://www.youtube.com/watch?v=3IjT_4F-i5o",
+        "https://www.tubetre.com/videos/view/3IjT_4F-i5o"
+      ],
+      "videoCreditReview": {
+        "batch": "B137",
+        "checkedOn": "2026-12-11",
+        "scope": "this_video",
+        "sourceUrl": "https://www.youtube.com/watch?v=3IjT_4F-i5o"
       }
     }
   ],
@@ -20807,6 +20906,67 @@
         "corroboration": "https://isekaijoucho.kamitsubaki.jp/musics/21201",
         "note": "公式の配信案内・作品詳細で香椎モイミの作詞・作曲・編曲を確認。配信やライブでの披露とは別のタイアップは見つからない。"
       }
+    },
+    {
+      "key": "b137-owner-wind-kana",
+      "status": "active",
+      "checkedOn": "2026-12-11",
+      "entry": {
+        "entryId": "5ea0b6b3-53e4-446a-b7f3-0bcfd829889a",
+        "kind": "song_variant",
+        "primaryWorkId": "d106e67d-72e0-4b5e-b382-77e9fce47507",
+        "title": "風の名前",
+        "displayCredit": null,
+        "variations": [],
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ]
+      },
+      "creditBasis": [],
+      "url": "https://lyricstranslate.com/hu/mimi-japan-kaze-no-namae-thai",
+      "metadataBasis": {
+        "titleKana": null
+      },
+      "metadata": {
+        "titleKana": "かぜのなまえ"
+      },
+      "scopeNote": "本人承認の通常の読み。公式の振り仮名と断定しない。"
+    },
+    {
+      "key": "b137-doppelganger-character-covers-arrangement",
+      "status": "active",
+      "checkedOn": "2026-12-11",
+      "entry": {
+        "entryId": "49cc367b-b40c-4fbf-bfd1-3181827f3121",
+        "kind": "song_variant",
+        "primaryWorkId": "a0930d24-2796-5f59-b838-4e382d18b83a",
+        "title": "ドッペルゲンガー",
+        "displayCredit": "日暮翠 & 日暮紅",
+        "variations": [],
+        "singerIds": []
+      },
+      "creditBasis": [
+        [
+          "work",
+          "composer",
+          "はるまきごはん"
+        ],
+        [
+          "work",
+          "lyricist",
+          "はるまきごはん"
+        ]
+      ],
+      "url": "https://www.youtube.com/watch?v=3IjT_4F-i5o",
+      "credits": {
+        "arranger": [
+          "はるまきごはん"
+        ]
+      },
+      "creditScopes": {
+        "arranger": "version"
+      },
+      "scopeNote": "公式MV概要欄の編曲表記。Character Covers版を対象。"
     }
   ],
   "mediaCredits": [

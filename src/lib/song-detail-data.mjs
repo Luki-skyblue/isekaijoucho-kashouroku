@@ -94,7 +94,8 @@ function sourceReleaseMatches(source,release){
  if(source.kind==='digital_single'){
   if(str(source.catalogNumber)!=='')return source.catalogNumber===release.edition?.catalogNumber;
   return dated(source.releaseDate)&&release.edition?.editionKind==='digital'&&source.releaseDate===release.edition?.releaseDate&&
-   arr(release.releaseResources).some(r=>r.officiality==='official'&&safeSongUrl(r.url)===safeSongUrl(source.url));
+   (arr(release.releaseResources).some(r=>r.officiality==='official'&&[source.url,...arr(source.officialUrlAliases)].map(safeSongUrl).includes(safeSongUrl(r.url)))||
+    source.matchExactProductTitle===true&&release.family?.releaseKind==='single'&&release.family.title===source.title&&release.rawTrackTitle===source.rawTrackTitle);
  }
  if(registeredDownloadAlbum(source))return release.family?.releaseKind==='album'&&release.edition?.editionKind==='digital'&&
   release.edition.releaseDate===source.releaseDate&&release.rawTrackTitle===source.rawTrackTitle&&

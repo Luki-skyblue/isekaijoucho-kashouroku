@@ -15,15 +15,24 @@ const kinds={single:'シングル',album:'アルバム',ep:'EP',compilation:'コ
 const media={cd:'CD',audio_disc:'音源',audio_program:'音源',digital:'配信',blu_ray:'Blu-ray',download_card:'ダウンロードカード',booklet:'ブックレット'};
 const playable=new Set(['cd','audio_disc','audio_program','digital','blu_ray','download_card']);
 const twoDaysBluRay={familyId:'94b04cfa-2031-5c15-aa67-2f69b645d9dd',title:'ヰ世界情緒 2DAYS LIVE Blu-ray',date:'2026-11-11',links:[
- ['bb7d2c60-aee0-53c5-98ec-9c0e7b53dcb8','https://findmestore.thinkr.jp/products/ktr-100-0247'],
- ['8c5b3969-7f7e-5ec4-a4c8-fe170a1332be','https://findmestore.thinkr.jp/products/ktr-100-0246'],
+ ['bb7d2c60-aee0-53c5-98ec-9c0e7b53dcb8','https://findmestore.thinkr.jp/products/ktr-100-0247','KTR-0247'],
+ ['8c5b3969-7f7e-5ec4-a4c8-fe170a1332be','https://findmestore.thinkr.jp/products/ktr-100-0246','KTR-0246'],
 ]};
-function reviewedStoreLinks(release){
+function twoDaysDetails(release){
  const {familyId,title,date,links}=twoDaysBluRay;
  if(release.familyId!==familyId||release.title!==title)return [];
- return links.filter(([id,url])=>arr(release.editions).some(e=>e.editionId===id&&e.releaseDate===date)&&
+ return links.filter(([id])=>arr(release.editions).some(e=>e.editionId===id&&e.releaseDate===date));
+}
+function reviewedStoreLinks(release){
+ const links=twoDaysDetails(release).filter(([,url])=>
   !arr(release.resources).some(r=>safeSongUrl(r.url)===url))
   .map(([targetEditionId,url])=>({label:'公式ストア',targetScope:'edition',targetEditionId,url}));
+ const digitalUrl='https://zula.link-map.jp/links/DeepBlueFlame',editionId='f03202ad-83ad-5f26-995c-812d6369fd3c';
+ if(release.familyId==='a0f1ac05-3d3b-58ce-a588-5c9e852a62f3'&&release.title==='深海のフレイム'&&
+  arr(release.editions).some(e=>e.editionId===editionId&&e.releaseDate==='2026-07-22')&&
+  !arr(release.resources).some(r=>safeSongUrl(r.url)===digitalUrl||r.officiality==='official'&&r.resourceKind==='digital_release_page'&&(r.targetScope!=='edition'||r.targetEditionId===editionId)))
+  links.push({label:'配信先を見る',targetScope:'edition',targetEditionId:editionId,url:digitalUrl});
+ return links;
 }
 export const releaseKindLabel=kind=>Object.hasOwn(kinds,kind??'')?kinds[kind]:null;
 export const releaseMediaLabel=kind=>Object.hasOwn(media,kind??'')?media[kind]:null;
@@ -145,7 +154,8 @@ export function releaseDetailFromModel(model,familyId,{editionId=null,page=1,lim
   {label:'公式情報',url:e.sourceUrl,targetScope:'edition',targetEditionId:e.editionId},
   ...(e.storeUrl?[{label:'公式ストア',url:e.storeUrl,targetScope:'edition',targetEditionId:e.editionId}]:[])
  ]),...shared.relatedLinks]:[];
- const editions=rawEditions.map(e=>{const info=shared?.editions.find(x=>x.editionId===e.editionId);return {...e,catalogNumber:e.catalogNumber||info?.catalogNumber||null,mediaLabel:info?.mediaLabel??null,inclusionLabels:arr(e.inclusions).length?arr(e.inclusions).map(i=>text(i.rawName)).filter(Boolean):info?.inclusionLabels??[]};});
+ const reviewedCatalogNumbers=new Map(twoDaysDetails(release).map(([id,,number])=>[id,number]));
+ const editions=rawEditions.map(e=>{const info=shared?.editions.find(x=>x.editionId===e.editionId);return {...e,catalogNumber:e.catalogNumber||info?.catalogNumber||reviewedCatalogNumbers.get(e.editionId)||null,mediaLabel:info?.mediaLabel??null,inclusionLabels:arr(e.inclusions).length?arr(e.inclusions).map(i=>text(i.rawName)).filter(Boolean):info?.inclusionLabels??[]};});
  const selectedEdition=editions.find(e=>e.editionId===editionId)??null;
  const sourced=releaseContentFromModel(model,familyId);
  const displayRelease={...release,components:arr(release.components).map(c=>({...c,rawLabel:sourced.componentLabels[c.componentId]??c.rawLabel}))};

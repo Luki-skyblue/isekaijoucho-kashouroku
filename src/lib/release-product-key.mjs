@@ -5,6 +5,7 @@ const slugs=new Map([
  ['https://anxmusic.lnk.to/T9At5D','silhouette-20250919'],
  ['https://zula.lnk.to/7UAxGEZL','chromatic-20251224'],
  ['https://linkco.re/G5dx24ge?lang=ja','kaze-no-namae-20261013'],
+ ['https://linkco.re/cgHQcpX8','doppelganger-character-covers-20260719'],
  ['https://kamitsubaki-anime.jp/music/|KTR-201|2025-07-30|cd','utahime-cd-20250730'],
  ['https://store.steampowered.com/app/5086660/','false-alice-retold-tale-soundtrack']
 ]);

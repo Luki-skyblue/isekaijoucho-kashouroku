@@ -66,8 +66,28 @@ function withReviewedIndonesia(model){
  return {...model,events:new Map(model.events).set(indonesiaId,next)};
 }
 
+// B137: the event operator confirms local date, time and hall. The show
+// report confirms these guests at the event, not on every performance.
+const hongKongId='10eb73e1-82b6-5dd5-a9c4-980282299297';
+function withReviewedHongKong(model){
+ const event=model.events.get(hongKongId),date='2026-05-30';
+ if(event?.detail.title!=='花譜 ONE-MAN LIVE「宿聲」 in Hong Kong'||event.detail.status!=='completed')return model;
+ const sessions=event.occurrences.filter(o=>o.officialDate===date);
+ if(sessions.length!==1||sessions[0].status!=='completed')return model;
+ const session=sessions[0],metadata=event.filterMetadata??{},cast=metadata.castAdditions??[];
+ const known=new Set([...(event.detail.eventCast??[]),...(session.occurrenceCast??[]),...cast].filter(c=>c.role==='performer'&&c.castStatus==='confirmed_present').map(c=>c.entityId));
+ const additions=[rebirthGuests[1],rebirthGuests[2],artist].filter(p=>!known.has(p.entityId))
+  .map(p=>({...p,scope:'event',role:'performer',castStatus:'confirmed_present',provesParticipationInEverySong:false}));
+ const venue=session.venueName?.trim();
+ const venueName=!venue||/^AsiaWorld-Expo$/i.test(venue)?'AsiaWorld-Expo, Hall 10':session.venueName;
+ const next={...event,occurrences:event.occurrences.map(o=>o===session?{...o,venueName,
+  startsAt:o.startsAt||date+'T20:00:00+08:00',timezone:o.timezone||'Asia/Hong_Kong'}:o),
+  filterMetadata:{...metadata,castAdditions:[...cast,...additions]}};
+ return {...model,events:new Map(model.events).set(hongKongId,next)};
+}
+
 export function withReviewedLives(base){
- const model=withReviewedIndonesia(withReviewedSingapore(withAnnouncedLives(base))),event=model.events.get(rebirthId);
+ const model=withReviewedHongKong(withReviewedIndonesia(withReviewedSingapore(withAnnouncedLives(base)))),event=model.events.get(rebirthId);
  if(event?.detail.title!=='Anima Re:birth'||event.detail.status!=='completed')return model;
  const occurrence=event.occurrences.find(o=>o.occurrenceId===rebirthOccurrence&&o.officialDate==='2026-05-02');
  if(!occurrence)return model;
