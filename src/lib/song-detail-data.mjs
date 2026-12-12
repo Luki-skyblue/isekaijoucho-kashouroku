@@ -183,6 +183,16 @@ function earliestKnownAppearance(entry,metadata,work,options,factRecords){
  // first date is a research gap; an older exact publication advances it.
  if(video&&(!dated(first?.date)||first.date>video.publishedOn))metadata={...metadata,firstAppearance:{date:video.publishedOn,label:youtubeId(video.url)?'YouTube':songListenLabel(video.url)==='Xで見る'?'X':'動画'},
   firstAppearanceReview:{coverage:'unknown',partialConfirmed:false}};
+ if(!metadata.firstFull&&!metadata.fieldReview?.firstFull&&['unknown',undefined,'partial'].includes(metadata.firstAppearanceReview?.coverage)){
+  const confirmed=known(reviewed.flatMap(r=>{
+   const pair=r.partialAndFullVideos;
+   if(!pair)return [];
+   const partial=videos.find(v=>v.url===pair.partial),full=videos.find(v=>v.url===pair.full);
+   return partial?.publishedOn===metadata.firstAppearance?.date&&partial&&dated(full?.publishedOn)&&full.publishedOn>partial.publishedOn
+    ?[{date:full.publishedOn,label:'YouTube'}]:[];
+  }));
+  if(confirmed)metadata={...metadata,firstFull:confirmed,firstAppearanceReview:{coverage:'partial',partialConfirmed:true}};
+ }
  // A confirmed partial debut and first complete product are separate dates.
  // Only fill an unreviewed gap when the exact earlier video is still attached.
  if(!metadata.firstFull&&!metadata.fieldReview?.firstFull&&

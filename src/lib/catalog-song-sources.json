@@ -4475,6 +4475,85 @@
         "scope": "this_video",
         "sourceUrl": "https://www.youtube.com/watch?v=3IjT_4F-i5o"
       }
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-12-12",
+      "entry": {
+        "entryId": "bca876c7-10e8-4800-a663-7f98a4cd0566",
+        "title": "KAMIKAMI",
+        "kind": "song_variant",
+        "primaryWorkId": "f90433df-8205-45f3-97e8-e94559a62707",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "key": "d216-kamikami-mv",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/watch?v=AuxQjRhzqb0",
+      "title": "KAMIKAMI (ft. Isekaijoucho) - Honkai: Star Rail HoYoFair | Studio Clickboom",
+      "mediaKind": "music_video",
+      "publishedOn": "2026-12-11",
+      "songType": "original",
+      "authorName": "HoYoFair",
+      "evidenceUrls": [
+        "https://www.youtube.com/watch?v=AuxQjRhzqb0"
+      ],
+      "credits": [
+        {
+          "role": "Production",
+          "name": "inosoo"
+        },
+        {
+          "role": "Guitar",
+          "name": "Danyang Li"
+        },
+        {
+          "role": "Mixing & Mastering",
+          "name": "VVK"
+        },
+        {
+          "role": "Vocal Editing",
+          "name": "Birdiee"
+        },
+        {
+          "role": "Direction & Storyboard",
+          "name": "Kronos Lee"
+        },
+        {
+          "role": "映像制作",
+          "name": "Studio ClickBoom"
+        }
+      ]
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-12-12",
+      "entry": {
+        "entryId": "bca876c7-10e8-4800-a663-7f98a4cd0566",
+        "title": "KAMIKAMI",
+        "kind": "song_variant",
+        "primaryWorkId": "f90433df-8205-45f3-97e8-e94559a62707",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "key": "d216-kamikami-teaser",
+      "kind": "youtube",
+      "url": "https://www.youtube.com/watch?v=mb5y3kxzrxY",
+      "title": "KAMIKAMI | Official MV Teaser | HoYoFair 2026",
+      "mediaKind": "teaser",
+      "publishedOn": "2026-12-08",
+      "songType": "original",
+      "authorName": "STUDIO CLICKBOOM",
+      "evidenceUrls": [
+        "https://www.youtube.com/watch?v=mb5y3kxzrxY"
+      ],
+      "credits": []
     }
   ],
   "exclusions": [
@@ -20967,6 +21046,52 @@
         "arranger": "version"
       },
       "scopeNote": "公式MV概要欄の編曲表記。Character Covers版を対象。"
+    },
+    {
+      "status": "active",
+      "checkedOn": "2026-12-12",
+      "entry": {
+        "entryId": "bca876c7-10e8-4800-a663-7f98a4cd0566",
+        "title": "KAMIKAMI",
+        "kind": "song_variant",
+        "primaryWorkId": "f90433df-8205-45f3-97e8-e94559a62707",
+        "displayCredit": "ヰ世界情緒",
+        "singerIds": [
+          "81a01233-230e-50a8-a309-11275c794cd0"
+        ],
+        "variations": []
+      },
+      "key": "d216-kamikami-facts",
+      "url": "https://www.youtube.com/watch?v=AuxQjRhzqb0",
+      "creditBasis": [],
+      "credits": {
+        "lyricist": [
+          "ONDA"
+        ],
+        "composer": [
+          "inosoo"
+        ]
+      },
+      "creditScopes": {
+        "lyricist": "work",
+        "composer": "work"
+      },
+      "fieldReview": {
+        "credits": {
+          "arranger": {
+            "outcome": "not_found"
+          }
+        }
+      },
+      "partialAndFullVideos": {
+        "partial": "https://www.youtube.com/watch?v=mb5y3kxzrxY",
+        "full": "https://www.youtube.com/watch?v=AuxQjRhzqb0"
+      },
+      "evidenceUrls": [
+        "https://www.youtube.com/watch?v=AuxQjRhzqb0",
+        "https://www.youtube.com/watch?v=mb5y3kxzrxY",
+        "https://isekaijoucho.fan/media/"
+      ]
     }
   ],
   "mediaCredits": [

@@ -298,6 +298,239 @@
           "displayCredit": "花譜×ヰ世界情緒"
         }
       ]
+    },
+    {
+      "status": "active",
+      "sourceId": "D215-HONG-KONG-PROGRAM",
+      "checkedOn": "2026-12-11",
+      "sourceLabel": "PANORA 現地取材レポート",
+      "url": "https://panora.tokyo/archives/144370",
+      "evidenceClass": "on_site_report_and_corroborating_setlist",
+      "evidenceUrls": [
+        "https://panora.tokyo/archives/144370",
+        "https://wikiwiki.jp/thinkr/2026.0530",
+        "https://www.livefans.jp/events/2015185"
+      ],
+      "eventId": "10eb73e1-82b6-5dd5-a9c4-980282299297",
+      "title": "花譜 ONE-MAN LIVE「宿聲」 in Hong Kong",
+      "occurrenceId": null,
+      "onlyOccurrenceOnDate": true,
+      "officialDate": "2026-05-30",
+      "coversAllSongs": true,
+      "existingSongPositions": [
+        24,
+        25,
+        26
+      ],
+      "items": [
+        {
+          "rawPosition": "1",
+          "rawLabel": "糸",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "2",
+          "rawLabel": "過去を喰らう",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "3",
+          "rawLabel": "雛鳥",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "4",
+          "rawLabel": "心臓と絡繰",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "5",
+          "rawLabel": "そして花になる",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "6",
+          "rawLabel": "畢生よ",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "7",
+          "rawLabel": "彷徨い",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "8",
+          "rawLabel": "景色",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "9",
+          "rawLabel": "戸惑いテレパシー",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "10",
+          "rawLabel": "私論理",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "11",
+          "rawLabel": "それを世界と言うんだね（中国語版）",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "12",
+          "rawLabel": "世惑い子（中国語版）",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "13",
+          "rawLabel": "海に化ける",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "14",
+          "rawLabel": "人を気取る",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "15",
+          "rawLabel": "邂逅",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "16",
+          "rawLabel": "ダンダラボッチ",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "17",
+          "rawLabel": "ゲシュタルト",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "18",
+          "rawLabel": "何者",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "19",
+          "rawLabel": "カルペ・ディエム",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "20",
+          "rawLabel": "代替嬉々",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "21",
+          "rawLabel": "飛翔するmeme",
+          "displayCredit": "花譜×理芽",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "22",
+          "rawLabel": "魔的",
+          "displayCredit": "花譜×理芽",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "23",
+          "rawLabel": "トウキョウ・シャンディ・ランデヴ",
+          "displayCredit": "花譜×理芽",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "24",
+          "rawLabel": "暗闇",
+          "displayCredit": "花譜×ヰ世界情緒",
+          "entry": {
+            "entryId": "762da09b-f9f5-4425-84df-0f0dfb6bf3c3",
+            "primaryWorkId": "795da49b-f612-53a3-93ec-3d40b7c9ff7f",
+            "title": "暗闇",
+            "singerIds": [
+              "36129afb-1fe8-5255-958e-b090e17c7905",
+              "81a01233-230e-50a8-a309-11275c794cd0"
+            ],
+            "variations": [],
+            "kind": "song_variant",
+            "displayCredit": "花譜 × ヰ世界情緒"
+          }
+        },
+        {
+          "rawPosition": "25",
+          "rawLabel": "深淵",
+          "displayCredit": "花譜×ヰ世界情緒",
+          "entry": {
+            "entryId": "7a910060-98e7-4aaf-a926-9376356db488",
+            "primaryWorkId": "3a2b49dc-921f-5ad3-aa09-fed3b9373444",
+            "title": "深淵",
+            "singerIds": [
+              "36129afb-1fe8-5255-958e-b090e17c7905",
+              "81a01233-230e-50a8-a309-11275c794cd0"
+            ],
+            "variations": [],
+            "kind": "song_variant",
+            "displayCredit": "ヰ世界情緒 × 花譜"
+          }
+        },
+        {
+          "rawPosition": "26",
+          "rawLabel": "再会",
+          "displayCredit": "花譜×ヰ世界情緒",
+          "entry": {
+            "entryId": "02bd9ef2-87bc-4433-aa50-c0bdcbc03727",
+            "primaryWorkId": "38e778f1-f037-56ee-b421-f3900328db8b",
+            "title": "再会",
+            "singerIds": [
+              "36129afb-1fe8-5255-958e-b090e17c7905",
+              "81a01233-230e-50a8-a309-11275c794cd0"
+            ],
+            "variations": [],
+            "kind": "song_variant",
+            "displayCredit": "花譜 feat. ヰ世界情緒"
+          }
+        },
+        {
+          "rawPosition": "27",
+          "rawLabel": "アンサー",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "28",
+          "rawLabel": "未観測",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        },
+        {
+          "rawPosition": "29",
+          "rawLabel": "魔女",
+          "displayCredit": "花譜",
+          "targetVocal": "absent"
+        }
+      ]
     }
   ]
 }

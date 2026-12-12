@@ -75,7 +75,7 @@ export default async function EventDetail({params,searchParams}:{params:Promise<
 function Missing(){return <span className="live-detail-missing">{INFO_STATES.pending}</span>;}
 function DateTime({value}:{value:LiveDateTime}){return <time dateTime={value.value}>{value.label}</time>;}
 function SessionView({occurrence,program,page,eventId,occurrencePage,context,showHeading,returnTo}:{occurrence:JsonObject;program:JsonObject|null;page:number;eventId:string;occurrencePage:number;context:LiveDisplayContext|null;showHeading:boolean;returnTo:string|null}){
- const items=asArray(program?.items),note=liveCoverageNote(occurrence.programCoverageScope,eventId,occurrence,items),label=liveSessionLabel(occurrence),supplement=context?.programSupplements[str(occurrence.occurrenceId)];
+ const items=asArray(program?.items),supplement=context?.programSupplements[str(occurrence.occurrenceId)],note=supplement?.coversAllSongs?null:liveCoverageNote(occurrence.programCoverageScope,eventId,occurrence,items),label=liveSessionLabel(occurrence);
  const date=liveDateTime(occurrence.officialDate,occurrence.startsAt,occurrence.timezone);
  return <section className="live-detail-session" id={`occ-${str(occurrence.occurrenceId)}`}>
   {showHeading&&<h3>{label||(date?<DateTime value={date}/>: '日付未確認')}</h3>}
