@@ -214,6 +214,8 @@ function artistCreditForEntry(entry,metadata,factRecords){
  * singer set and must not change singer filters, roles or verification. */
 export function songTitleCreditForEntry(entry,metadata=entry?.detail?.songMetadata??{},factRecords=SONG_FACT_RECORDS){
  const official=artistCreditForEntry(entry,metadata,factRecords);if(official)return official;
+ const project=known(registeredSongFactsForEntry(entry,factRecords).map(r=>r.metadata?.captionProject).filter(v=>typeof v==="string"&&v.trim()));
+ if(project)return project;
  const existing=str(entry?.detail?.displayCredit);if(existing.trim())return existing;
  const named=arr(entry?.detail?.singers).map(s=>str(s.name)).filter(Boolean);if(named.length)return named.join('・');
  return singersForEntry(entry).map(s=>str(s.name)).filter(Boolean).join('・');

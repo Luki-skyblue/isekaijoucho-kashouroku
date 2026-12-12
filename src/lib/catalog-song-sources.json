@@ -21092,12 +21092,13 @@
         "https://www.youtube.com/watch?v=mb5y3kxzrxY",
         "https://isekaijoucho.fan/media/"
       ],
-      "publicNotes": [
-        {
-          "text": "『崩壊：スターレイル』の同人特別番組「レッドベルベット・フライデー」で公開された楽曲。",
-          "sourceUrl": "https://www.youtube.com/watch?v=mb5y3kxzrxY"
-        }
-      ]
+      "metadata": {
+        "captionProject": "HoYoFair",
+        "tieUp": "『崩壊：スターレイル』同人特別番組「レッドベルベット・フライデー」"
+      },
+      "metadataBasis": {
+        "tieUp": null
+      }
     }
   ],
   "mediaCredits": [
